@@ -34,3 +34,7 @@ server/storage/tmp/*
 # Generated demo artifacts & downloaded OCR traineddata
 scripts/demo_output/
 server/tessdata/*.traineddata
+test_storage_*/
+server/test_storage_*/
+test_*.db
+server/test_*.db
