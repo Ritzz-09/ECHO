@@ -2,7 +2,9 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, String
+from typing import Optional
+
+from sqlalchemy import DateTime, ForeignKey, LargeBinary, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database.base import Base, generate_uuid, utcnow
@@ -22,6 +24,7 @@ class ReportExport(Base):
     filename: Mapped[str] = mapped_column(String(255), nullable=False)
     storage_reference: Mapped[str] = mapped_column(String(512), nullable=False)
     sha256_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    report_payload: Mapped[Optional[bytes]] = mapped_column(LargeBinary, nullable=True)
     generated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, nullable=False
     )

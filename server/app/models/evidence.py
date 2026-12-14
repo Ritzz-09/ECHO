@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 
-from sqlalchemy import DateTime, ForeignKey, Integer, JSON, String, Text
+from sqlalchemy import DateTime, ForeignKey, Integer, JSON, LargeBinary, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database.base import Base, generate_uuid, utcnow
@@ -41,6 +41,7 @@ class EvidenceFile(Base):
     processing_error: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     extracted_text: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     extraction_metadata: Mapped[Optional[Dict[str, Any]]] = mapped_column(JSON, nullable=True)
+    encrypted_payload: Mapped[Optional[bytes]] = mapped_column(LargeBinary, nullable=True)
 
     incident = relationship("Incident", back_populates="evidence_files")
     entities: Mapped[List["ExtractedEntity"]] = relationship(

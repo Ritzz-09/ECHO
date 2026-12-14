@@ -59,10 +59,14 @@ def download_report(
 ):
     report = get_owned_report(report_id, current_user, db)
     path = Path(report.storage_reference)
-    if not path.exists():
+    if path.exists():
+        content_bytes = path.read_bytes()
+    elif getattr(report, "report_payload", None):
+        content_bytes = report.report_payload
+    else:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
-            detail="Generated report file is no longer available on disk.",
+            detail="Generated report file is no longer available.",
         )
 
     record_audit_event(
@@ -78,7 +82,7 @@ def download_report(
 
     media_type = "application/pdf" if report.report_type == "PDF" else "application/json"
     return Response(
-        content=path.read_bytes(),
+        content=content_bytes,
         media_type=media_type,
         headers={
             "Content-Disposition": f'attachment; filename="{report.filename}"',

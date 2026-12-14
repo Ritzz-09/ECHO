@@ -11,6 +11,10 @@ from app.core.config import get_settings
 
 def build_engine(database_url: str | None = None) -> Engine:
     url = database_url or get_settings().database_url
+    if url.startswith("postgres://"):
+        url = url.replace("postgres://", "postgresql+psycopg://", 1)
+    elif url.startswith("postgresql://") and "+psycopg" not in url:
+        url = url.replace("postgresql://", "postgresql+psycopg://", 1)
     connect_args = {}
     if url.startswith("sqlite"):
         connect_args["check_same_thread"] = False

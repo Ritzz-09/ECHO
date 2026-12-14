@@ -123,5 +123,12 @@ class Settings(BaseSettings):
 def get_settings() -> Settings:
     settings = Settings()
     for d in (settings.storage_dir, settings.vault_dir, settings.reports_dir, settings.tmp_dir):
-        os.makedirs(d, exist_ok=True)
+        try:
+            os.makedirs(d, exist_ok=True)
+        except OSError:
+            # Read-only filesystem fallback (e.g. serverless container)
+            settings.storage_dir_raw = "/tmp/echo_storage"
+            for td in (settings.storage_dir, settings.vault_dir, settings.reports_dir, settings.tmp_dir):
+                os.makedirs(td, exist_ok=True)
+            break
     return settings

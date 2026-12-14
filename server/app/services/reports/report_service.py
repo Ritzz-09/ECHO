@@ -522,7 +522,10 @@ def generate_and_store_report(
     if settings.reports_dir.resolve() not in dest_path.parents:
         raise ValueError("Invalid report path")
 
-    dest_path.write_bytes(raw_bytes)
+    try:
+        dest_path.write_bytes(raw_bytes)
+    except OSError:
+        pass
     digest = compute_sha256(raw_bytes)
 
     export = ReportExport(
@@ -533,6 +536,7 @@ def generate_and_store_report(
         filename=filename,
         storage_reference=str(dest_path),
         sha256_hash=digest,
+        report_payload=raw_bytes,
     )
     db.add(export)
     db.flush()

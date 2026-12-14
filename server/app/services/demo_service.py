@@ -1,25 +1,18 @@
 from __future__ import annotations
 
-import sys
 from pathlib import Path
 
 from sqlalchemy.orm import Session
 
-from app.core.config import ROOT_DIR
 from app.database.base import utcnow
 from app.models.evidence import EvidenceFile
 from app.models.incident import Incident
 from app.models.user import User
 from app.services.audit_service import record_audit_event
+from app.services.demo_generator import build_demo_evidence_files
 from app.services.evidence.pipeline import process_evidence_file
 from app.services.evidence.validator import validate_upload
 from app.services.integrity.vault_service import store_encrypted_original
-
-# Ensure scripts/ is importable
-if str(ROOT_DIR) not in sys.path:
-    sys.path.insert(0, str(ROOT_DIR))
-
-from scripts.generate_demo_data import build_demo_evidence_files  # noqa: E402
 
 
 DEMO_INCIDENT_TITLE = "Online Banking Impersonation Fraud"
@@ -76,7 +69,7 @@ def load_demo_incident_for_user(db: Session, user: User, reset_existing: bool = 
     artifacts = build_demo_evidence_files()
     for idx, (fname, mime, raw_bytes) in enumerate(artifacts):
         safe_name, fmt, canonical_mime = validate_upload(fname, mime, raw_bytes)
-        sha256_hash, stored_filename, storage_path = store_encrypted_original(raw_bytes, fmt)
+        sha256_hash, stored_filename, storage_path, encrypted_blob = store_encrypted_original(raw_bytes, fmt)
         ev = EvidenceFile(
             incident_id=incident.id,
             uploaded_by=user.id,
@@ -87,6 +80,7 @@ def load_demo_incident_for_user(db: Session, user: User, reset_existing: bool = 
             file_size=len(raw_bytes),
             sha256_hash=sha256_hash,
             storage_path=storage_path,
+            encrypted_payload=encrypted_blob,
             processing_status="UPLOADED",
             extraction_status="PENDING",
             integrity_status="RECORDED",

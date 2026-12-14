@@ -55,7 +55,7 @@ async def upload_evidence(
         raw_bytes=raw_bytes,
     )
 
-    sha256_hash, stored_filename, storage_path = store_encrypted_original(raw_bytes, fmt)
+    sha256_hash, stored_filename, storage_path, encrypted_blob = store_encrypted_original(raw_bytes, fmt)
 
     evidence = EvidenceFile(
         incident_id=incident.id,
@@ -67,6 +67,7 @@ async def upload_evidence(
         file_size=len(raw_bytes),
         sha256_hash=sha256_hash,
         storage_path=storage_path,
+        encrypted_payload=encrypted_blob,
         processing_status="UPLOADED",
         extraction_status="PENDING",
         integrity_status="RECORDED",

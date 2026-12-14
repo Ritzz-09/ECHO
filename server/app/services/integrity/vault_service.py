@@ -14,11 +14,11 @@ from app.models.user import User
 from app.services.audit_service import record_audit_event
 
 
-def store_encrypted_original(raw_bytes: bytes, file_format: str) -> Tuple[str, str, str]:
+def store_encrypted_original(raw_bytes: bytes, file_format: str) -> Tuple[str, str, str, bytes]:
     """
     Calculate SHA-256 of exact original bytes, encrypt with AES-GCM,
-    and write outside public directories.
-    Returns (sha256_hash, stored_filename, absolute_storage_path).
+    and write outside public directories (plus return encrypted bytes for DB persistence).
+    Returns (sha256_hash, stored_filename, absolute_storage_path, encrypted_blob).
     """
     settings = get_settings()
     sha256_hash = compute_sha256(raw_bytes)
@@ -30,16 +30,21 @@ def store_encrypted_original(raw_bytes: bytes, file_format: str) -> Tuple[str, s
         raise ValueError("Resolved storage path escapes vault directory.")
 
     encrypted_blob = encrypt_bytes(raw_bytes)
-    dest_path.write_bytes(encrypted_blob)
-    return sha256_hash, stored_filename, str(dest_path)
+    try:
+        dest_path.write_bytes(encrypted_blob)
+    except OSError:
+        pass
+    return sha256_hash, stored_filename, str(dest_path), encrypted_blob
 
 
 def decrypt_evidence_bytes(evidence: EvidenceFile) -> bytes:
     path = Path(evidence.storage_path)
-    if not path.exists() or not path.is_file():
-        raise FileNotFoundError("Encrypted evidence file could not be located in vault.")
-    encrypted_blob = path.read_bytes()
-    return decrypt_bytes(encrypted_blob)
+    if path.exists() and path.is_file():
+        encrypted_blob = path.read_bytes()
+        return decrypt_bytes(encrypted_blob)
+    if getattr(evidence, "encrypted_payload", None):
+        return decrypt_bytes(evidence.encrypted_payload)
+    raise FileNotFoundError("Encrypted evidence file could not be located in vault.")
 
 
 def verify_evidence_integrity(
