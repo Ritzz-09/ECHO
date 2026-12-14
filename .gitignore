@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Frontend
+node_modules/
+client/dist/
+client/.vite/
+client/tsconfig.tsbuildinfo
+*.local
+*.log
+
+# Environment & Secrets
+.env
+server/.env
+client/.env
+
+# Storage & Local DB
+server/storage/vault/*
+!server/storage/vault/.gitkeep
+server/storage/reports/*
+!server/storage/reports/.gitkeep
+server/storage/tmp/*
+!server/storage/tmp/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated demo artifacts & downloaded OCR traineddata
+scripts/demo_output/
+server/tessdata/*.traineddata
