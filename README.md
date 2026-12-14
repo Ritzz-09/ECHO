@@ -42,7 +42,7 @@ ECHO is designed around strict forensic honesty and victim-controlled privacy:
    - Computes `SHA-256` over exact original bytes prior to `AES-256-GCM` encryption.
    - Extracts text via **Tesseract OCR** (images + scanned PDF fallback), **PyMuPDF** (PDF text & metadata), Python `email` parser (EML headers & body), and `csv.DictReader`.
 2. **Entity Extraction & Normalization**
-   - Extracts and normalizes 12 entity types (`PHONE_NUMBER`, `EMAIL_ADDRESS`, `URL`, `DOMAIN`, `TRANSACTION_ID`, `UPI_REFERENCE`, `ACCOUNT_IDENTIFIER`, `AMOUNT`, `DATE`, `TIMESTAMP`, `PERSON_NAME`, `ORGANIZATION`) via deterministic rules and **spaCy** NER.
+   - Extracts and normalizes 14 entity types (`PHONE_NUMBER`, `EMAIL_ADDRESS`, `URL`, `DOMAIN`, `TRANSACTION_ID`, `UPI_REFERENCE`, `ACCOUNT_IDENTIFIER`, `AMOUNT`, `DATE`, `TIMESTAMP`, `PERSON_NAME`, `ORGANIZATION`, `IP_ADDRESS`, `SOCIAL_HANDLE`) via deterministic rules and **spaCy** NER.
 3. **Evidence Continuity Graph (NetworkX + Cytoscape.js)**
    - Constructs a relational graph of `EVIDENCE`, `ENTITY`, and `EVENT` nodes with contradiction indicators.
    - Hybrid **Exact**, **Normalized**, **Fuzzy** (RapidFuzz), and **Contextual** matching with confidence scoring, Undo support, and `VERIFIED`, `USER_LINKED`, `AI_SUGGESTED`, `UNCERTAIN`, `CONFLICTING`, and `REJECTED` statuses.
@@ -81,24 +81,24 @@ ECHO is designed around strict forensic honesty and victim-controlled privacy:
 ECHO/
 ├── client/                     # React + TypeScript + Vite + Tailwind frontend
 │   └── src/
-│       ├── components/         # Reusable badges & 7 Incident Workspace tabs
+│       ├── components/         # Reusable badges & 9 Incident Workspace tabs (incl. Contradiction Centre & Assistant)
 │       ├── context/            # AuthContext (JWT session state)
 │       ├── layouts/            # Persistent sidebar & active-incident top bar
 │       ├── pages/              # Auth, Dashboard, Incidents, Create, Workspace, Audit, Settings
 │       ├── services/           # Typed Axios API modules
-│       ├── test/               # Vitest + React Testing Library suite
+│       ├── test/               # Vitest + React Testing Library suite (9 tests)
 │       └── types/              # TypeScript interfaces
 ├── server/                     # FastAPI backend
 │   ├── app/
-│   │   ├── api/                # Organized FastAPI routers (auth, incidents, evidence, graph, timeline, gaps, summary, reports, audit, demo, dashboard)
+│   │   ├── api/                # Organized FastAPI routers (auth, incidents, evidence, graph, timeline, contradictions, assistant, intelligence, gaps, summary, reports, audit, demo, dashboard)
 │   │   ├── core/               # Settings, scrypt hashing, JWT, AES-256-GCM, SHA-256
 │   │   ├── database/           # SQLAlchemy Base & session management
-│   │   ├── models/             # 10 normalized relational tables
+│   │   ├── models/             # 14 normalized relational tables
 │   │   ├── schemas/            # Pydantic request/response contracts
-│   │   └── services/           # Modular evidence, extraction, integrity, graph, timeline, gaps, reports & AI services
-│   ├── migrations/             # Alembic configuration and schema migrations
+│   │   └── services/           # Modular evidence, extraction, integrity, graph, contradiction_engine, assistant, timeline, gaps, reports & AI services
+│   ├── migrations/             # Alembic configuration and schema migrations (0001, 0002)
 │   ├── storage/                # Encrypted vault & report export directories (gitignored)
-│   └── tests/                  # Pytest unit, security & end-to-end persistence tests
+│   └── tests/                  # Pytest unit, security & end-to-end persistence tests (11 tests)
 ├── scripts/
 │   ├── generate_demo_data.py   # Reproducible 6-artifact DEMO ONLY generator
 │   ├── seed_demo.py            # CLI seeder for demo user & incident
