@@ -4,6 +4,11 @@
 
 > **FROM FRAGMENTED DIGITAL EVIDENCE TO ONE CONNECTED INCIDENT HISTORY.**
 
+**Live Deployment (Vercel + Neon Postgres):**
+- **App URL:** https://echo-platform-seven.vercel.app
+- **Alternate Alias:** https://echo-platform-ritzz-09s-projects.vercel.app
+- **API Health Check:** https://echo-platform-seven.vercel.app/api/health
+
 ECHO transforms fragmented cybercrime artifacts—chat screenshots, suspicious URLs, call logs, PDF payment receipts, and email notifications—into a unified, source-traceable, chronological, and integrity-verified incident history while keeping the victim in full control.
 
 ---
