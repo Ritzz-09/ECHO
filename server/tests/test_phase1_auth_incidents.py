@@ -104,3 +104,25 @@ def test_health_and_auth_and_incident_crud():
         # Delete Incident as User A
         dele = client.delete(f"/api/incidents/{inc_id}", headers=headers_a)
         assert dele.status_code == 204
+
+
+def test_isolated_jury_demo_sessions():
+    with TestClient(app) as client:
+        s1 = client.post("/api/auth/demo-session")
+        s2 = client.post("/api/auth/demo-session")
+        assert s1.status_code == 201
+        assert s2.status_code == 201
+        u1 = s1.json()["user"]
+        u2 = s2.json()["user"]
+        assert u1["id"] != u2["id"]
+        assert u1["email"] != u2["email"]
+
+        h1 = {"Authorization": f"Bearer {s1.json()['access_token']}"}
+        h2 = {"Authorization": f"Bearer {s2.json()['access_token']}"}
+        inc1 = client.post(
+            "/api/incidents",
+            headers=h1,
+            json={"title": "Jury One Sandbox", "category": "Phishing", "description": "Isolated test"},
+        )
+        assert inc1.status_code == 201
+        assert client.get(f"/api/incidents/{inc1.json()['id']}", headers=h2).status_code == 403

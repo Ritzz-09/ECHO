@@ -9,6 +9,7 @@ interface AuthContextValue {
   clearAuthNotice?: () => void;
   login: (email: string, password: string) => Promise<void>;
   register: (email: string, password: string, fullName?: string) => Promise<void>;
+  demoLogin?: () => Promise<void>;
   logout: () => void;
 }
 
@@ -61,6 +62,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(res.user);
   };
 
+  const demoLogin = async () => {
+    const res = await authApi.demoSession();
+    sessionStorage.setItem('echo_token', res.access_token);
+    setAuthNotice(null);
+    setUser(res.user);
+  };
+
   const logout = () => {
     sessionStorage.removeItem('echo_token');
     setAuthNotice(null);
@@ -71,7 +79,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   return (
     <AuthContext.Provider
-      value={{ user, loading, authNotice, clearAuthNotice, login, register, logout }}
+      value={{ user, loading, authNotice, clearAuthNotice, login, register, demoLogin, logout }}
     >
       {children}
     </AuthContext.Provider>

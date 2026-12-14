@@ -61,6 +61,8 @@ export const authApi = {
     apiClient.post<AuthResponse>('/auth/register', payload).then((r) => r.data),
   login: (payload: { email: string; password: string }) =>
     apiClient.post<AuthResponse>('/auth/login', payload).then((r) => r.data),
+  demoSession: () =>
+    apiClient.post<AuthResponse>('/auth/demo-session').then((r) => r.data),
   me: () => apiClient.get<User>('/auth/me').then((r) => r.data),
 };
 

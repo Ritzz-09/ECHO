@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { Lock, Mail, Shield, UserCheck } from 'lucide-react';
+import { Lock, Mail, Shield, Sparkles, UserCheck } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { demoApi } from '../services/api';
 
 export const AuthPage: React.FC = () => {
-  const { login, register, authNotice, clearAuthNotice } = useAuth();
+  const { login, register, demoLogin, authNotice, clearAuthNotice } = useAuth();
   const navigate = useNavigate();
 
   const [mode, setMode] = useState<'login' | 'register'>('login');
@@ -13,6 +14,7 @@ export const AuthPage: React.FC = () => {
   const [fullName, setFullName] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [demoLoading, setDemoLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,6 +35,26 @@ export const AuthPage: React.FC = () => {
       setError(msg);
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleJuryDemo = async () => {
+    if (!demoLogin) return;
+    setError('');
+    clearAuthNotice?.();
+    setDemoLoading(true);
+    try {
+      await demoLogin();
+      const inc = await demoApi.load();
+      sessionStorage.setItem('echo_active_incident', inc.id);
+      navigate(`/incidents/${inc.id}?tab=overview`);
+    } catch (err: unknown) {
+      const msg =
+        (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail ||
+        'Failed to launch isolated jury demo session.';
+      setError(msg);
+    } finally {
+      setDemoLoading(false);
     }
   };
 
@@ -180,7 +202,7 @@ export const AuthPage: React.FC = () => {
 
             <button
               type="submit"
-              disabled={submitting}
+              disabled={submitting || demoLoading}
               className="w-full py-2.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-[#07111e] font-semibold text-sm transition-colors disabled:opacity-50"
             >
               {submitting
@@ -190,6 +212,23 @@ export const AuthPage: React.FC = () => {
                 : 'Create Private Vault Account'}
             </button>
           </form>
+
+          <div className="mt-5 pt-5 border-t border-slate-700/60">
+            <button
+              type="button"
+              onClick={handleJuryDemo}
+              disabled={submitting || demoLoading}
+              className="w-full py-2.5 px-4 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 font-medium text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+            >
+              <Sparkles className="w-4 h-4" />
+              {demoLoading
+                ? 'Launching Jury Sandbox & Seeding 6 Artifacts...'
+                : '1-Click Jury Demo (Isolated Sandbox)'}
+            </button>
+            <p className="mt-2 text-[11px] text-slate-400 text-center">
+              Creates a private, per-session synthetic demo account pre-loaded with 6 fraud artifacts.
+            </p>
+          </div>
         </div>
       </div>
     </div>

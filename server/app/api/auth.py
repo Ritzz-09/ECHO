@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import secrets
+import uuid
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
@@ -86,3 +89,31 @@ def login_user(payload: UserLoginRequest, db: Session = Depends(get_db)):
 @router.get("/me", response_model=UserResponse)
 def get_me(current_user: User = Depends(get_current_user)):
     return UserResponse.model_validate(current_user)
+
+
+@router.post("/demo-session", response_model=AuthTokenResponse, status_code=status.HTTP_201_CREATED)
+def create_demo_session(db: Session = Depends(get_db)):
+    """Create an isolated ephemeral sandbox account for hackathon/jury evaluation."""
+    sandbox_id = uuid.uuid4().hex[:10]
+    email = f"jury-{sandbox_id}@demo.echo.local"
+    user = User(
+        email=email,
+        full_name=f"Jury Reviewer ({sandbox_id[:6]})",
+        password_hash=hash_password(secrets.token_urlsafe(32)),
+    )
+    db.add(user)
+    db.flush()
+
+    record_audit_event(
+        db,
+        user_id=user.id,
+        action="JURY_DEMO_SESSION_CREATED",
+        resource_type="USER",
+        resource_id=user.id,
+        details={"email": user.email, "sandbox": True},
+    )
+    db.commit()
+    db.refresh(user)
+
+    token = create_access_token(user.id, {"email": user.email})
+    return AuthTokenResponse(access_token=token, user=UserResponse.model_validate(user))
