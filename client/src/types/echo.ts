@@ -101,8 +101,12 @@ export interface EvidenceRelationship {
   confidence: number;
   explanation: string;
   supporting_evidence_ids: string[];
-  review_status: 'VERIFIED' | 'USER_LINKED' | 'AI_SUGGESTED' | 'UNCERTAIN' | 'REJECTED';
+  review_status: 'VERIFIED' | 'USER_LINKED' | 'AI_SUGGESTED' | 'UNCERTAIN' | 'REJECTED' | 'CONFLICTING';
+  previous_review_status?: string | null;
   generation_method: string;
+  matching_method?: string | null;
+  related_entity?: string | null;
+  supporting_entities?: Record<string, unknown>[];
   created_at: string;
   reviewed_at: string | null;
 }
@@ -217,9 +221,92 @@ export interface DashboardSummary {
   suggested_relationships_pending: number;
   integrity_warnings: number;
   unresolved_evidence_gaps: number;
+  unresolved_contradictions?: number;
+  high_severity_contradictions?: number;
   category_distribution: { name: string; value: number }[];
   processing_status_distribution: { name: string; value: number }[];
   relationship_status_distribution: { name: string; value: number }[];
   activity_timeline: { date: string; incidents: number; evidence: number }[];
   recent_incidents: Incident[];
+}
+
+export interface ContradictionResolution {
+  id: string;
+  contradiction_id: string;
+  user_id: string;
+  resolution_type: string;
+  explanation: string;
+  created_at: string;
+}
+
+export interface Contradiction {
+  id: string;
+  incident_id: string;
+  category: string;
+  severity: 'HIGH' | 'MEDIUM' | 'LOW';
+  confidence: number;
+  affected_evidence_ids: string[];
+  conflicting_values: {
+    evidence_id: string;
+    evidence_filename: string;
+    field: string;
+    raw_value: string | null;
+    normalized_value: string;
+    source_location?: string;
+  }[];
+  source_locations: string[];
+  explanation: string;
+  resolution_status: 'UNRESOLVED' | 'RESOLVED' | 'EXPLAINED' | 'FALSE_POSITIVE';
+  created_at: string;
+  updated_at: string;
+  resolutions: ContradictionResolution[];
+}
+
+export interface ContradictionSummary {
+  incident_id: string;
+  total: number;
+  unresolved: number;
+  resolved: number;
+  by_severity: Record<string, number>;
+  by_category: Record<string, number>;
+  contradictions: Contradiction[];
+}
+
+export interface AssistantSourceReference {
+  evidence_id: string;
+  evidence_code: string;
+  filename: string;
+  excerpt: string;
+  source_location?: string | null;
+}
+
+export interface AssistantMessage {
+  id: string;
+  conversation_id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  source_references: AssistantSourceReference[];
+  tool_calls_used: string[];
+  fact_separation: {
+    extracted_facts?: string[];
+    user_statements?: string[];
+    system_suggestions?: string[];
+    unverified_interpretations?: string[];
+  };
+  created_at: string;
+}
+
+export interface AssistantConversation {
+  conversation_id: string;
+  incident_id: string;
+  messages: AssistantMessage[];
+}
+
+export interface IntelligenceAnalyzeResult {
+  incident_id: string;
+  events_count: number;
+  relationships_count: number;
+  contradictions_count: number;
+  gaps_count: number;
+  completeness_score: number;
 }

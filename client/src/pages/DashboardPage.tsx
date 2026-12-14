@@ -87,7 +87,12 @@ export const DashboardPage: React.FC = () => {
     { label: 'Total Evidence Files', value: data.total_evidence_files, icon: Database, accent: 'text-sky-400' },
     { label: 'Processed Evidence', value: data.processed_evidence, icon: CheckCircle2, accent: 'text-emerald-400' },
     { label: 'Relationships Awaiting Review', value: data.suggested_relationships_pending, icon: GitBranch, accent: 'text-amber-400' },
-    { label: 'Integrity Warnings', value: data.integrity_warnings, icon: AlertOctagon, accent: 'text-rose-400' },
+    {
+      label: 'Unresolved Contradictions',
+      value: data.unresolved_contradictions ?? 0,
+      icon: AlertOctagon,
+      accent: 'text-rose-400',
+    },
     { label: 'Unresolved Evidence Gaps', value: data.unresolved_evidence_gaps, icon: FileWarning, accent: 'text-orange-400' },
   ];
 

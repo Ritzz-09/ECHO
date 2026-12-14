@@ -21,8 +21,9 @@ import { StatusBadge, downloadBlobAsFile, formatBytes } from '../StatusBadge';
 
 export const EvidenceTab: React.FC<{
   incidentId: string;
+  initialSelectedEvidenceId?: string | null;
   onChanged: () => void;
-}> = ({ incidentId, onChanged }) => {
+}> = ({ incidentId, initialSelectedEvidenceId, onChanged }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [files, setFiles] = useState<EvidenceFile[]>([]);
   const [entities, setEntities] = useState<ExtractedEntity[]>([]);
@@ -45,7 +46,10 @@ export const EvidenceTab: React.FC<{
       ]);
       setFiles(evList);
       setEntities(entList);
-      if (selectedEv) {
+      if (initialSelectedEvidenceId) {
+        const target = evList.find((x) => x.id === initialSelectedEvidenceId);
+        if (target) setSelectedEv(target);
+      } else if (selectedEv) {
         const updated = evList.find((x) => x.id === selectedEv.id);
         if (updated) setSelectedEv(updated);
       } else if (evList.length > 0) {

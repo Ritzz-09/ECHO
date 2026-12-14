@@ -48,3 +48,9 @@ class Incident(Base):
     report_exports: Mapped[List["ReportExport"]] = relationship(
         back_populates="incident", cascade="all, delete-orphan"
     )
+    contradictions: Mapped[List["Contradiction"]] = relationship(
+        back_populates="incident", cascade="all, delete-orphan"
+    )
+    conversations: Mapped[List["InvestigationConversation"]] = relationship(
+        back_populates="incident", cascade="all, delete-orphan"
+    )

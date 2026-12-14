@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.core.security import compute_sha256
 from app.database.base import generate_uuid, utcnow
+from app.models.contradiction import Contradiction
 from app.models.entity import ExtractedEntity
 from app.models.event import IncidentEvent
 from app.models.evidence import EvidenceFile
@@ -60,6 +61,7 @@ def build_structured_report_payload(db: Session, incident_id: str) -> Dict[str, 
     )
     summary = generate_incident_summary(db, incident_id)
     nx_graph = build_networkx_graph(db, incident_id)
+    contradictions = db.query(Contradiction).filter(Contradiction.incident_id == incident_id).all()
 
     ev_names = {f.id: f.original_filename for f in files}
 
@@ -255,6 +257,27 @@ def build_structured_report_payload(db: Session, incident_id: str) -> Dict[str, 
             ],
             "unresolved_information": [i.model_dump() for i in summary.unresolved_information],
         },
+        "contradictions_report": [
+            {
+                "contradiction_id": c.id,
+                "category": c.category,
+                "severity": c.severity,
+                "confidence": c.confidence,
+                "resolution_status": c.resolution_status,
+                "affected_evidence_ids": c.affected_evidence_ids,
+                "conflicting_values": c.conflicting_values,
+                "explanation": c.explanation,
+                "resolutions": [
+                    {
+                        "resolution_type": res.resolution_type,
+                        "explanation": res.explanation,
+                        "created_at": res.created_at.isoformat(),
+                    }
+                    for res in c.resolutions
+                ],
+            }
+            for c in contradictions
+        ],
         "disclaimer": LEGAL_DISCLAIMER,
     }
 
@@ -445,8 +468,30 @@ def _render_pdf_bytes(payload: Dict[str, Any]) -> bytes:
     for item in ai_sec["system_generated_interpretation"][:12]:
         story.append(_p(f"• {item['statement']}", small))
 
+    # 15. Contradiction & Resolution Report
+    story.append(_p("9. Contradiction & Inconsistency Detection Report", h2))
+    c_list = payload.get("contradictions_report", [])
+    if c_list:
+        c_rows = [["Severity", "Category", "Status", "Explanation & User Resolution"]]
+        for c in c_list:
+            res_note = ""
+            if c["resolutions"]:
+                latest = c["resolutions"][-1]
+                res_note = f" [User {latest['resolution_type']}: {latest['explanation']}]"
+            c_rows.append(
+                [
+                    c["severity"],
+                    c["category"],
+                    c["resolution_status"],
+                    (c["explanation"] + res_note)[:150],
+                ]
+            )
+        story.append(_table(c_rows, col_widths=[20 * mm, 42 * mm, 26 * mm, 92 * mm]))
+    else:
+        story.append(_p("No contradictions or inconsistencies were detected.", small))
+
     # 16. Disclaimer
-    story.append(_p("9. Technical Limitations & Legal Disclaimer", h2))
+    story.append(_p("10. Technical Limitations & Legal Disclaimer", h2))
     story.append(_p(payload["disclaimer"], small))
 
     doc.build(story)

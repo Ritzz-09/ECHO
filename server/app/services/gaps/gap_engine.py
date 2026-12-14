@@ -5,6 +5,7 @@ from typing import Dict, List
 from sqlalchemy.orm import Session
 
 from app.database.base import utcnow
+from app.models.contradiction import Contradiction
 from app.models.entity import ExtractedEntity
 from app.models.event import IncidentEvent
 from app.models.evidence import EvidenceFile
@@ -137,13 +138,30 @@ def analyze_gaps_for_incident(db: Session, incident_id: str) -> List[EvidenceGap
         else ("MISSING", "Original impersonation message screenshot or chat export has not been provided.", [])
     )
 
-    # 4. Transaction amount
+    # 4. Transaction amount (check for unresolved TRANSACTION_INCONSISTENCY)
     amt_evs = ev_ids_for_types({"AMOUNT"})
-    evaluated["transaction_amount"] = (
-        ("AVAILABLE", "Monetary amount extracted from financial evidence.", amt_evs)
-        if amt_evs
-        else ("MISSING", "No monetary transaction amount was identified in current evidence.", [])
-    )
+    unresolved_amt_contradictions = [
+        c
+        for c in db.query(Contradiction)
+        .filter(
+            Contradiction.incident_id == incident_id,
+            Contradiction.category == "TRANSACTION_INCONSISTENCY",
+            Contradiction.resolution_status == "UNRESOLVED",
+        )
+        .all()
+    ]
+    if unresolved_amt_contradictions:
+        evaluated["transaction_amount"] = (
+            "CONFLICTED",
+            unresolved_amt_contradictions[0].explanation,
+            unresolved_amt_contradictions[0].affected_evidence_ids,
+        )
+    else:
+        evaluated["transaction_amount"] = (
+            ("AVAILABLE", "Monetary amount extracted from financial evidence.", amt_evs)
+            if amt_evs
+            else ("MISSING", "No monetary transaction amount was identified in current evidence.", [])
+        )
 
     # 5. Transaction identifier
     txn_evs = ev_ids_for_types({"TRANSACTION_ID"})

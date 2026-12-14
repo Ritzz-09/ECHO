@@ -1,0 +1,963 @@
+{
+  "echo_branding": {
+    "platform": "ECHO \u2014 Evidence Continuity & Holistic Online-Abuse Support",
+    "tagline": "FROM FRAGMENTED DIGITAL EVIDENCE TO ONE CONNECTED INCIDENT HISTORY.",
+    "report_generated_at": "2026-12-14T16:24:39.840378+00:00",
+    "incident_id": "7e3db8de-7d86-4ccc-b4c3-fab2ee66405d"
+  },
+  "incident_overview": {
+    "id": "7e3db8de-7d86-4ccc-b4c3-fab2ee66405d",
+    "title": "Fraud Case",
+    "category": "Online financial fraud",
+    "incident_date": "2026-11-18",
+    "created_at": "2026-12-14T16:24:39.402827",
+    "updated_at": "2026-12-14T16:24:39.626659",
+    "is_demo": false
+  },
+  "user_provided_description": {
+    "description": "Investigating digital fraud artifacts.",
+    "notes": null
+  },
+  "evidence_inventory": [
+    {
+      "evidence_id": "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+      "original_filename": "receipt.txt",
+      "file_format": "TXT",
+      "mime_type": "text/plain",
+      "file_size_bytes": 95,
+      "upload_timestamp": "2026-12-14T16:24:39.430501",
+      "sha256_hash": "8ec99d9cd08c80fa344c6cff2d43f5a6778c514aea210377c78298c139517b94"
+    },
+    {
+      "evidence_id": "18e8e906-9a9e-408d-a10b-17c11b935633",
+      "original_filename": "bank_alert.eml",
+      "file_format": "EML",
+      "mime_type": "message/rfc822",
+      "file_size_bytes": 179,
+      "upload_timestamp": "2026-12-14T16:24:39.567301",
+      "sha256_hash": "f7a2a51a7a6342ef82cc13ea7539fedf92562ce81d674cdf95e130a12491a869"
+    }
+  ],
+  "evidence_processing_records": [
+    {
+      "evidence_id": "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+      "original_filename": "receipt.txt",
+      "processing_status": "PROCESSED",
+      "extraction_status": "COMPLETED",
+      "processing_error": null
+    },
+    {
+      "evidence_id": "18e8e906-9a9e-408d-a10b-17c11b935633",
+      "original_filename": "bank_alert.eml",
+      "processing_status": "PROCESSED",
+      "extraction_status": "COMPLETED",
+      "processing_error": null
+    }
+  ],
+  "sha256_integrity_records": [],
+  "extracted_entities": [
+    {
+      "entity_id": "098dc25a-2996-4ef2-afea-05b6b5236cb2",
+      "evidence_id": "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+      "evidence_filename": "receipt.txt",
+      "entity_type": "TRANSACTION_ID",
+      "raw_value": "TXN-INV-1001",
+      "normalized_value": "TXN-INV-1001",
+      "confidence": 0.95,
+      "extraction_method": "REGEX_TXN_ID",
+      "source_location": "line 2",
+      "needs_review": false
+    },
+    {
+      "entity_id": "c80ac967-72fd-4528-bb3d-8462ae171c55",
+      "evidence_id": "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+      "evidence_filename": "receipt.txt",
+      "entity_type": "AMOUNT",
+      "raw_value": "INR 5,000.00",
+      "normalized_value": "INR 5000.00",
+      "confidence": 0.94,
+      "extraction_method": "REGEX_AMOUNT",
+      "source_location": "line 3",
+      "needs_review": false
+    },
+    {
+      "entity_id": "42c850c4-e1d3-4d10-9b08-187480e6f55f",
+      "evidence_id": "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+      "evidence_filename": "receipt.txt",
+      "entity_type": "TIMESTAMP",
+      "raw_value": "2026-11-18 10:15:00 IST",
+      "normalized_value": "2026-11-18 10:15:00 IST",
+      "confidence": 0.92,
+      "extraction_method": "REGEX_TIMESTAMP",
+      "source_location": "line 4",
+      "needs_review": false
+    },
+    {
+      "entity_id": "facfa348-56e9-41ba-a7f7-2c26f24775f0",
+      "evidence_id": "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+      "evidence_filename": "receipt.txt",
+      "entity_type": "ORGANIZATION",
+      "raw_value": "IST",
+      "normalized_value": "IST",
+      "confidence": 0.74,
+      "extraction_method": "SPACY_NER",
+      "source_location": "line 4",
+      "needs_review": true
+    },
+    {
+      "entity_id": "3e00b4c5-3338-41c2-97fb-9d444f9d33b7",
+      "evidence_id": "18e8e906-9a9e-408d-a10b-17c11b935633",
+      "evidence_filename": "bank_alert.eml",
+      "entity_type": "EMAIL_ADDRESS",
+      "raw_value": "alerts@demo-bank.example",
+      "normalized_value": "alerts@demo-bank.example",
+      "confidence": 0.96,
+      "extraction_method": "REGEX_EMAIL",
+      "source_location": "header:from",
+      "needs_review": false
+    },
+    {
+      "entity_id": "24796e22-ad1a-4d48-a5cf-025e910a0b1d",
+      "evidence_id": "18e8e906-9a9e-408d-a10b-17c11b935633",
+      "evidence_filename": "bank_alert.eml",
+      "entity_type": "EMAIL_ADDRESS",
+      "raw_value": "victim@example.com",
+      "normalized_value": "victim@example.com",
+      "confidence": 0.96,
+      "extraction_method": "REGEX_EMAIL",
+      "source_location": "header:to",
+      "needs_review": false
+    },
+    {
+      "entity_id": "4edb8f0e-c2d4-437e-baef-24400bbba2af",
+      "evidence_id": "18e8e906-9a9e-408d-a10b-17c11b935633",
+      "evidence_filename": "bank_alert.eml",
+      "entity_type": "TRANSACTION_ID",
+      "raw_value": "TXN-INV-1001",
+      "normalized_value": "TXN-INV-1001",
+      "confidence": 0.95,
+      "extraction_method": "REGEX_TXN_ID",
+      "source_location": "header:subject",
+      "needs_review": false
+    },
+    {
+      "entity_id": "cfa51cb8-ec86-4c10-b2f5-49161f3904ac",
+      "evidence_id": "18e8e906-9a9e-408d-a10b-17c11b935633",
+      "evidence_filename": "bank_alert.eml",
+      "entity_type": "TIMESTAMP",
+      "raw_value": "Wed, 18 Nov 2026 11:01:00 +0530",
+      "normalized_value": "Wed, 18 Nov 2026 11:01:00 +0530",
+      "confidence": 0.92,
+      "extraction_method": "REGEX_TIMESTAMP",
+      "source_location": "header:date",
+      "needs_review": false
+    },
+    {
+      "entity_id": "23aa8667-313e-4673-8602-272f620d3d11",
+      "evidence_id": "18e8e906-9a9e-408d-a10b-17c11b935633",
+      "evidence_filename": "bank_alert.eml",
+      "entity_type": "TRANSACTION_ID",
+      "raw_value": "TXN-INV-1001",
+      "normalized_value": "TXN-INV-1001",
+      "confidence": 0.95,
+      "extraction_method": "REGEX_TXN_ID",
+      "source_location": "body:line 1",
+      "needs_review": false
+    },
+    {
+      "entity_id": "ab1781f8-ec38-43f4-af6c-0360db70159d",
+      "evidence_id": "18e8e906-9a9e-408d-a10b-17c11b935633",
+      "evidence_filename": "bank_alert.eml",
+      "entity_type": "AMOUNT",
+      "raw_value": "INR 8,000.00",
+      "normalized_value": "INR 8000.00",
+      "confidence": 0.94,
+      "extraction_method": "REGEX_AMOUNT",
+      "source_location": "body:line 1",
+      "needs_review": false
+    },
+    {
+      "entity_id": "098e0aa4-a6c1-4d69-92ef-012079182c18",
+      "evidence_id": "18e8e906-9a9e-408d-a10b-17c11b935633",
+      "evidence_filename": "bank_alert.eml",
+      "entity_type": "ORGANIZATION",
+      "raw_value": "TXN",
+      "normalized_value": "TXN",
+      "confidence": 0.74,
+      "extraction_method": "SPACY_NER",
+      "source_location": "body:line 1",
+      "needs_review": true
+    }
+  ],
+  "evidence_continuity_graph": {
+    "node_count": 12,
+    "edge_count": 11,
+    "nodes": [
+      {
+        "id": "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+        "node_type": "EVIDENCE",
+        "label": "receipt.txt",
+        "sub_type": "TXT",
+        "evidence_code": "E001",
+        "sha256_hash": "8ec99d9cd08c80fa344c6cff2d43f5a6778c514aea210377c78298c139517b94",
+        "processing_status": "PROCESSED",
+        "integrity_status": "RECORDED",
+        "has_contradiction": true,
+        "contradiction_count": 1
+      },
+      {
+        "id": "18e8e906-9a9e-408d-a10b-17c11b935633",
+        "node_type": "EVIDENCE",
+        "label": "bank_alert.eml",
+        "sub_type": "EML",
+        "evidence_code": "E002",
+        "sha256_hash": "f7a2a51a7a6342ef82cc13ea7539fedf92562ce81d674cdf95e130a12491a869",
+        "processing_status": "PROCESSED",
+        "integrity_status": "RECORDED",
+        "has_contradiction": true,
+        "contradiction_count": 1
+      },
+      {
+        "id": "ENT::TRANSACTION_ID::TXN-INV-1001",
+        "node_type": "ENTITY",
+        "label": "TXN-INV-1001",
+        "sub_type": "TRANSACTION_ID",
+        "raw_values": [
+          "TXN-INV-1001"
+        ],
+        "needs_review": false
+      },
+      {
+        "id": "ENT::AMOUNT::INR 5000.00",
+        "node_type": "ENTITY",
+        "label": "INR 5000.00",
+        "sub_type": "AMOUNT",
+        "raw_values": [
+          "INR 5,000.00"
+        ],
+        "needs_review": false
+      },
+      {
+        "id": "ENT::ORGANIZATION::IST",
+        "node_type": "ENTITY",
+        "label": "IST",
+        "sub_type": "ORGANIZATION",
+        "raw_values": [
+          "IST"
+        ],
+        "needs_review": true
+      },
+      {
+        "id": "ENT::EMAIL_ADDRESS::alerts@demo-bank.example",
+        "node_type": "ENTITY",
+        "label": "alerts@demo-bank.example",
+        "sub_type": "EMAIL_ADDRESS",
+        "raw_values": [
+          "alerts@demo-bank.example"
+        ],
+        "needs_review": false
+      },
+      {
+        "id": "ENT::EMAIL_ADDRESS::victim@example.com",
+        "node_type": "ENTITY",
+        "label": "victim@example.com",
+        "sub_type": "EMAIL_ADDRESS",
+        "raw_values": [
+          "victim@example.com"
+        ],
+        "needs_review": false
+      },
+      {
+        "id": "ENT::AMOUNT::INR 8000.00",
+        "node_type": "ENTITY",
+        "label": "INR 8000.00",
+        "sub_type": "AMOUNT",
+        "raw_values": [
+          "INR 8,000.00"
+        ],
+        "needs_review": false
+      },
+      {
+        "id": "ENT::ORGANIZATION::TXN",
+        "node_type": "ENTITY",
+        "label": "TXN",
+        "sub_type": "ORGANIZATION",
+        "raw_values": [
+          "TXN"
+        ],
+        "needs_review": true
+      },
+      {
+        "id": "f3666d5a-a11b-4ba6-b385-f767d18e96bb",
+        "node_type": "EVENT",
+        "label": "User-reported incident date",
+        "sub_type": "VALID",
+        "timestamp": "2026-11-18",
+        "precision": "DATE_ONLY",
+        "evidence_id": null,
+        "has_contradiction": false
+      },
+      {
+        "id": "695ce65f-dde3-4c18-89da-fe3902f89c29",
+        "node_type": "EVENT",
+        "label": "Payment record: receipt.txt",
+        "sub_type": "CONFLICTING",
+        "timestamp": "2026-11-18 10:15:00 IST",
+        "precision": "CONFLICTING",
+        "evidence_id": "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+        "has_contradiction": true
+      },
+      {
+        "id": "916f9ff2-ba9a-49ca-9974-5844ee662dd3",
+        "node_type": "EVENT",
+        "label": "Payment record: bank_alert.eml",
+        "sub_type": "CONFLICTING",
+        "timestamp": "Wed, 18 Nov 2026 11:01:00 +0530",
+        "precision": "CONFLICTING",
+        "evidence_id": "18e8e906-9a9e-408d-a10b-17c11b935633",
+        "has_contradiction": true
+      }
+    ],
+    "edges": [
+      {
+        "relationship_id": "e8510038-be01-4abd-9445-a49e4d6afb76",
+        "source": "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+        "target": "ENT::TRANSACTION_ID::TXN-INV-1001",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.95,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence 'receipt.txt' contains TRANSACTION_ID 'TXN-INV-1001' (normalized: 'TXN-INV-1001') at line 2.",
+        "supporting_evidence_ids": [
+          "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0"
+        ],
+        "generation_method": "REGEX_TXN_ID"
+      },
+      {
+        "relationship_id": "a36dbc60-3930-4303-a079-b5e2db38e210",
+        "source": "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+        "target": "ENT::AMOUNT::INR 5000.00",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.94,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence 'receipt.txt' contains AMOUNT 'INR 5,000.00' (normalized: 'INR 5000.00') at line 3.",
+        "supporting_evidence_ids": [
+          "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0"
+        ],
+        "generation_method": "REGEX_AMOUNT"
+      },
+      {
+        "relationship_id": "591a19eb-26cd-42fa-ae1c-3e6bbf6ffbdf",
+        "source": "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+        "target": "ENT::ORGANIZATION::IST",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.74,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence 'receipt.txt' contains ORGANIZATION 'IST' (normalized: 'IST') at line 4.",
+        "supporting_evidence_ids": [
+          "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0"
+        ],
+        "generation_method": "SPACY_NER"
+      },
+      {
+        "relationship_id": "b65a0679-9ed4-411a-bb86-591676d83de4",
+        "source": "18e8e906-9a9e-408d-a10b-17c11b935633",
+        "target": "ENT::EMAIL_ADDRESS::alerts@demo-bank.example",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.96,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence 'bank_alert.eml' contains EMAIL_ADDRESS 'alerts@demo-bank.example' (normalized: 'alerts@demo-bank.example') at header:from.",
+        "supporting_evidence_ids": [
+          "18e8e906-9a9e-408d-a10b-17c11b935633"
+        ],
+        "generation_method": "REGEX_EMAIL"
+      },
+      {
+        "relationship_id": "b8a0a020-b81a-4db6-b2d6-059a88ffb6ba",
+        "source": "18e8e906-9a9e-408d-a10b-17c11b935633",
+        "target": "ENT::EMAIL_ADDRESS::victim@example.com",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.96,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence 'bank_alert.eml' contains EMAIL_ADDRESS 'victim@example.com' (normalized: 'victim@example.com') at header:to.",
+        "supporting_evidence_ids": [
+          "18e8e906-9a9e-408d-a10b-17c11b935633"
+        ],
+        "generation_method": "REGEX_EMAIL"
+      },
+      {
+        "relationship_id": "fdf178d6-4805-416c-804b-1b51afbec434",
+        "source": "18e8e906-9a9e-408d-a10b-17c11b935633",
+        "target": "ENT::TRANSACTION_ID::TXN-INV-1001",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.95,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence 'bank_alert.eml' contains TRANSACTION_ID 'TXN-INV-1001' (normalized: 'TXN-INV-1001') at header:subject.",
+        "supporting_evidence_ids": [
+          "18e8e906-9a9e-408d-a10b-17c11b935633"
+        ],
+        "generation_method": "REGEX_TXN_ID"
+      },
+      {
+        "relationship_id": "cef9e33f-0dcd-4cd9-a80d-8bd15257dc42",
+        "source": "18e8e906-9a9e-408d-a10b-17c11b935633",
+        "target": "ENT::AMOUNT::INR 8000.00",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.94,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence 'bank_alert.eml' contains AMOUNT 'INR 8,000.00' (normalized: 'INR 8000.00') at body:line 1.",
+        "supporting_evidence_ids": [
+          "18e8e906-9a9e-408d-a10b-17c11b935633"
+        ],
+        "generation_method": "REGEX_AMOUNT"
+      },
+      {
+        "relationship_id": "fb71af96-603c-4050-9c60-dc5b7448a629",
+        "source": "18e8e906-9a9e-408d-a10b-17c11b935633",
+        "target": "ENT::ORGANIZATION::TXN",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.74,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence 'bank_alert.eml' contains ORGANIZATION 'TXN' (normalized: 'TXN') at body:line 1.",
+        "supporting_evidence_ids": [
+          "18e8e906-9a9e-408d-a10b-17c11b935633"
+        ],
+        "generation_method": "SPACY_NER"
+      },
+      {
+        "relationship_id": "f4220608-0b02-4126-bddb-259d15b4a0d4",
+        "source": "695ce65f-dde3-4c18-89da-fe3902f89c29",
+        "target": "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+        "relationship_type": "REFERENCES",
+        "confidence": 0.96,
+        "review_status": "CONFLICTING",
+        "explanation": "Timeline event 'Payment record: receipt.txt' was reconstructed from 'receipt.txt'.",
+        "supporting_evidence_ids": [
+          "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0"
+        ],
+        "generation_method": "REGEX_TIMESTAMP"
+      },
+      {
+        "relationship_id": "511bc251-9c58-4d8f-8674-5ba9c2a6206c",
+        "source": "916f9ff2-ba9a-49ca-9974-5844ee662dd3",
+        "target": "18e8e906-9a9e-408d-a10b-17c11b935633",
+        "relationship_type": "REFERENCES",
+        "confidence": 0.97,
+        "review_status": "CONFLICTING",
+        "explanation": "Timeline event 'Payment record: bank_alert.eml' was reconstructed from 'bank_alert.eml'.",
+        "supporting_evidence_ids": [
+          "18e8e906-9a9e-408d-a10b-17c11b935633"
+        ],
+        "generation_method": "EMAIL_HEADER_DATE"
+      },
+      {
+        "relationship_id": "1eebd779-f606-4ca1-9954-7111909f5972",
+        "source": "18e8e906-9a9e-408d-a10b-17c11b935633",
+        "target": "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+        "relationship_type": "SAME_TRANSACTION",
+        "confidence": 0.96,
+        "review_status": "CONFLICTING",
+        "explanation": "'bank_alert.eml' and 'receipt.txt' share the exact transaction identifier 'TXN-INV-1001'. Note: A contradiction was detected between these two artifacts.",
+        "supporting_evidence_ids": [
+          "18e8e906-9a9e-408d-a10b-17c11b935633",
+          "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0"
+        ],
+        "generation_method": "DETERMINISTIC_EXACT_MATCH"
+      }
+    ]
+  },
+  "chronological_incident_timeline": [
+    {
+      "event_id": "f3666d5a-a11b-4ba6-b385-f767d18e96bb",
+      "title": "User-reported incident date",
+      "description": "Date entered by user in incident record: 2026-11-18",
+      "evidence_id": null,
+      "evidence_filename": null,
+      "original_timestamp": "2026-11-18",
+      "normalized_timestamp": "2026-11-18T00:00:00",
+      "timezone": "UNSPECIFIED",
+      "timestamp_precision": "DATE_ONLY",
+      "timestamp_status": "VALID",
+      "conflict_group_id": null
+    },
+    {
+      "event_id": "695ce65f-dde3-4c18-89da-fe3902f89c29",
+      "title": "Payment record: receipt.txt",
+      "description": "Source: receipt.txt. TRANSACTION_ID: TXN-INV-1001; AMOUNT: INR 5000.00",
+      "evidence_id": "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+      "evidence_filename": "receipt.txt",
+      "original_timestamp": "2026-11-18 10:15:00 IST",
+      "normalized_timestamp": "2026-11-18T10:15:00",
+      "timezone": "IST",
+      "timestamp_precision": "CONFLICTING",
+      "timestamp_status": "CONFLICTING",
+      "conflict_group_id": "CONFLICT-TXN-INV-1001"
+    },
+    {
+      "event_id": "916f9ff2-ba9a-49ca-9974-5844ee662dd3",
+      "title": "Payment record: bank_alert.eml",
+      "description": "Source: bank_alert.eml. TRANSACTION_ID: TXN-INV-1001; AMOUNT: INR 8000.00",
+      "evidence_id": "18e8e906-9a9e-408d-a10b-17c11b935633",
+      "evidence_filename": "bank_alert.eml",
+      "original_timestamp": "Wed, 18 Nov 2026 11:01:00 +0530",
+      "normalized_timestamp": "2026-11-18T11:01:00",
+      "timezone": "UTC+05:30",
+      "timestamp_precision": "CONFLICTING",
+      "timestamp_status": "CONFLICTING",
+      "conflict_group_id": "CONFLICT-TXN-INV-1001"
+    }
+  ],
+  "missing_information": {
+    "completeness_score": 20.0,
+    "completeness_formula": "(2 AVAILABLE) / (10 total requirements - 0 NOT_APPLICABLE) * 100 = 20.0%",
+    "items": [
+      {
+        "requirement_key": "suspicious_phone_number",
+        "title": "Suspicious Phone Number",
+        "status": "MISSING",
+        "rationale": "No phone number has been extracted from current evidence.",
+        "recommendation": "Upload screenshots or call logs containing the caller/sender phone number if available."
+      },
+      {
+        "requirement_key": "suspicious_url",
+        "title": "Suspicious Website URL / Domain",
+        "status": "MISSING",
+        "rationale": "No suspicious URL or domain was found in uploaded evidence.",
+        "recommendation": "Record the suspicious URL or domain from messages or browser history (do not visit or execute it)."
+      },
+      {
+        "requirement_key": "original_message",
+        "title": "Original Impersonation Message",
+        "status": "MISSING",
+        "rationale": "Original impersonation message screenshot or chat export has not been provided.",
+        "recommendation": "Include the original chat export or full screenshot showing message context."
+      },
+      {
+        "requirement_key": "beneficiary_details",
+        "title": "Beneficiary Account / Recipient Details",
+        "status": "MISSING",
+        "rationale": "Beneficiary account or recipient identifier has not been captured.",
+        "recommendation": "Include the beneficiary account or UPI handle shown on the payment confirmation if available."
+      },
+      {
+        "requirement_key": "call_record",
+        "title": "Support Call Record / Log",
+        "status": "MISSING",
+        "rationale": "No call log or phone contact record has been uploaded.",
+        "recommendation": "Export call log history (date, number, duration) if phone contact occurred."
+      }
+    ],
+    "all_gap_requirements": [
+      {
+        "requirement_key": "suspicious_phone_number",
+        "title": "Suspicious Phone Number",
+        "category": "Communication Identifiers",
+        "status": "MISSING",
+        "rationale": "No phone number has been extracted from current evidence.",
+        "recommendation": "Upload screenshots or call logs containing the caller/sender phone number if available.",
+        "supporting_evidence_ids": []
+      },
+      {
+        "requirement_key": "suspicious_url",
+        "title": "Suspicious Website URL / Domain",
+        "category": "Technical Indicators",
+        "status": "MISSING",
+        "rationale": "No suspicious URL or domain was found in uploaded evidence.",
+        "recommendation": "Record the suspicious URL or domain from messages or browser history (do not visit or execute it).",
+        "supporting_evidence_ids": []
+      },
+      {
+        "requirement_key": "original_message",
+        "title": "Original Impersonation Message",
+        "category": "Communication Artifacts",
+        "status": "MISSING",
+        "rationale": "Original impersonation message screenshot or chat export has not been provided.",
+        "recommendation": "Include the original chat export or full screenshot showing message context.",
+        "supporting_evidence_ids": []
+      },
+      {
+        "requirement_key": "transaction_amount",
+        "title": "Transaction Amount",
+        "category": "Financial Records",
+        "status": "CONFLICTED",
+        "rationale": "Transaction 'TXN-INV-1001' shows conflicting monetary amounts: 'bank_alert.eml' reports 'INR 8000.00' while 'receipt.txt' reports 'INR 5000.00'.",
+        "recommendation": "Provide a payment receipt, statement line, or alert mentioning the exact transaction amount.",
+        "supporting_evidence_ids": [
+          "18e8e906-9a9e-408d-a10b-17c11b935633",
+          "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0"
+        ]
+      },
+      {
+        "requirement_key": "transaction_identifier",
+        "title": "Transaction Reference / UTR / UPI ID",
+        "category": "Financial Records",
+        "status": "AVAILABLE",
+        "rationale": "Transaction reference identifier extracted.",
+        "recommendation": "Add the complete transaction receipt or bank SMS showing the UTR or transaction ID if available.",
+        "supporting_evidence_ids": [
+          "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+          "18e8e906-9a9e-408d-a10b-17c11b935633"
+        ]
+      },
+      {
+        "requirement_key": "transaction_timestamp",
+        "title": "Consistent Transaction Timestamp",
+        "category": "Chronology & Integrity",
+        "status": "CONFLICTED",
+        "rationale": "Transaction timestamps conflict across records (2026-11-18 10:15:00 IST; Wed, 18 Nov 2026 11:01:00 +0530). Do not discard either record; review discrepancy.",
+        "recommendation": "Review any conflicting timestamps across payment receipts and bank emails, and include timezone context.",
+        "supporting_evidence_ids": [
+          "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+          "18e8e906-9a9e-408d-a10b-17c11b935633"
+        ]
+      },
+      {
+        "requirement_key": "beneficiary_details",
+        "title": "Beneficiary Account / Recipient Details",
+        "category": "Financial Records",
+        "status": "MISSING",
+        "rationale": "Beneficiary account or recipient identifier has not been captured.",
+        "recommendation": "Include the beneficiary account or UPI handle shown on the payment confirmation if available.",
+        "supporting_evidence_ids": []
+      },
+      {
+        "requirement_key": "banking_notification",
+        "title": "Banking Notification / Email Header Record",
+        "category": "Communication Artifacts",
+        "status": "AVAILABLE",
+        "rationale": "Original .eml banking notification with email headers is preserved.",
+        "recommendation": "Export and upload the original .eml email file rather than only a screenshot so headers can be inspected.",
+        "supporting_evidence_ids": [
+          "18e8e906-9a9e-408d-a10b-17c11b935633"
+        ]
+      },
+      {
+        "requirement_key": "call_record",
+        "title": "Support Call Record / Log",
+        "category": "Communication Artifacts",
+        "status": "MISSING",
+        "rationale": "No call log or phone contact record has been uploaded.",
+        "recommendation": "Export call log history (date, number, duration) if phone contact occurred.",
+        "supporting_evidence_ids": []
+      },
+      {
+        "requirement_key": "relationship_verification",
+        "title": "User-Reviewed Evidence Connections",
+        "category": "Graph Continuity",
+        "status": "UNVERIFIED",
+        "rationale": "0 suggested cross-evidence link(s) await user review (0 confirmed so far).",
+        "recommendation": "Review pending AI-suggested relationships in the Evidence Graph and approve or reject each link.",
+        "supporting_evidence_ids": [
+          "18e8e906-9a9e-408d-a10b-17c11b935633",
+          "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0"
+        ]
+      }
+    ]
+  },
+  "conflicting_timestamps": [
+    {
+      "event_id": "695ce65f-dde3-4c18-89da-fe3902f89c29",
+      "evidence_id": "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+      "evidence_filename": "receipt.txt",
+      "original_timestamp": "2026-11-18 10:15:00 IST",
+      "conflict_group_id": "CONFLICT-TXN-INV-1001"
+    },
+    {
+      "event_id": "916f9ff2-ba9a-49ca-9974-5844ee662dd3",
+      "evidence_id": "18e8e906-9a9e-408d-a10b-17c11b935633",
+      "evidence_filename": "bank_alert.eml",
+      "original_timestamp": "Wed, 18 Nov 2026 11:01:00 +0530",
+      "conflict_group_id": "CONFLICT-TXN-INV-1001"
+    }
+  ],
+  "unverified_relationships": [
+    {
+      "relationship_id": "e8510038-be01-4abd-9445-a49e4d6afb76",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.95,
+      "explanation": "Evidence 'receipt.txt' contains TRANSACTION_ID 'TXN-INV-1001' (normalized: 'TXN-INV-1001') at line 2.",
+      "supporting_evidence_ids": [
+        "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0"
+      ]
+    },
+    {
+      "relationship_id": "a36dbc60-3930-4303-a079-b5e2db38e210",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.94,
+      "explanation": "Evidence 'receipt.txt' contains AMOUNT 'INR 5,000.00' (normalized: 'INR 5000.00') at line 3.",
+      "supporting_evidence_ids": [
+        "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0"
+      ]
+    },
+    {
+      "relationship_id": "591a19eb-26cd-42fa-ae1c-3e6bbf6ffbdf",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.74,
+      "explanation": "Evidence 'receipt.txt' contains ORGANIZATION 'IST' (normalized: 'IST') at line 4.",
+      "supporting_evidence_ids": [
+        "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0"
+      ]
+    },
+    {
+      "relationship_id": "b65a0679-9ed4-411a-bb86-591676d83de4",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.96,
+      "explanation": "Evidence 'bank_alert.eml' contains EMAIL_ADDRESS 'alerts@demo-bank.example' (normalized: 'alerts@demo-bank.example') at header:from.",
+      "supporting_evidence_ids": [
+        "18e8e906-9a9e-408d-a10b-17c11b935633"
+      ]
+    },
+    {
+      "relationship_id": "b8a0a020-b81a-4db6-b2d6-059a88ffb6ba",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.96,
+      "explanation": "Evidence 'bank_alert.eml' contains EMAIL_ADDRESS 'victim@example.com' (normalized: 'victim@example.com') at header:to.",
+      "supporting_evidence_ids": [
+        "18e8e906-9a9e-408d-a10b-17c11b935633"
+      ]
+    },
+    {
+      "relationship_id": "fdf178d6-4805-416c-804b-1b51afbec434",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.95,
+      "explanation": "Evidence 'bank_alert.eml' contains TRANSACTION_ID 'TXN-INV-1001' (normalized: 'TXN-INV-1001') at header:subject.",
+      "supporting_evidence_ids": [
+        "18e8e906-9a9e-408d-a10b-17c11b935633"
+      ]
+    },
+    {
+      "relationship_id": "cef9e33f-0dcd-4cd9-a80d-8bd15257dc42",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.94,
+      "explanation": "Evidence 'bank_alert.eml' contains AMOUNT 'INR 8,000.00' (normalized: 'INR 8000.00') at body:line 1.",
+      "supporting_evidence_ids": [
+        "18e8e906-9a9e-408d-a10b-17c11b935633"
+      ]
+    },
+    {
+      "relationship_id": "fb71af96-603c-4050-9c60-dc5b7448a629",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.74,
+      "explanation": "Evidence 'bank_alert.eml' contains ORGANIZATION 'TXN' (normalized: 'TXN') at body:line 1.",
+      "supporting_evidence_ids": [
+        "18e8e906-9a9e-408d-a10b-17c11b935633"
+      ]
+    }
+  ],
+  "user_confirmed_relationships": [],
+  "ai_generated_interpretations": {
+    "label": "Deterministic Rule-Based Summary (No External LLM Configured)",
+    "llm_used": false,
+    "extracted_information": [
+      {
+        "statement": "2 evidence file(s) preserved in encrypted vault with recorded SHA-256 fingerprints: receipt.txt, bank_alert.eml.",
+        "supporting_evidence_ids": [
+          "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+          "18e8e906-9a9e-408d-a10b-17c11b935633"
+        ],
+        "confidence": "EXTRACTED"
+      },
+      {
+        "statement": "Extracted Amount: INR 5000.00, INR 8000.00.",
+        "supporting_evidence_ids": [
+          "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+          "18e8e906-9a9e-408d-a10b-17c11b935633"
+        ],
+        "confidence": "EXTRACTED"
+      },
+      {
+        "statement": "Extracted Email Address: alerts@demo-bank.example, victim@example.com.",
+        "supporting_evidence_ids": [
+          "18e8e906-9a9e-408d-a10b-17c11b935633"
+        ],
+        "confidence": "EXTRACTED"
+      },
+      {
+        "statement": "Extracted Organization: IST, TXN.",
+        "supporting_evidence_ids": [
+          "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+          "18e8e906-9a9e-408d-a10b-17c11b935633"
+        ],
+        "confidence": "EXTRACTED"
+      },
+      {
+        "statement": "Extracted Transaction Id: TXN-INV-1001.",
+        "supporting_evidence_ids": [
+          "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+          "18e8e906-9a9e-408d-a10b-17c11b935633"
+        ],
+        "confidence": "EXTRACTED"
+      }
+    ],
+    "user_provided_information": [
+      {
+        "statement": "Incident Title: 'Fraud Case' (Category: Online financial fraud).",
+        "supporting_evidence_ids": [],
+        "confidence": "USER_ENTERED"
+      },
+      {
+        "statement": "User Description: Investigating digital fraud artifacts.",
+        "supporting_evidence_ids": [],
+        "confidence": "USER_ENTERED"
+      },
+      {
+        "statement": "User-reported incident date: 2026-11-18.",
+        "supporting_evidence_ids": [],
+        "confidence": "USER_ENTERED"
+      }
+    ],
+    "system_generated_interpretation": [
+      {
+        "statement": "[CONFLICTING | 96%] 'bank_alert.eml' and 'receipt.txt' share the exact transaction identifier 'TXN-INV-1001'. Note: A contradiction was detected between these two artifacts.",
+        "supporting_evidence_ids": [
+          "18e8e906-9a9e-408d-a10b-17c11b935633",
+          "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0"
+        ],
+        "confidence": "CONFLICTING"
+      }
+    ],
+    "unresolved_information": [
+      {
+        "statement": "Conflicting timestamp in 'receipt.txt': '2026-11-18 10:15:00 IST' (conflict group CONFLICT-TXN-INV-1001).",
+        "supporting_evidence_ids": [
+          "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0"
+        ],
+        "confidence": "CONFLICTING"
+      },
+      {
+        "statement": "Conflicting timestamp in 'bank_alert.eml': 'Wed, 18 Nov 2026 11:01:00 +0530' (conflict group CONFLICT-TXN-INV-1001).",
+        "supporting_evidence_ids": [
+          "18e8e906-9a9e-408d-a10b-17c11b935633"
+        ],
+        "confidence": "CONFLICTING"
+      },
+      {
+        "statement": "[MISSING] Suspicious Phone Number: No phone number has been extracted from current evidence.",
+        "supporting_evidence_ids": [],
+        "confidence": "MISSING"
+      },
+      {
+        "statement": "[MISSING] Suspicious Website URL / Domain: No suspicious URL or domain was found in uploaded evidence.",
+        "supporting_evidence_ids": [],
+        "confidence": "MISSING"
+      },
+      {
+        "statement": "[MISSING] Original Impersonation Message: Original impersonation message screenshot or chat export has not been provided.",
+        "supporting_evidence_ids": [],
+        "confidence": "MISSING"
+      },
+      {
+        "statement": "[CONFLICTED] Transaction Amount: Transaction 'TXN-INV-1001' shows conflicting monetary amounts: 'bank_alert.eml' reports 'INR 8000.00' while 'receipt.txt' reports 'INR 5000.00'.",
+        "supporting_evidence_ids": [
+          "18e8e906-9a9e-408d-a10b-17c11b935633",
+          "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0"
+        ],
+        "confidence": "CONFLICTED"
+      },
+      {
+        "statement": "[CONFLICTED] Consistent Transaction Timestamp: Transaction timestamps conflict across records (2026-11-18 10:15:00 IST; Wed, 18 Nov 2026 11:01:00 +0530). Do not discard either record; review discrepancy.",
+        "supporting_evidence_ids": [
+          "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+          "18e8e906-9a9e-408d-a10b-17c11b935633"
+        ],
+        "confidence": "CONFLICTED"
+      },
+      {
+        "statement": "[MISSING] Beneficiary Account / Recipient Details: Beneficiary account or recipient identifier has not been captured.",
+        "supporting_evidence_ids": [],
+        "confidence": "MISSING"
+      },
+      {
+        "statement": "[MISSING] Support Call Record / Log: No call log or phone contact record has been uploaded.",
+        "supporting_evidence_ids": [],
+        "confidence": "MISSING"
+      },
+      {
+        "statement": "[UNVERIFIED] User-Reviewed Evidence Connections: 0 suggested cross-evidence link(s) await user review (0 confirmed so far).",
+        "supporting_evidence_ids": [
+          "18e8e906-9a9e-408d-a10b-17c11b935633",
+          "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0"
+        ],
+        "confidence": "UNVERIFIED"
+      }
+    ]
+  },
+  "contradictions_report": [
+    {
+      "contradiction_id": "96f169bb-6449-4877-89f6-bc185f2e8dad",
+      "category": "TIMESTAMP_CONTRADICTION",
+      "severity": "HIGH",
+      "confidence": 0.94,
+      "resolution_status": "UNRESOLVED",
+      "affected_evidence_ids": [
+        "18e8e906-9a9e-408d-a10b-17c11b935633",
+        "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0"
+      ],
+      "conflicting_values": [
+        {
+          "evidence_id": "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+          "evidence_filename": "receipt.txt",
+          "field": "timestamp",
+          "raw_value": "2026-11-18 10:15:00 IST",
+          "normalized_value": "2026-11-18T10:15:00",
+          "source_location": "REGEX_TIMESTAMP"
+        },
+        {
+          "evidence_id": "18e8e906-9a9e-408d-a10b-17c11b935633",
+          "evidence_filename": "bank_alert.eml",
+          "field": "timestamp",
+          "raw_value": "Wed, 18 Nov 2026 11:01:00 +0530",
+          "normalized_value": "2026-11-18T11:01:00",
+          "source_location": "EMAIL_HEADER_DATE"
+        }
+      ],
+      "explanation": "Records 'receipt.txt' (2026-11-18 10:15:00 IST) and 'bank_alert.eml' (Wed, 18 Nov 2026 11:01:00 +0530) both reference transaction 'TXN-INV-1001', but their timestamps disagree by 46.0 minutes.",
+      "resolutions": []
+    },
+    {
+      "contradiction_id": "9a680dff-ea0d-46f5-ac3b-751f22927f90",
+      "category": "TRANSACTION_INCONSISTENCY",
+      "severity": "HIGH",
+      "confidence": 0.96,
+      "resolution_status": "EXPLAINED",
+      "affected_evidence_ids": [
+        "18e8e906-9a9e-408d-a10b-17c11b935633",
+        "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0"
+      ],
+      "conflicting_values": [
+        {
+          "evidence_id": "18e8e906-9a9e-408d-a10b-17c11b935633",
+          "evidence_filename": "bank_alert.eml",
+          "field": "amount",
+          "raw_value": "INR 8,000.00",
+          "normalized_value": "INR 8000.00",
+          "source_location": "body:line 1"
+        },
+        {
+          "evidence_id": "37c9edda-0cb5-46fd-bf44-6d6a06fb4ba0",
+          "evidence_filename": "receipt.txt",
+          "field": "amount",
+          "raw_value": "INR 5,000.00",
+          "normalized_value": "INR 5000.00",
+          "source_location": "line 3"
+        }
+      ],
+      "explanation": "Transaction 'TXN-INV-1001' shows conflicting monetary amounts: 'bank_alert.eml' reports 'INR 8000.00' while 'receipt.txt' reports 'INR 5000.00'.",
+      "resolutions": [
+        {
+          "resolution_type": "EXPLAINED",
+          "explanation": "Bank email included separate fee batch.",
+          "created_at": "2026-12-14T16:24:39.796261"
+        }
+      ]
+    }
+  ],
+  "disclaimer": "TECHNICAL LIMITATIONS & DISCLAIMER: This report was generated by ECHO (Evidence Continuity & Holistic Online-Abuse Support) to help organize user-provided digital artifacts. SHA-256 fingerprints verify only whether a stored file matches its bytes recorded at upload; they do not prove that a screenshot, email, or document was authentic or unaltered prior to upload. AI-suggested or system-generated relationships are investigative aids, not established facts, unless explicitly confirmed by the user within ECHO. This report is NOT legally certified, does not constitute legal advice, and is NOT automatically admissible in court."
+}

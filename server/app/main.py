@@ -8,7 +8,22 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
-from app.api import audit, auth, dashboard, demo, evidence, gaps, graph, incidents, reports, summary, timeline
+from app.api import (
+    assistant,
+    audit,
+    auth,
+    contradictions,
+    dashboard,
+    demo,
+    evidence,
+    gaps,
+    graph,
+    incidents,
+    intelligence,
+    reports,
+    summary,
+    timeline,
+)
 from app.core.config import get_settings
 from app.database.base import Base
 from app.database.session import engine
@@ -81,6 +96,9 @@ def create_app() -> FastAPI:
     app.include_router(reports.router, prefix="/api")
     app.include_router(audit.router, prefix="/api")
     app.include_router(demo.router, prefix="/api")
+    app.include_router(contradictions.router, prefix="/api")
+    app.include_router(assistant.router, prefix="/api")
+    app.include_router(intelligence.router, prefix="/api")
 
     return app
 

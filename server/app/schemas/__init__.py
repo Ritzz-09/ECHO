@@ -155,7 +155,7 @@ class RelationshipCreateRequest(BaseModel):
 
 
 class RelationshipReviewRequest(BaseModel):
-    decision: str = Field(pattern="^(APPROVE|REJECT|UNCERTAIN)$")
+    decision: str = Field(pattern="^(APPROVE|REJECT|UNCERTAIN|CONFLICTING|UNDO)$")
 
 
 class RelationshipResponse(BaseModel):
@@ -170,7 +170,11 @@ class RelationshipResponse(BaseModel):
     explanation: str
     supporting_evidence_ids: List[str]
     review_status: str
+    previous_review_status: Optional[str] = None
     generation_method: str
+    matching_method: Optional[str] = None
+    related_entity: Optional[str] = None
+    supporting_entities: List[Dict[str, Any]] = Field(default_factory=list)
     created_at: datetime
     reviewed_at: Optional[datetime] = None
 
@@ -312,8 +316,98 @@ class DashboardSummaryResponse(BaseModel):
     suggested_relationships_pending: int
     integrity_warnings: int
     unresolved_evidence_gaps: int
+    unresolved_contradictions: int = 0
+    high_severity_contradictions: int = 0
     category_distribution: List[Dict[str, Any]]
     processing_status_distribution: List[Dict[str, Any]]
     relationship_status_distribution: List[Dict[str, Any]]
     activity_timeline: List[Dict[str, Any]]
     recent_incidents: List[IncidentResponse]
+
+
+# --- Contradictions & Inconsistencies ---
+class ContradictionResolutionRequest(BaseModel):
+    resolution_type: str = Field(pattern="^(RESOLVED|EXPLAINED|FALSE_POSITIVE|REOPENED)$")
+    explanation: str = Field(min_length=3, max_length=2000)
+
+
+class ContradictionResolutionResponse(BaseModel):
+    id: str
+    contradiction_id: str
+    user_id: str
+    resolution_type: str
+    explanation: str
+    created_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class ContradictionResponse(BaseModel):
+    id: str
+    incident_id: str
+    category: str
+    severity: str
+    confidence: float
+    affected_evidence_ids: List[str]
+    conflicting_values: List[Dict[str, Any]]
+    source_locations: List[str]
+    explanation: str
+    resolution_status: str
+    created_at: datetime
+    updated_at: datetime
+    resolutions: List[ContradictionResolutionResponse] = Field(default_factory=list)
+
+    model_config = {"from_attributes": True}
+
+
+class ContradictionSummaryResponse(BaseModel):
+    incident_id: str
+    total: int
+    unresolved: int
+    resolved: int
+    by_severity: Dict[str, int]
+    by_category: Dict[str, int]
+    contradictions: List[ContradictionResponse]
+
+
+# --- Investigation Assistant ---
+class AssistantChatRequest(BaseModel):
+    question: str = Field(min_length=2, max_length=2000)
+    use_llm: bool = False
+
+
+class AssistantSourceReference(BaseModel):
+    evidence_id: str
+    evidence_code: str
+    filename: str
+    excerpt: str
+    source_location: Optional[str] = None
+
+
+class AssistantMessageResponse(BaseModel):
+    id: str
+    conversation_id: str
+    role: str
+    content: str
+    source_references: List[AssistantSourceReference] = Field(default_factory=list)
+    tool_calls_used: List[str] = Field(default_factory=list)
+    fact_separation: Dict[str, Any] = Field(default_factory=dict)
+    created_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class AssistantConversationResponse(BaseModel):
+    conversation_id: str
+    incident_id: str
+    messages: List[AssistantMessageResponse]
+
+
+class IntelligenceAnalyzeResponse(BaseModel):
+    incident_id: str
+    events_count: int
+    relationships_count: int
+    contradictions_count: int
+    gaps_count: int
+    completeness_score: float
+

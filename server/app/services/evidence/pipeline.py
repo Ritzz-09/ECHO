@@ -136,12 +136,16 @@ def process_evidence_background(evidence_id: str, actor_user_id: str) -> None:
 def _run_intelligence_hooks(db: Session, incident_id: str) -> None:
     try:
         from app.services.timeline.timeline_engine import reconstruct_timeline_for_incident
+        from app.services.contradiction_engine.contradiction_service import (
+            detect_contradictions_for_incident,
+        )
         from app.services.graph.graph_engine import rebuild_graph_for_incident
         from app.services.gaps.gap_engine import analyze_gaps_for_incident
 
         reconstruct_timeline_for_incident(db, incident_id)
+        detect_contradictions_for_incident(db, incident_id)
         rebuild_graph_for_incident(db, incident_id)
         analyze_gaps_for_incident(db, incident_id)
     except ImportError:
-        # Phase 3 modules not yet installed during Phase 2 unit checks
+        # Fallback if optional module not present
         pass

@@ -2,9 +2,12 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import cytoscape from 'cytoscape';
 import {
   Check,
+  ExternalLink,
+  GitBranch,
   Maximize2,
   Plus,
   RefreshCw,
+  RotateCcw,
   Search,
   X,
   ZoomIn,
@@ -17,8 +20,9 @@ import { StatusBadge } from '../StatusBadge';
 export const GraphTab: React.FC<{
   incidentId: string;
   highlightEvidenceId?: string | null;
+  onOpenEvidence?: (evidenceId: string) => void;
   onChanged: () => void;
-}> = ({ incidentId, highlightEvidenceId, onChanged }) => {
+}> = ({ incidentId, highlightEvidenceId, onOpenEvidence, onChanged }) => {
   const cyContainerRef = useRef<HTMLDivElement>(null);
   const cyInstanceRef = useRef<cytoscape.Core | null>(null);
 
@@ -27,6 +31,8 @@ export const GraphTab: React.FC<{
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
   const [entityTypeFilter, setEntityTypeFilter] = useState<string>('ALL');
+  const [evidenceFormatFilter, setEvidenceFormatFilter] = useState<string>('ALL');
+  const [expandedNodeId, setExpandedNodeId] = useState<string | null>(null);
   const [visibleNodeTypes, setVisibleNodeTypes] = useState<Record<string, boolean>>({
     EVIDENCE: true,
     ENTITY: true,
@@ -70,12 +76,35 @@ export const GraphTab: React.FC<{
     return Array.from(set).sort();
   }, [graph]);
 
+  const evidenceFormats = useMemo(() => {
+    if (!graph) return [];
+    const set = new Set<string>();
+    graph.nodes
+      .filter((n) => n.node_type === 'EVIDENCE' && n.sub_type)
+      .forEach((n) => set.add(n.sub_type));
+    return Array.from(set).sort();
+  }, [graph]);
+
   const filteredData = useMemo(() => {
     if (!graph) return { nodes: [], edges: [] };
     const q = searchQuery.trim().toLowerCase();
 
+    const expandedNeighborIds = new Set<string>();
+    if (expandedNodeId) {
+      expandedNeighborIds.add(expandedNodeId);
+      graph.edges.forEach((e) => {
+        if (e.review_status === 'REJECTED') return;
+        if (e.source_node_id === expandedNodeId) expandedNeighborIds.add(e.target_node_id);
+        if (e.target_node_id === expandedNodeId) expandedNeighborIds.add(e.source_node_id);
+      });
+    }
+
     const visibleNodes = graph.nodes.filter((n) => {
+      if (expandedNodeId && !expandedNeighborIds.has(n.id)) return false;
       if (!visibleNodeTypes[n.node_type]) return false;
+      if (n.node_type === 'EVIDENCE' && evidenceFormatFilter !== 'ALL' && n.sub_type !== evidenceFormatFilter) {
+        return false;
+      }
       if (n.node_type === 'ENTITY' && entityTypeFilter !== 'ALL' && n.sub_type !== entityTypeFilter) {
         return false;
       }
@@ -87,13 +116,13 @@ export const GraphTab: React.FC<{
     const nodeIdSet = new Set(visibleNodes.map((n) => n.id));
 
     const visibleEdges = graph.edges.filter((e) => {
-      if (e.review_status === 'REJECTED') return false;
+      if (statusFilter !== 'REJECTED' && e.review_status === 'REJECTED') return false;
       if (statusFilter !== 'ALL' && e.review_status !== statusFilter) return false;
       return nodeIdSet.has(e.source_node_id) && nodeIdSet.has(e.target_node_id);
     });
 
     return { nodes: visibleNodes, edges: visibleEdges };
-  }, [graph, searchQuery, statusFilter, entityTypeFilter, visibleNodeTypes]);
+  }, [graph, searchQuery, statusFilter, entityTypeFilter, evidenceFormatFilter, visibleNodeTypes, expandedNodeId]);
 
   useEffect(() => {
     if (!cyContainerRef.current || !graph) return;
@@ -109,6 +138,7 @@ export const GraphTab: React.FC<{
           nodeType: n.node_type,
           subType: n.sub_type,
           highlighted: highlightEvidenceId === n.id ? 'yes' : 'no',
+          hasContradiction: n.data?.has_contradiction ? 'yes' : 'no',
         },
       })),
       ...filteredData.edges.map((e) => ({
@@ -175,6 +205,13 @@ export const GraphTab: React.FC<{
           },
         },
         {
+          selector: 'node[hasContradiction="yes"]',
+          style: {
+            'border-color': '#f43f5e',
+            'border-width': 3.5,
+          },
+        },
+        {
           selector: 'node[highlighted="yes"]',
           style: {
             'border-color': '#f59e0b',
@@ -224,9 +261,27 @@ export const GraphTab: React.FC<{
         {
           selector: 'edge[reviewStatus="UNCERTAIN"]',
           style: {
-            'line-color': '#fb7185',
-            'target-arrow-color': '#fb7185',
+            'line-color': '#fb923c',
+            'target-arrow-color': '#fb923c',
             'line-style': 'dotted',
+          },
+        },
+        {
+          selector: 'edge[reviewStatus="CONFLICTING"]',
+          style: {
+            'line-color': '#f43f5e',
+            'target-arrow-color': '#f43f5e',
+            'line-style': 'solid',
+            width: 3,
+          },
+        },
+        {
+          selector: 'edge[reviewStatus="REJECTED"]',
+          style: {
+            'line-color': '#475569',
+            'target-arrow-color': '#475569',
+            'line-style': 'dotted',
+            opacity: 0.45,
           },
         },
       ],
@@ -258,11 +313,14 @@ export const GraphTab: React.FC<{
     };
   }, [filteredData, graph, highlightEvidenceId]);
 
-  const handleReview = async (relId: string, decision: 'APPROVE' | 'REJECT' | 'UNCERTAIN') => {
+  const handleReview = async (
+    relId: string,
+    decision: 'APPROVE' | 'REJECT' | 'UNCERTAIN' | 'CONFLICTING' | 'UNDO'
+  ) => {
     try {
-      const updated = await graphApi.review(relId, decision);
+      const updated = await graphApi.review(relId, decision, incidentId);
       if (selectedEdge?.id === relId) {
-        setSelectedEdge(decision === 'REJECT' ? null : updated);
+        setSelectedEdge(decision === 'REJECT' && statusFilter !== 'REJECTED' ? null : updated);
       }
       await loadGraph(false);
       onChanged();
@@ -347,6 +405,22 @@ export const GraphTab: React.FC<{
             <option value="USER_LINKED">USER_LINKED</option>
             <option value="AI_SUGGESTED">AI_SUGGESTED</option>
             <option value="UNCERTAIN">UNCERTAIN</option>
+            <option value="CONFLICTING">CONFLICTING</option>
+            <option value="REJECTED">REJECTED</option>
+          </select>
+
+          <select
+            aria-label="Filter by evidence type"
+            value={evidenceFormatFilter}
+            onChange={(e) => setEvidenceFormatFilter(e.target.value)}
+            className="echo-input rounded-lg px-2.5 py-1.5 text-xs"
+          >
+            <option value="ALL">All Evidence Types</option>
+            {evidenceFormats.map((fmt) => (
+              <option key={fmt} value={fmt}>
+                {fmt}
+              </option>
+            ))}
           </select>
 
           <select
@@ -483,8 +557,13 @@ export const GraphTab: React.FC<{
                 <p className="text-slate-200 leading-relaxed">{selectedEdge.explanation}</p>
                 <div className="text-slate-400">
                   Confidence: {Math.round(selectedEdge.confidence * 100)}% • Method:{' '}
-                  {selectedEdge.generation_method}
+                  {selectedEdge.matching_method || selectedEdge.generation_method}
                 </div>
+                {selectedEdge.related_entity && (
+                  <div className="text-slate-400 font-mono text-[11px]">
+                    Related Entity: {selectedEdge.related_entity}
+                  </div>
+                )}
                 <div className="flex flex-wrap gap-2 pt-1">
                   <button
                     onClick={() => handleReview(selectedEdge.id, 'APPROVE')}
@@ -498,6 +577,14 @@ export const GraphTab: React.FC<{
                   >
                     <X className="w-3.5 h-3.5" /> Reject
                   </button>
+                  {(selectedEdge.previous_review_status || selectedEdge.reviewed_at) && (
+                    <button
+                      onClick={() => handleReview(selectedEdge.id, 'UNDO')}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-slate-800 text-slate-200 border border-slate-600/50"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" /> Undo
+                    </button>
+                  )}
                 </div>
               </div>
             ) : selectedNode ? (
@@ -508,6 +595,32 @@ export const GraphTab: React.FC<{
                 </div>
                 <div className="text-sm font-semibold text-white break-all">
                   {selectedNode.label}
+                </div>
+                {Boolean(selectedNode.data?.has_contradiction) && (
+                  <div className="p-2 rounded bg-rose-950/60 border border-rose-500/40 text-rose-200 text-[11px]">
+                    Contains unresolved contradiction ({String(selectedNode.data?.contradiction_count || 1)} flagged).
+                  </div>
+                )}
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setExpandedNodeId((prev) => (prev === selectedNode.id ? null : selectedNode.id))
+                    }
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30"
+                  >
+                    <GitBranch className="w-3 h-3" />
+                    {expandedNodeId === selectedNode.id ? 'Show Full Graph' : 'Focus Related'}
+                  </button>
+                  {selectedNode.node_type === 'EVIDENCE' && onOpenEvidence && (
+                    <button
+                      type="button"
+                      onClick={() => onOpenEvidence(selectedNode.id)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-400/30"
+                    >
+                      Open Source <ExternalLink className="w-3 h-3" />
+                    </button>
+                  )}
                 </div>
                 <div className="text-slate-400">
                   Connected relationships ({connectedEdgesForSelectedNode.length}):

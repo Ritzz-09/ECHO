@@ -44,17 +44,23 @@ ECHO is designed around strict forensic honesty and victim-controlled privacy:
 2. **Entity Extraction & Normalization**
    - Extracts and normalizes 12 entity types (`PHONE_NUMBER`, `EMAIL_ADDRESS`, `URL`, `DOMAIN`, `TRANSACTION_ID`, `UPI_REFERENCE`, `ACCOUNT_IDENTIFIER`, `AMOUNT`, `DATE`, `TIMESTAMP`, `PERSON_NAME`, `ORGANIZATION`) via deterministic rules and **spaCy** NER.
 3. **Evidence Continuity Graph (NetworkX + Cytoscape.js)**
-   - Constructs a relational graph of `EVIDENCE`, `ENTITY`, and `EVENT` nodes.
-   - Surfaces high-confidence exact identifier matches (`SAME_ENTITY`, `SAME_TRANSACTION`) and low/medium-confidence partial/fuzzy matches (`POSSIBLY_RELATED_TO` via **RapidFuzz**) for user review.
-4. **Incident Timeline Reconstruction**
+   - Constructs a relational graph of `EVIDENCE`, `ENTITY`, and `EVENT` nodes with contradiction indicators.
+   - Hybrid **Exact**, **Normalized**, **Fuzzy** (RapidFuzz), and **Contextual** matching with confidence scoring, Undo support, and `VERIFIED`, `USER_LINKED`, `AI_SUGGESTED`, `UNCERTAIN`, `CONFLICTING`, and `REJECTED` statuses.
+4. **Evidence Contradiction & Inconsistency Detection Engine**
+   - Modular analyzers (`timestamp_analyzer`, `entity_analyzer`, `transaction_analyzer`, `url_analyzer`, `duplicate_analyzer`, `chronology_analyzer`) detecting `HIGH`/`MEDIUM`/`LOW` conflicts across timestamps, amounts, entities, URLs/domains, SHA-256/perceptual duplicates, and event ordering.
+   - Side-by-side Contradiction Centre preserving original extracted values and resolution history.
+5. **ECHO Investigation Assistant**
+   - Source-grounded, incident-scoped natural-language assistant backed by 9 structured forensic tools (`search_evidence`, `search_entities`, `get_evidence_details`, `get_relationships`, `get_incident_timeline`, `get_integrity_status`, `get_contradictions`, `get_evidence_gaps`, `generate_incident_summary`).
+   - Answers include clickable `[E001]` source cards, fact-vs-interpretation separation, prompt-injection defense, and refusal when evidence cannot support a claim.
+6. **Incident Timeline Reconstruction**
    - Reconstructs chronological events from evidence content, email headers, EXIF/PDF metadata, and user-entered dates with precision labels (`EXACT`, `APPROXIMATE`, `DATE_ONLY`, `MISSING`, `CONFLICTING`).
-5. **Evidence Gap Intelligence**
+7. **Evidence Gap Intelligence**
    - Evaluates the `ONLINE_BANKING_IMPERSONATION` profile across 10 structured requirements (`AVAILABLE`, `MISSING`, `CONFLICTED`, `UNVERIFIED`, `NOT_APPLICABLE`, `NEEDS_REVIEW`) with a transparent completeness score formula and cautious next-step recommendations.
-6. **AI-Assisted Incident Summary (Optional LLM)**
+8. **AI-Assisted Incident Summary (Optional LLM)**
    - Strictly separates **Extracted Information**, **User-Provided Information**, **System-Generated Interpretation**, and **Unresolved Information**.
    - Runs fully deterministically without external API keys; optionally refines wording when `ECHO_LLM_API_KEY` is provided without fabricating facts.
-7. **PDF & JSON Reporting + Hash-Linked Audit Trail**
-   - Generates comprehensive **ReportLab PDF** and structured **JSON** exports on explicit user request, backed by an append-only hash-linked `audit_logs` sequence.
+9. **PDF & JSON Reporting + Hash-Linked Audit Trail**
+   - Generates comprehensive **ReportLab PDF** and structured **JSON** exports on explicit user request (including contradictions and resolution history), backed by an append-only hash-linked `audit_logs` sequence.
 
 ---
 

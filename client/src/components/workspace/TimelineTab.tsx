@@ -9,7 +9,8 @@ const FILTERS = ['ALL', 'EXACT', 'APPROXIMATE', 'DATE_ONLY', 'MISSING', 'CONFLIC
 export const TimelineTab: React.FC<{
   incidentId: string;
   onSelectEvidenceForGraph: (evidenceId: string) => void;
-}> = ({ incidentId, onSelectEvidenceForGraph }) => {
+  onOpenContradictions?: () => void;
+}> = ({ incidentId, onSelectEvidenceForGraph, onOpenContradictions }) => {
   const [events, setEvents] = useState<IncidentEvent[]>([]);
   const [precisionFilter, setPrecisionFilter] = useState<string>('ALL');
   const [loading, setLoading] = useState(true);
@@ -63,9 +64,20 @@ export const TimelineTab: React.FC<{
       {/* Explicit Timestamp Conflict Callout */}
       {conflictingGroups.length > 0 && (
         <div className="p-4 rounded-xl bg-rose-950/40 border border-rose-500/40 space-y-3">
-          <div className="flex items-center gap-2 text-rose-200 font-semibold text-sm">
-            <AlertTriangle className="w-4 h-4 text-rose-400" />
-            Timestamp Conflict Detected — Both Values Preserved Explicitly
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-rose-200 font-semibold text-sm">
+              <AlertTriangle className="w-4 h-4 text-rose-400" />
+              Timestamp Conflict Detected — Both Values Preserved Explicitly
+            </div>
+            {onOpenContradictions && (
+              <button
+                type="button"
+                onClick={onOpenContradictions}
+                className="px-2.5 py-1 rounded bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/40 text-xs font-medium"
+              >
+                Inspect in Contradiction Centre →
+              </button>
+            )}
           </div>
           {conflictingGroups.map(([groupId, items]) => (
             <div key={groupId} className="grid sm:grid-cols-2 gap-3 text-xs">

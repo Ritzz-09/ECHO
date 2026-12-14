@@ -1,0 +1,2979 @@
+{
+  "echo_branding": {
+    "platform": "ECHO \u2014 Evidence Continuity & Holistic Online-Abuse Support",
+    "tagline": "FROM FRAGMENTED DIGITAL EVIDENCE TO ONE CONNECTED INCIDENT HISTORY.",
+    "report_generated_at": "2026-12-14T16:22:17.321262+00:00",
+    "incident_id": "fa06130e-7e23-43a6-b99f-e8ee83824eb3"
+  },
+  "incident_overview": {
+    "id": "fa06130e-7e23-43a6-b99f-e8ee83824eb3",
+    "title": "Online Banking Impersonation Fraud",
+    "category": "Online financial fraud",
+    "incident_date": "2026-11-18",
+    "created_at": "2026-12-14T16:22:13.349989",
+    "updated_at": "2026-12-14T16:22:16.721227",
+    "is_demo": true
+  },
+  "user_provided_description": {
+    "description": "[DEMO ONLY] Victim received an urgent WhatsApp KYC message impersonating Meridian Demo Bank, followed a suspicious URL, spoke with a fake support caller on +91 98201-44510, transferred INR 48,500.00 via UPI, and later noticed a conflicting timestamp on the debit alert email.",
+    "notes": "Synthetic demonstration scenario containing 6 multi-format artifacts, one timestamp conflict, and one missing timestamp."
+  },
+  "evidence_inventory": [
+    {
+      "evidence_id": "23915335-62fd-4927-8945-7f98fc30f53b",
+      "original_filename": "01_whatsapp_impersonation_screenshot.png",
+      "file_format": "PNG",
+      "mime_type": "image/png",
+      "file_size_bytes": 50252,
+      "upload_timestamp": "2026-12-14T16:22:13.456275",
+      "sha256_hash": "77b88b3b1d21d3b8cf2cd82e811529b97ba95e5ce1a2a82708428a56d9ebe5f6"
+    },
+    {
+      "evidence_id": "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+      "original_filename": "02_suspicious_website_record.txt",
+      "file_format": "TXT",
+      "mime_type": "text/plain",
+      "file_size_bytes": 365,
+      "upload_timestamp": "2026-12-14T16:22:15.082628",
+      "sha256_hash": "741362630a788b7cb031d1db246e8743874759a54da9ee9bc7057ce65eed81a1"
+    },
+    {
+      "evidence_id": "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+      "original_filename": "03_fake_support_call_record.csv",
+      "file_format": "CSV",
+      "mime_type": "text/csv",
+      "file_size_bytes": 215,
+      "upload_timestamp": "2026-12-14T16:22:15.194226",
+      "sha256_hash": "4a3887ecb710e67cb67050dd7b6db2180b3199e58bf9fddf2b15960069cdc0fa"
+    },
+    {
+      "evidence_id": "fc288dc5-51df-4774-b83f-a125709deac8",
+      "original_filename": "04_payment_receipt_demo.pdf",
+      "file_format": "PDF",
+      "mime_type": "application/pdf",
+      "file_size_bytes": 2006,
+      "upload_timestamp": "2026-12-14T16:22:15.252002",
+      "sha256_hash": "35b6c6706a066a780041807efb129a16d6baa07910f071427b11ff8f93beb803"
+    },
+    {
+      "evidence_id": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+      "original_filename": "05_bank_alert_email.eml",
+      "file_format": "EML",
+      "mime_type": "message/rfc822",
+      "file_size_bytes": 650,
+      "upload_timestamp": "2026-12-14T16:22:15.321196",
+      "sha256_hash": "119718fff8bed57f6ab587d5eec5a5ac7d5f73de180cd6f6ef624185a4979269"
+    },
+    {
+      "evidence_id": "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+      "original_filename": "06_followup_sms_screenshot.png",
+      "file_format": "PNG",
+      "mime_type": "image/png",
+      "file_size_bytes": 37767,
+      "upload_timestamp": "2026-12-14T16:22:15.452605",
+      "sha256_hash": "a99ef43ec4ec9c25a5758b6b09789d876e887dd74dda34c5bd186f1f04964f77"
+    }
+  ],
+  "evidence_processing_records": [
+    {
+      "evidence_id": "23915335-62fd-4927-8945-7f98fc30f53b",
+      "original_filename": "01_whatsapp_impersonation_screenshot.png",
+      "processing_status": "PROCESSED",
+      "extraction_status": "COMPLETED",
+      "processing_error": null
+    },
+    {
+      "evidence_id": "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+      "original_filename": "02_suspicious_website_record.txt",
+      "processing_status": "PROCESSED",
+      "extraction_status": "COMPLETED",
+      "processing_error": null
+    },
+    {
+      "evidence_id": "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+      "original_filename": "03_fake_support_call_record.csv",
+      "processing_status": "PROCESSED",
+      "extraction_status": "COMPLETED",
+      "processing_error": null
+    },
+    {
+      "evidence_id": "fc288dc5-51df-4774-b83f-a125709deac8",
+      "original_filename": "04_payment_receipt_demo.pdf",
+      "processing_status": "PROCESSED",
+      "extraction_status": "COMPLETED",
+      "processing_error": null
+    },
+    {
+      "evidence_id": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+      "original_filename": "05_bank_alert_email.eml",
+      "processing_status": "PROCESSED",
+      "extraction_status": "COMPLETED",
+      "processing_error": null
+    },
+    {
+      "evidence_id": "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+      "original_filename": "06_followup_sms_screenshot.png",
+      "processing_status": "PROCESSED",
+      "extraction_status": "COMPLETED",
+      "processing_error": null
+    }
+  ],
+  "sha256_integrity_records": [],
+  "extracted_entities": [
+    {
+      "entity_id": "e09433bf-d82a-4841-9b83-d414944d4674",
+      "evidence_id": "23915335-62fd-4927-8945-7f98fc30f53b",
+      "evidence_filename": "01_whatsapp_impersonation_screenshot.png",
+      "entity_type": "PHONE_NUMBER",
+      "raw_value": "+91 98201-44510",
+      "normalized_value": "+919820144510",
+      "confidence": 0.93,
+      "extraction_method": "REGEX_PHONE",
+      "source_location": "ocr:line 2",
+      "needs_review": false
+    },
+    {
+      "entity_id": "cec20456-c430-462b-a6e3-dad95d9e5b72",
+      "evidence_id": "23915335-62fd-4927-8945-7f98fc30f53b",
+      "evidence_filename": "01_whatsapp_impersonation_screenshot.png",
+      "entity_type": "ORGANIZATION",
+      "raw_value": "KYC",
+      "normalized_value": "KYC",
+      "confidence": 0.74,
+      "extraction_method": "SPACY_NER",
+      "source_location": "ocr:line 3",
+      "needs_review": true
+    },
+    {
+      "entity_id": "cffd903b-eb9f-4db5-987c-0b8f82d6725b",
+      "evidence_id": "23915335-62fd-4927-8945-7f98fc30f53b",
+      "evidence_filename": "01_whatsapp_impersonation_screenshot.png",
+      "entity_type": "URL",
+      "raw_value": "https://secure-meridianbank-verify.example.com/kyc",
+      "normalized_value": "https://secure-meridianbank-verify.example.com/kyc",
+      "confidence": 0.97,
+      "extraction_method": "REGEX_URL",
+      "source_location": "ocr:line 5",
+      "needs_review": false
+    },
+    {
+      "entity_id": "273015a9-2967-44ff-91cc-1716c0aa074f",
+      "evidence_id": "23915335-62fd-4927-8945-7f98fc30f53b",
+      "evidence_filename": "01_whatsapp_impersonation_screenshot.png",
+      "entity_type": "DOMAIN",
+      "raw_value": "secure-meridianbank-verify.example.com",
+      "normalized_value": "secure-meridianbank-verify.example.com",
+      "confidence": 0.96,
+      "extraction_method": "URL_DOMAIN_DERIVATION",
+      "source_location": "ocr:line 5",
+      "needs_review": false
+    },
+    {
+      "entity_id": "5041dd23-d9e5-4a40-b450-63c0d3e2aa0c",
+      "evidence_id": "23915335-62fd-4927-8945-7f98fc30f53b",
+      "evidence_filename": "01_whatsapp_impersonation_screenshot.png",
+      "entity_type": "PHONE_NUMBER",
+      "raw_value": "+91 98201-44510",
+      "normalized_value": "+919820144510",
+      "confidence": 0.93,
+      "extraction_method": "REGEX_PHONE",
+      "source_location": "ocr:line 6",
+      "needs_review": false
+    },
+    {
+      "entity_id": "2aa33dae-f2ff-4f37-9077-f12b231d96c9",
+      "evidence_id": "23915335-62fd-4927-8945-7f98fc30f53b",
+      "evidence_filename": "01_whatsapp_impersonation_screenshot.png",
+      "entity_type": "ORGANIZATION",
+      "raw_value": "OTP",
+      "normalized_value": "OTP",
+      "confidence": 0.74,
+      "extraction_method": "SPACY_NER",
+      "source_location": "ocr:line 6",
+      "needs_review": true
+    },
+    {
+      "entity_id": "13635237-daaf-4a5a-90f5-1d80e88a171d",
+      "evidence_id": "23915335-62fd-4927-8945-7f98fc30f53b",
+      "evidence_filename": "01_whatsapp_impersonation_screenshot.png",
+      "entity_type": "TIMESTAMP",
+      "raw_value": "2026-11-18 14:12 IST",
+      "normalized_value": "2026-11-18 14:12 IST",
+      "confidence": 0.92,
+      "extraction_method": "REGEX_TIMESTAMP",
+      "source_location": "ocr:line 7",
+      "needs_review": false
+    },
+    {
+      "entity_id": "fc597589-df3d-4d83-8e43-bf4befc914fe",
+      "evidence_id": "23915335-62fd-4927-8945-7f98fc30f53b",
+      "evidence_filename": "01_whatsapp_impersonation_screenshot.png",
+      "entity_type": "ORGANIZATION",
+      "raw_value": "IST",
+      "normalized_value": "IST",
+      "confidence": 0.74,
+      "extraction_method": "SPACY_NER",
+      "source_location": "ocr:line 7",
+      "needs_review": true
+    },
+    {
+      "entity_id": "efebda13-1238-439a-b654-4b1cad9af030",
+      "evidence_id": "23915335-62fd-4927-8945-7f98fc30f53b",
+      "evidence_filename": "01_whatsapp_impersonation_screenshot.png",
+      "entity_type": "ORGANIZATION",
+      "raw_value": "ECHO",
+      "normalized_value": "ECHO",
+      "confidence": 0.74,
+      "extraction_method": "SPACY_NER",
+      "source_location": "ocr:line 9",
+      "needs_review": true
+    },
+    {
+      "entity_id": "765d6853-d078-49a2-ae83-ae9281865b78",
+      "evidence_id": "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+      "evidence_filename": "02_suspicious_website_record.txt",
+      "entity_type": "ORGANIZATION",
+      "raw_value": "ECHO",
+      "normalized_value": "ECHO",
+      "confidence": 0.74,
+      "extraction_method": "SPACY_NER",
+      "source_location": "line 1",
+      "needs_review": true
+    },
+    {
+      "entity_id": "2e2fafd4-a8dc-4293-949c-50dd00953049",
+      "evidence_id": "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+      "evidence_filename": "02_suspicious_website_record.txt",
+      "entity_type": "URL",
+      "raw_value": "https://secure-meridianbank-verify.example.com/kyc",
+      "normalized_value": "https://secure-meridianbank-verify.example.com/kyc",
+      "confidence": 0.97,
+      "extraction_method": "REGEX_URL",
+      "source_location": "line 2",
+      "needs_review": false
+    },
+    {
+      "entity_id": "7dc23b9e-c16f-4deb-ac04-03431d81d4b9",
+      "evidence_id": "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+      "evidence_filename": "02_suspicious_website_record.txt",
+      "entity_type": "DOMAIN",
+      "raw_value": "secure-meridianbank-verify.example.com",
+      "normalized_value": "secure-meridianbank-verify.example.com",
+      "confidence": 0.96,
+      "extraction_method": "URL_DOMAIN_DERIVATION",
+      "source_location": "line 2",
+      "needs_review": false
+    },
+    {
+      "entity_id": "4bf735ba-4ed6-44bd-ba78-0a7946c8a5a4",
+      "evidence_id": "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+      "evidence_filename": "02_suspicious_website_record.txt",
+      "entity_type": "DOMAIN",
+      "raw_value": "secure-meridianbank-verify.example.com",
+      "normalized_value": "secure-meridianbank-verify.example.com",
+      "confidence": 0.86,
+      "extraction_method": "REGEX_DOMAIN",
+      "source_location": "line 3",
+      "needs_review": false
+    },
+    {
+      "entity_id": "e5a5a01b-513b-4bf1-b6b2-d3653abf6c53",
+      "evidence_id": "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+      "evidence_filename": "02_suspicious_website_record.txt",
+      "entity_type": "TRANSACTION_ID",
+      "raw_value": "Reference",
+      "normalized_value": "REFERENCE",
+      "confidence": 0.95,
+      "extraction_method": "REGEX_TXN_ID",
+      "source_location": "line 4",
+      "needs_review": false
+    },
+    {
+      "entity_id": "da82d382-6504-48b1-aeac-d959d7986a33",
+      "evidence_id": "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+      "evidence_filename": "02_suspicious_website_record.txt",
+      "entity_type": "TIMESTAMP",
+      "raw_value": "2026-11-18 14:18:00 IST",
+      "normalized_value": "2026-11-18 14:18:00 IST",
+      "confidence": 0.92,
+      "extraction_method": "REGEX_TIMESTAMP",
+      "source_location": "line 5",
+      "needs_review": false
+    },
+    {
+      "entity_id": "ea8206f4-c9bc-436b-ad5b-e74977960da0",
+      "evidence_id": "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+      "evidence_filename": "02_suspicious_website_record.txt",
+      "entity_type": "ORGANIZATION",
+      "raw_value": "WhatsApp",
+      "normalized_value": "WhatsApp",
+      "confidence": 0.74,
+      "extraction_method": "SPACY_NER",
+      "source_location": "line 6",
+      "needs_review": true
+    },
+    {
+      "entity_id": "a9ee9b5d-68ba-4350-8e04-91a5341db896",
+      "evidence_id": "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+      "evidence_filename": "03_fake_support_call_record.csv",
+      "entity_type": "TIMESTAMP",
+      "raw_value": "2026-11-18 14:25:00 IST",
+      "normalized_value": "2026-11-18 14:25:00 IST",
+      "confidence": 0.92,
+      "extraction_method": "REGEX_TIMESTAMP",
+      "source_location": "row 1",
+      "needs_review": false
+    },
+    {
+      "entity_id": "7b11e451-ce73-461d-84d9-3af744aba75a",
+      "evidence_id": "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+      "evidence_filename": "03_fake_support_call_record.csv",
+      "entity_type": "PHONE_NUMBER",
+      "raw_value": "+919820144510",
+      "normalized_value": "+919820144510",
+      "confidence": 0.93,
+      "extraction_method": "REGEX_PHONE",
+      "source_location": "row 1",
+      "needs_review": false
+    },
+    {
+      "entity_id": "06cc50bf-2d9b-4abb-ab3a-d8656a1948f7",
+      "evidence_id": "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+      "evidence_filename": "03_fake_support_call_record.csv",
+      "entity_type": "ORGANIZATION",
+      "raw_value": "DEMO Meridian Support Desk",
+      "normalized_value": "DEMO Meridian Support Desk",
+      "confidence": 0.74,
+      "extraction_method": "SPACY_NER",
+      "source_location": "row 1",
+      "needs_review": true
+    },
+    {
+      "entity_id": "1cd197e8-c266-48af-a601-0414092c9714",
+      "evidence_id": "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+      "evidence_filename": "03_fake_support_call_record.csv",
+      "entity_type": "ORGANIZATION",
+      "raw_value": "IST",
+      "normalized_value": "IST",
+      "confidence": 0.74,
+      "extraction_method": "SPACY_NER",
+      "source_location": "row 1",
+      "needs_review": true
+    },
+    {
+      "entity_id": "9cff3469-1930-4e87-8959-e29f46bb7f32",
+      "evidence_id": "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+      "evidence_filename": "03_fake_support_call_record.csv",
+      "entity_type": "ORGANIZATION",
+      "raw_value": "Caller",
+      "normalized_value": "Caller",
+      "confidence": 0.74,
+      "extraction_method": "SPACY_NER",
+      "source_location": "row 1",
+      "needs_review": true
+    },
+    {
+      "entity_id": "3620bf4a-0b7a-49a4-a2a7-ace3e17bbb46",
+      "evidence_id": "fc288dc5-51df-4774-b83f-a125709deac8",
+      "evidence_filename": "04_payment_receipt_demo.pdf",
+      "entity_type": "UPI_REFERENCE",
+      "raw_value": "demo.escrow99@exampleupi",
+      "normalized_value": "demo.escrow99@exampleupi",
+      "confidence": 0.95,
+      "extraction_method": "REGEX_UPI",
+      "source_location": "page 1",
+      "needs_review": false
+    },
+    {
+      "entity_id": "e3c1757a-8326-4ce1-bece-bffc340f9ebf",
+      "evidence_id": "fc288dc5-51df-4774-b83f-a125709deac8",
+      "evidence_filename": "04_payment_receipt_demo.pdf",
+      "entity_type": "TRANSACTION_ID",
+      "raw_value": "TXN-MB-20261118-88421",
+      "normalized_value": "TXN-MB-20261118-88421",
+      "confidence": 0.95,
+      "extraction_method": "REGEX_TXN_ID",
+      "source_location": "page 1",
+      "needs_review": false
+    },
+    {
+      "entity_id": "c9e5b9ed-8c44-46c3-85f5-6a76042b0da6",
+      "evidence_id": "fc288dc5-51df-4774-b83f-a125709deac8",
+      "evidence_filename": "04_payment_receipt_demo.pdf",
+      "entity_type": "TRANSACTION_ID",
+      "raw_value": "Reference",
+      "normalized_value": "REFERENCE",
+      "confidence": 0.95,
+      "extraction_method": "REGEX_TXN_ID",
+      "source_location": "page 1",
+      "needs_review": false
+    },
+    {
+      "entity_id": "8c139583-a9d9-44c7-a9c7-69e5ac34735a",
+      "evidence_id": "fc288dc5-51df-4774-b83f-a125709deac8",
+      "evidence_filename": "04_payment_receipt_demo.pdf",
+      "entity_type": "ACCOUNT_IDENTIFIER",
+      "raw_value": "A/C 9910004421",
+      "normalized_value": "9910004421",
+      "confidence": 0.9,
+      "extraction_method": "REGEX_ACCOUNT",
+      "source_location": "page 1",
+      "needs_review": false
+    },
+    {
+      "entity_id": "5180970f-f9d2-46f1-8958-2089d8b2cd92",
+      "evidence_id": "fc288dc5-51df-4774-b83f-a125709deac8",
+      "evidence_filename": "04_payment_receipt_demo.pdf",
+      "entity_type": "AMOUNT",
+      "raw_value": "INR 48,500.00",
+      "normalized_value": "INR 48500.00",
+      "confidence": 0.94,
+      "extraction_method": "REGEX_AMOUNT",
+      "source_location": "page 1",
+      "needs_review": false
+    },
+    {
+      "entity_id": "8bccbbb7-9cc1-4393-b192-1bf4bbd54e41",
+      "evidence_id": "fc288dc5-51df-4774-b83f-a125709deac8",
+      "evidence_filename": "04_payment_receipt_demo.pdf",
+      "entity_type": "TIMESTAMP",
+      "raw_value": "2026-11-18 14:32:00 IST",
+      "normalized_value": "2026-11-18 14:32:00 IST",
+      "confidence": 0.92,
+      "extraction_method": "REGEX_TIMESTAMP",
+      "source_location": "page 1",
+      "needs_review": false
+    },
+    {
+      "entity_id": "cc0ee354-2c07-406a-946d-33ef50b71bd4",
+      "evidence_id": "fc288dc5-51df-4774-b83f-a125709deac8",
+      "evidence_filename": "04_payment_receipt_demo.pdf",
+      "entity_type": "PERSON_NAME",
+      "raw_value": "DEMO Escrow Desk",
+      "normalized_value": "DEMO Escrow Desk",
+      "confidence": 0.82,
+      "extraction_method": "LABEL_RULE",
+      "source_location": "page 1",
+      "needs_review": true
+    },
+    {
+      "entity_id": "f09bcfa9-b2a2-45ae-8617-00385881e05f",
+      "evidence_id": "fc288dc5-51df-4774-b83f-a125709deac8",
+      "evidence_filename": "04_payment_receipt_demo.pdf",
+      "entity_type": "ORGANIZATION",
+      "raw_value": "Meridian Demo Bank Mobile Transfer",
+      "normalized_value": "Meridian Demo Bank Mobile Transfer",
+      "confidence": 0.84,
+      "extraction_method": "LABEL_RULE",
+      "source_location": "page 1",
+      "needs_review": true
+    },
+    {
+      "entity_id": "649eb351-a2c9-4f82-977b-252977ac3aec",
+      "evidence_id": "fc288dc5-51df-4774-b83f-a125709deac8",
+      "evidence_filename": "04_payment_receipt_demo.pdf",
+      "entity_type": "ORGANIZATION",
+      "raw_value": "Meridian Demo Bank",
+      "normalized_value": "Meridian Demo Bank",
+      "confidence": 0.84,
+      "extraction_method": "LABEL_RULE",
+      "source_location": "page 1",
+      "needs_review": true
+    },
+    {
+      "entity_id": "5b04acb2-2af7-45ad-9f32-c6ea9dd91b4a",
+      "evidence_id": "fc288dc5-51df-4774-b83f-a125709deac8",
+      "evidence_filename": "04_payment_receipt_demo.pdf",
+      "entity_type": "ORGANIZATION",
+      "raw_value": "Notice: Fictional",
+      "normalized_value": "Notice: Fictional",
+      "confidence": 0.74,
+      "extraction_method": "SPACY_NER",
+      "source_location": "page 1",
+      "needs_review": true
+    },
+    {
+      "entity_id": "90881d83-dc22-4b45-bc40-c101a6a8acc3",
+      "evidence_id": "fc288dc5-51df-4774-b83f-a125709deac8",
+      "evidence_filename": "04_payment_receipt_demo.pdf",
+      "entity_type": "ORGANIZATION",
+      "raw_value": "TXN",
+      "normalized_value": "TXN",
+      "confidence": 0.74,
+      "extraction_method": "SPACY_NER",
+      "source_location": "page 1",
+      "needs_review": true
+    },
+    {
+      "entity_id": "3c130f79-9310-4579-aa66-d737f704bc6f",
+      "evidence_id": "fc288dc5-51df-4774-b83f-a125709deac8",
+      "evidence_filename": "04_payment_receipt_demo.pdf",
+      "entity_type": "PERSON_NAME",
+      "raw_value": "Beneficiary Name",
+      "normalized_value": "Beneficiary Name",
+      "confidence": 0.72,
+      "extraction_method": "SPACY_NER",
+      "source_location": "page 1",
+      "needs_review": true
+    },
+    {
+      "entity_id": "e48179e9-60f9-4fbc-86ef-4b8288b60ac1",
+      "evidence_id": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+      "evidence_filename": "05_bank_alert_email.eml",
+      "entity_type": "EMAIL_ADDRESS",
+      "raw_value": "alerts@meridian-demo-bank.example",
+      "normalized_value": "alerts@meridian-demo-bank.example",
+      "confidence": 0.96,
+      "extraction_method": "REGEX_EMAIL",
+      "source_location": "header:from",
+      "needs_review": false
+    },
+    {
+      "entity_id": "e26a4058-6b8e-4177-bdd0-5f2281f32ec9",
+      "evidence_id": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+      "evidence_filename": "05_bank_alert_email.eml",
+      "entity_type": "EMAIL_ADDRESS",
+      "raw_value": "demo.victim@example.com",
+      "normalized_value": "demo.victim@example.com",
+      "confidence": 0.96,
+      "extraction_method": "REGEX_EMAIL",
+      "source_location": "header:to",
+      "needs_review": false
+    },
+    {
+      "entity_id": "cfd97911-8ca2-4bd8-966b-1ff50b9b9ebd",
+      "evidence_id": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+      "evidence_filename": "05_bank_alert_email.eml",
+      "entity_type": "TRANSACTION_ID",
+      "raw_value": "TXN-MB-20261118-88421",
+      "normalized_value": "TXN-MB-20261118-88421",
+      "confidence": 0.95,
+      "extraction_method": "REGEX_TXN_ID",
+      "source_location": "header:subject",
+      "needs_review": false
+    },
+    {
+      "entity_id": "91b1016c-067d-45a1-bca5-6881be9b9b8b",
+      "evidence_id": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+      "evidence_filename": "05_bank_alert_email.eml",
+      "entity_type": "ORGANIZATION",
+      "raw_value": "TXN",
+      "normalized_value": "TXN",
+      "confidence": 0.74,
+      "extraction_method": "SPACY_NER",
+      "source_location": "header:subject",
+      "needs_review": true
+    },
+    {
+      "entity_id": "72bbee1f-6d21-4be5-ae92-d5b6b6fca74d",
+      "evidence_id": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+      "evidence_filename": "05_bank_alert_email.eml",
+      "entity_type": "TIMESTAMP",
+      "raw_value": "Wed, 18 Nov 2026 15:18:00 +0530",
+      "normalized_value": "Wed, 18 Nov 2026 15:18:00 +0530",
+      "confidence": 0.92,
+      "extraction_method": "REGEX_TIMESTAMP",
+      "source_location": "header:date",
+      "needs_review": false
+    },
+    {
+      "entity_id": "47beec3d-a64f-4fed-8685-2c2aab726743",
+      "evidence_id": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+      "evidence_filename": "05_bank_alert_email.eml",
+      "entity_type": "TRANSACTION_ID",
+      "raw_value": "TXN-MB-20261118-88421",
+      "normalized_value": "TXN-MB-20261118-88421",
+      "confidence": 0.95,
+      "extraction_method": "REGEX_TXN_ID",
+      "source_location": "body:line 3",
+      "needs_review": false
+    },
+    {
+      "entity_id": "cd5a10e7-a29d-4141-b176-314e754284ab",
+      "evidence_id": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+      "evidence_filename": "05_bank_alert_email.eml",
+      "entity_type": "AMOUNT",
+      "raw_value": "INR 48,500.00",
+      "normalized_value": "INR 48500.00",
+      "confidence": 0.94,
+      "extraction_method": "REGEX_AMOUNT",
+      "source_location": "body:line 3",
+      "needs_review": false
+    },
+    {
+      "entity_id": "410af05e-715a-4094-96f0-ab6c8fa5f132",
+      "evidence_id": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+      "evidence_filename": "05_bank_alert_email.eml",
+      "entity_type": "ORGANIZATION",
+      "raw_value": "TXN",
+      "normalized_value": "TXN",
+      "confidence": 0.74,
+      "extraction_method": "SPACY_NER",
+      "source_location": "body:line 3",
+      "needs_review": true
+    },
+    {
+      "entity_id": "624ee20b-c07f-4fdc-9d6a-d1fd5eac776a",
+      "evidence_id": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+      "evidence_filename": "05_bank_alert_email.eml",
+      "entity_type": "UPI_REFERENCE",
+      "raw_value": "demo.escrow99@exampleupi",
+      "normalized_value": "demo.escrow99@exampleupi",
+      "confidence": 0.95,
+      "extraction_method": "REGEX_UPI",
+      "source_location": "body:line 4",
+      "needs_review": false
+    },
+    {
+      "entity_id": "068cb760-26d2-408e-b907-37767e667fdd",
+      "evidence_id": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+      "evidence_filename": "05_bank_alert_email.eml",
+      "entity_type": "PERSON_NAME",
+      "raw_value": "Beneficiary UPI",
+      "normalized_value": "Beneficiary UPI",
+      "confidence": 0.72,
+      "extraction_method": "SPACY_NER",
+      "source_location": "body:line 4",
+      "needs_review": true
+    },
+    {
+      "entity_id": "21663a73-a289-4d06-8a2c-36d9260c1d4e",
+      "evidence_id": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+      "evidence_filename": "05_bank_alert_email.eml",
+      "entity_type": "TIMESTAMP",
+      "raw_value": "2026-11-18 15:18:00 IST",
+      "normalized_value": "2026-11-18 15:18:00 IST",
+      "confidence": 0.92,
+      "extraction_method": "REGEX_TIMESTAMP",
+      "source_location": "body:line 5",
+      "needs_review": false
+    },
+    {
+      "entity_id": "ebe22518-13b7-4ac3-b9c4-593ab12b4257",
+      "evidence_id": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+      "evidence_filename": "05_bank_alert_email.eml",
+      "entity_type": "ORGANIZATION",
+      "raw_value": "IST",
+      "normalized_value": "IST",
+      "confidence": 0.74,
+      "extraction_method": "SPACY_NER",
+      "source_location": "body:line 5",
+      "needs_review": true
+    },
+    {
+      "entity_id": "be7774ee-d2e3-4851-a072-c4707cc73b7e",
+      "evidence_id": "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+      "evidence_filename": "06_followup_sms_screenshot.png",
+      "entity_type": "PHONE_NUMBER",
+      "raw_value": "+91 98201 44510",
+      "normalized_value": "+919820144510",
+      "confidence": 0.93,
+      "extraction_method": "REGEX_PHONE",
+      "source_location": "ocr:line 2",
+      "needs_review": false
+    },
+    {
+      "entity_id": "8642374d-6c40-4097-8627-f376f953a47e",
+      "evidence_id": "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+      "evidence_filename": "06_followup_sms_screenshot.png",
+      "entity_type": "TRANSACTION_ID",
+      "raw_value": "reference",
+      "normalized_value": "REFERENCE",
+      "confidence": 0.95,
+      "extraction_method": "REGEX_TXN_ID",
+      "source_location": "ocr:line 3",
+      "needs_review": false
+    },
+    {
+      "entity_id": "bc356866-5e98-4864-a390-a36369acc13f",
+      "evidence_id": "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+      "evidence_filename": "06_followup_sms_screenshot.png",
+      "entity_type": "PHONE_NUMBER",
+      "raw_value": "+91 98201 44510",
+      "normalized_value": "+919820144510",
+      "confidence": 0.93,
+      "extraction_method": "REGEX_PHONE",
+      "source_location": "ocr:line 4",
+      "needs_review": false
+    }
+  ],
+  "evidence_continuity_graph": {
+    "node_count": 37,
+    "edge_count": 55,
+    "nodes": [
+      {
+        "id": "23915335-62fd-4927-8945-7f98fc30f53b",
+        "node_type": "EVIDENCE",
+        "label": "01_whatsapp_impersonation_screenshot.png",
+        "sub_type": "PNG",
+        "evidence_code": "E001",
+        "sha256_hash": "77b88b3b1d21d3b8cf2cd82e811529b97ba95e5ce1a2a82708428a56d9ebe5f6",
+        "processing_status": "PROCESSED",
+        "integrity_status": "RECORDED",
+        "has_contradiction": true,
+        "contradiction_count": 1
+      },
+      {
+        "id": "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+        "node_type": "EVIDENCE",
+        "label": "02_suspicious_website_record.txt",
+        "sub_type": "TXT",
+        "evidence_code": "E002",
+        "sha256_hash": "741362630a788b7cb031d1db246e8743874759a54da9ee9bc7057ce65eed81a1",
+        "processing_status": "PROCESSED",
+        "integrity_status": "RECORDED",
+        "has_contradiction": true,
+        "contradiction_count": 1
+      },
+      {
+        "id": "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+        "node_type": "EVIDENCE",
+        "label": "03_fake_support_call_record.csv",
+        "sub_type": "CSV",
+        "evidence_code": "E003",
+        "sha256_hash": "4a3887ecb710e67cb67050dd7b6db2180b3199e58bf9fddf2b15960069cdc0fa",
+        "processing_status": "PROCESSED",
+        "integrity_status": "RECORDED",
+        "has_contradiction": false,
+        "contradiction_count": 0
+      },
+      {
+        "id": "fc288dc5-51df-4774-b83f-a125709deac8",
+        "node_type": "EVIDENCE",
+        "label": "04_payment_receipt_demo.pdf",
+        "sub_type": "PDF",
+        "evidence_code": "E004",
+        "sha256_hash": "35b6c6706a066a780041807efb129a16d6baa07910f071427b11ff8f93beb803",
+        "processing_status": "PROCESSED",
+        "integrity_status": "RECORDED",
+        "has_contradiction": true,
+        "contradiction_count": 2
+      },
+      {
+        "id": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+        "node_type": "EVIDENCE",
+        "label": "05_bank_alert_email.eml",
+        "sub_type": "EML",
+        "evidence_code": "E005",
+        "sha256_hash": "119718fff8bed57f6ab587d5eec5a5ac7d5f73de180cd6f6ef624185a4979269",
+        "processing_status": "PROCESSED",
+        "integrity_status": "RECORDED",
+        "has_contradiction": true,
+        "contradiction_count": 1
+      },
+      {
+        "id": "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+        "node_type": "EVIDENCE",
+        "label": "06_followup_sms_screenshot.png",
+        "sub_type": "PNG",
+        "evidence_code": "E006",
+        "sha256_hash": "a99ef43ec4ec9c25a5758b6b09789d876e887dd74dda34c5bd186f1f04964f77",
+        "processing_status": "PROCESSED",
+        "integrity_status": "RECORDED",
+        "has_contradiction": true,
+        "contradiction_count": 2
+      },
+      {
+        "id": "ENT::PHONE_NUMBER::+919820144510",
+        "node_type": "ENTITY",
+        "label": "+919820144510",
+        "sub_type": "PHONE_NUMBER",
+        "raw_values": [
+          "+91 98201-44510",
+          "+919820144510",
+          "+91 98201 44510"
+        ],
+        "needs_review": false
+      },
+      {
+        "id": "ENT::ORGANIZATION::KYC",
+        "node_type": "ENTITY",
+        "label": "KYC",
+        "sub_type": "ORGANIZATION",
+        "raw_values": [
+          "KYC"
+        ],
+        "needs_review": true
+      },
+      {
+        "id": "ENT::URL::https://secure-meridianbank-verify.example.com/kyc",
+        "node_type": "ENTITY",
+        "label": "https://secure-meridianbank-verify.example.com/kyc",
+        "sub_type": "URL",
+        "raw_values": [
+          "https://secure-meridianbank-verify.example.com/kyc"
+        ],
+        "needs_review": false
+      },
+      {
+        "id": "ENT::DOMAIN::secure-meridianbank-verify.example.com",
+        "node_type": "ENTITY",
+        "label": "secure-meridianbank-verify.example.com",
+        "sub_type": "DOMAIN",
+        "raw_values": [
+          "secure-meridianbank-verify.example.com"
+        ],
+        "needs_review": false
+      },
+      {
+        "id": "ENT::ORGANIZATION::OTP",
+        "node_type": "ENTITY",
+        "label": "OTP",
+        "sub_type": "ORGANIZATION",
+        "raw_values": [
+          "OTP"
+        ],
+        "needs_review": true
+      },
+      {
+        "id": "ENT::ORGANIZATION::IST",
+        "node_type": "ENTITY",
+        "label": "IST",
+        "sub_type": "ORGANIZATION",
+        "raw_values": [
+          "IST"
+        ],
+        "needs_review": true
+      },
+      {
+        "id": "ENT::ORGANIZATION::ECHO",
+        "node_type": "ENTITY",
+        "label": "ECHO",
+        "sub_type": "ORGANIZATION",
+        "raw_values": [
+          "ECHO"
+        ],
+        "needs_review": true
+      },
+      {
+        "id": "ENT::TRANSACTION_ID::REFERENCE",
+        "node_type": "ENTITY",
+        "label": "REFERENCE",
+        "sub_type": "TRANSACTION_ID",
+        "raw_values": [
+          "Reference",
+          "reference"
+        ],
+        "needs_review": false
+      },
+      {
+        "id": "ENT::ORGANIZATION::WhatsApp",
+        "node_type": "ENTITY",
+        "label": "WhatsApp",
+        "sub_type": "ORGANIZATION",
+        "raw_values": [
+          "WhatsApp"
+        ],
+        "needs_review": true
+      },
+      {
+        "id": "ENT::ORGANIZATION::DEMO Meridian Support Desk",
+        "node_type": "ENTITY",
+        "label": "DEMO Meridian Support Desk",
+        "sub_type": "ORGANIZATION",
+        "raw_values": [
+          "DEMO Meridian Support Desk"
+        ],
+        "needs_review": true
+      },
+      {
+        "id": "ENT::ORGANIZATION::Caller",
+        "node_type": "ENTITY",
+        "label": "Caller",
+        "sub_type": "ORGANIZATION",
+        "raw_values": [
+          "Caller"
+        ],
+        "needs_review": true
+      },
+      {
+        "id": "ENT::UPI_REFERENCE::demo.escrow99@exampleupi",
+        "node_type": "ENTITY",
+        "label": "demo.escrow99@exampleupi",
+        "sub_type": "UPI_REFERENCE",
+        "raw_values": [
+          "demo.escrow99@exampleupi"
+        ],
+        "needs_review": false
+      },
+      {
+        "id": "ENT::TRANSACTION_ID::TXN-MB-20261118-88421",
+        "node_type": "ENTITY",
+        "label": "TXN-MB-20261118-88421",
+        "sub_type": "TRANSACTION_ID",
+        "raw_values": [
+          "TXN-MB-20261118-88421"
+        ],
+        "needs_review": false
+      },
+      {
+        "id": "ENT::ACCOUNT_IDENTIFIER::9910004421",
+        "node_type": "ENTITY",
+        "label": "9910004421",
+        "sub_type": "ACCOUNT_IDENTIFIER",
+        "raw_values": [
+          "A/C 9910004421"
+        ],
+        "needs_review": false
+      },
+      {
+        "id": "ENT::AMOUNT::INR 48500.00",
+        "node_type": "ENTITY",
+        "label": "INR 48500.00",
+        "sub_type": "AMOUNT",
+        "raw_values": [
+          "INR 48,500.00"
+        ],
+        "needs_review": false
+      },
+      {
+        "id": "ENT::PERSON_NAME::DEMO Escrow Desk",
+        "node_type": "ENTITY",
+        "label": "DEMO Escrow Desk",
+        "sub_type": "PERSON_NAME",
+        "raw_values": [
+          "DEMO Escrow Desk"
+        ],
+        "needs_review": true
+      },
+      {
+        "id": "ENT::ORGANIZATION::Meridian Demo Bank Mobile Transfer",
+        "node_type": "ENTITY",
+        "label": "Meridian Demo Bank Mobile Transfer",
+        "sub_type": "ORGANIZATION",
+        "raw_values": [
+          "Meridian Demo Bank Mobile Transfer"
+        ],
+        "needs_review": true
+      },
+      {
+        "id": "ENT::ORGANIZATION::Meridian Demo Bank",
+        "node_type": "ENTITY",
+        "label": "Meridian Demo Bank",
+        "sub_type": "ORGANIZATION",
+        "raw_values": [
+          "Meridian Demo Bank"
+        ],
+        "needs_review": true
+      },
+      {
+        "id": "ENT::ORGANIZATION::Notice: Fictional",
+        "node_type": "ENTITY",
+        "label": "Notice: Fictional",
+        "sub_type": "ORGANIZATION",
+        "raw_values": [
+          "Notice: Fictional"
+        ],
+        "needs_review": true
+      },
+      {
+        "id": "ENT::ORGANIZATION::TXN",
+        "node_type": "ENTITY",
+        "label": "TXN",
+        "sub_type": "ORGANIZATION",
+        "raw_values": [
+          "TXN"
+        ],
+        "needs_review": true
+      },
+      {
+        "id": "ENT::PERSON_NAME::Beneficiary Name",
+        "node_type": "ENTITY",
+        "label": "Beneficiary Name",
+        "sub_type": "PERSON_NAME",
+        "raw_values": [
+          "Beneficiary Name"
+        ],
+        "needs_review": true
+      },
+      {
+        "id": "ENT::EMAIL_ADDRESS::alerts@meridian-demo-bank.example",
+        "node_type": "ENTITY",
+        "label": "alerts@meridian-demo-bank.example",
+        "sub_type": "EMAIL_ADDRESS",
+        "raw_values": [
+          "alerts@meridian-demo-bank.example"
+        ],
+        "needs_review": false
+      },
+      {
+        "id": "ENT::EMAIL_ADDRESS::demo.victim@example.com",
+        "node_type": "ENTITY",
+        "label": "demo.victim@example.com",
+        "sub_type": "EMAIL_ADDRESS",
+        "raw_values": [
+          "demo.victim@example.com"
+        ],
+        "needs_review": false
+      },
+      {
+        "id": "ENT::PERSON_NAME::Beneficiary UPI",
+        "node_type": "ENTITY",
+        "label": "Beneficiary UPI",
+        "sub_type": "PERSON_NAME",
+        "raw_values": [
+          "Beneficiary UPI"
+        ],
+        "needs_review": true
+      },
+      {
+        "id": "4e42a65e-9631-45e7-826f-b3f26034d942",
+        "node_type": "EVENT",
+        "label": "User-reported incident date",
+        "sub_type": "VALID",
+        "timestamp": "2026-11-18",
+        "precision": "DATE_ONLY",
+        "evidence_id": null,
+        "has_contradiction": false
+      },
+      {
+        "id": "9f45d8e2-b17b-4b8f-b0da-26b7ed1aafd3",
+        "node_type": "EVENT",
+        "label": "Message artifact: 01_whatsapp_impersonation_screenshot.png",
+        "sub_type": "VALID",
+        "timestamp": "2026-11-18 14:12 IST",
+        "precision": "EXACT",
+        "evidence_id": "23915335-62fd-4927-8945-7f98fc30f53b",
+        "has_contradiction": false
+      },
+      {
+        "id": "436ed715-e1f4-4fb8-8231-3caec692e18c",
+        "node_type": "EVENT",
+        "label": "Message artifact: 02_suspicious_website_record.txt",
+        "sub_type": "CONFLICTING",
+        "timestamp": "2026-11-18 14:18:00 IST",
+        "precision": "CONFLICTING",
+        "evidence_id": "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+        "has_contradiction": true
+      },
+      {
+        "id": "1d7512fa-187a-4286-93ee-754369092421",
+        "node_type": "EVENT",
+        "label": "Call / log record: 03_fake_support_call_record.csv",
+        "sub_type": "VALID",
+        "timestamp": "2026-11-18 14:25:00 IST",
+        "precision": "EXACT",
+        "evidence_id": "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+        "has_contradiction": false
+      },
+      {
+        "id": "3bb2fcd2-7dab-45bf-b0ef-4539c70cab03",
+        "node_type": "EVENT",
+        "label": "Payment record: 04_payment_receipt_demo.pdf",
+        "sub_type": "CONFLICTING",
+        "timestamp": "2026-11-18 14:32:00 IST",
+        "precision": "CONFLICTING",
+        "evidence_id": "fc288dc5-51df-4774-b83f-a125709deac8",
+        "has_contradiction": true
+      },
+      {
+        "id": "eaf9f931-1910-4114-af4b-c2f9169f1cbf",
+        "node_type": "EVENT",
+        "label": "Payment record: 05_bank_alert_email.eml",
+        "sub_type": "CONFLICTING",
+        "timestamp": "Wed, 18 Nov 2026 15:18:00 +0530",
+        "precision": "CONFLICTING",
+        "evidence_id": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+        "has_contradiction": true
+      },
+      {
+        "id": "a593da15-b2f7-44b4-87df-0eef968f9b0b",
+        "node_type": "EVENT",
+        "label": "Message artifact: 06_followup_sms_screenshot.png",
+        "sub_type": "MISSING",
+        "timestamp": "Missing timestamp",
+        "precision": "MISSING",
+        "evidence_id": "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+        "has_contradiction": false
+      }
+    ],
+    "edges": [
+      {
+        "relationship_id": "41e1c2ff-f5d7-45cb-b837-7cbfd4556eae",
+        "source": "23915335-62fd-4927-8945-7f98fc30f53b",
+        "target": "ENT::PHONE_NUMBER::+919820144510",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.93,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '01_whatsapp_impersonation_screenshot.png' contains PHONE_NUMBER '+91 98201-44510' (normalized: '+919820144510') at ocr:line 2.",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b"
+        ],
+        "generation_method": "REGEX_PHONE"
+      },
+      {
+        "relationship_id": "c19b2ded-5e28-438a-93c5-ce99c10a65cb",
+        "source": "23915335-62fd-4927-8945-7f98fc30f53b",
+        "target": "ENT::ORGANIZATION::KYC",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.74,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '01_whatsapp_impersonation_screenshot.png' contains ORGANIZATION 'KYC' (normalized: 'KYC') at ocr:line 3.",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b"
+        ],
+        "generation_method": "SPACY_NER"
+      },
+      {
+        "relationship_id": "a5352ac9-94cf-481a-966a-a0439c3c442f",
+        "source": "23915335-62fd-4927-8945-7f98fc30f53b",
+        "target": "ENT::URL::https://secure-meridianbank-verify.example.com/kyc",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.97,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '01_whatsapp_impersonation_screenshot.png' contains URL 'https://secure-meridianbank-verify.example.com/kyc' (normalized: 'https://secure-meridianbank-verify.example.com/kyc') at ocr:line 5.",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b"
+        ],
+        "generation_method": "REGEX_URL"
+      },
+      {
+        "relationship_id": "73995103-3110-4010-b1b4-8a0d7bd8bb0d",
+        "source": "23915335-62fd-4927-8945-7f98fc30f53b",
+        "target": "ENT::DOMAIN::secure-meridianbank-verify.example.com",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.96,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '01_whatsapp_impersonation_screenshot.png' contains DOMAIN 'secure-meridianbank-verify.example.com' (normalized: 'secure-meridianbank-verify.example.com') at ocr:line 5.",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b"
+        ],
+        "generation_method": "URL_DOMAIN_DERIVATION"
+      },
+      {
+        "relationship_id": "b3736452-1507-48f9-9f0d-718a20745f27",
+        "source": "23915335-62fd-4927-8945-7f98fc30f53b",
+        "target": "ENT::ORGANIZATION::OTP",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.74,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '01_whatsapp_impersonation_screenshot.png' contains ORGANIZATION 'OTP' (normalized: 'OTP') at ocr:line 6.",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b"
+        ],
+        "generation_method": "SPACY_NER"
+      },
+      {
+        "relationship_id": "013b9cb1-3208-4c42-940a-729926b78e77",
+        "source": "23915335-62fd-4927-8945-7f98fc30f53b",
+        "target": "ENT::ORGANIZATION::IST",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.74,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '01_whatsapp_impersonation_screenshot.png' contains ORGANIZATION 'IST' (normalized: 'IST') at ocr:line 7.",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b"
+        ],
+        "generation_method": "SPACY_NER"
+      },
+      {
+        "relationship_id": "cd9fe5f0-75c2-4aee-9ffd-dfaa2104bbb2",
+        "source": "23915335-62fd-4927-8945-7f98fc30f53b",
+        "target": "ENT::ORGANIZATION::ECHO",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.74,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '01_whatsapp_impersonation_screenshot.png' contains ORGANIZATION 'ECHO' (normalized: 'ECHO') at ocr:line 9.",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b"
+        ],
+        "generation_method": "SPACY_NER"
+      },
+      {
+        "relationship_id": "cf88cb68-6fe2-4846-aedf-710262f731c5",
+        "source": "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+        "target": "ENT::ORGANIZATION::ECHO",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.74,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '02_suspicious_website_record.txt' contains ORGANIZATION 'ECHO' (normalized: 'ECHO') at line 1.",
+        "supporting_evidence_ids": [
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c"
+        ],
+        "generation_method": "SPACY_NER"
+      },
+      {
+        "relationship_id": "fbcff792-f5b5-4d54-8e69-9c5018006c53",
+        "source": "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+        "target": "ENT::URL::https://secure-meridianbank-verify.example.com/kyc",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.97,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '02_suspicious_website_record.txt' contains URL 'https://secure-meridianbank-verify.example.com/kyc' (normalized: 'https://secure-meridianbank-verify.example.com/kyc') at line 2.",
+        "supporting_evidence_ids": [
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c"
+        ],
+        "generation_method": "REGEX_URL"
+      },
+      {
+        "relationship_id": "cca2dc96-ffea-41fc-8566-3f1e63969a01",
+        "source": "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+        "target": "ENT::DOMAIN::secure-meridianbank-verify.example.com",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.96,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '02_suspicious_website_record.txt' contains DOMAIN 'secure-meridianbank-verify.example.com' (normalized: 'secure-meridianbank-verify.example.com') at line 2.",
+        "supporting_evidence_ids": [
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c"
+        ],
+        "generation_method": "URL_DOMAIN_DERIVATION"
+      },
+      {
+        "relationship_id": "2e366074-8595-4284-a07f-018b87cc470c",
+        "source": "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+        "target": "ENT::TRANSACTION_ID::REFERENCE",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.95,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '02_suspicious_website_record.txt' contains TRANSACTION_ID 'Reference' (normalized: 'REFERENCE') at line 4.",
+        "supporting_evidence_ids": [
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c"
+        ],
+        "generation_method": "REGEX_TXN_ID"
+      },
+      {
+        "relationship_id": "ed35ee2c-7926-479d-8c55-e2ceecef19ce",
+        "source": "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+        "target": "ENT::ORGANIZATION::WhatsApp",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.74,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '02_suspicious_website_record.txt' contains ORGANIZATION 'WhatsApp' (normalized: 'WhatsApp') at line 6.",
+        "supporting_evidence_ids": [
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c"
+        ],
+        "generation_method": "SPACY_NER"
+      },
+      {
+        "relationship_id": "b5bd85b6-2ea6-47b2-ae32-5867cfd16ea5",
+        "source": "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+        "target": "ENT::PHONE_NUMBER::+919820144510",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.93,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '03_fake_support_call_record.csv' contains PHONE_NUMBER '+919820144510' (normalized: '+919820144510') at row 1.",
+        "supporting_evidence_ids": [
+          "4fde9161-7e28-4064-8f77-39f0ed9849c7"
+        ],
+        "generation_method": "REGEX_PHONE"
+      },
+      {
+        "relationship_id": "b2d52255-8e32-4bb1-a5bf-c1e58e334553",
+        "source": "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+        "target": "ENT::ORGANIZATION::DEMO Meridian Support Desk",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.74,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '03_fake_support_call_record.csv' contains ORGANIZATION 'DEMO Meridian Support Desk' (normalized: 'DEMO Meridian Support Desk') at row 1.",
+        "supporting_evidence_ids": [
+          "4fde9161-7e28-4064-8f77-39f0ed9849c7"
+        ],
+        "generation_method": "SPACY_NER"
+      },
+      {
+        "relationship_id": "0e6d66d3-284c-4d5f-bd1c-f3d1cdf84df8",
+        "source": "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+        "target": "ENT::ORGANIZATION::IST",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.74,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '03_fake_support_call_record.csv' contains ORGANIZATION 'IST' (normalized: 'IST') at row 1.",
+        "supporting_evidence_ids": [
+          "4fde9161-7e28-4064-8f77-39f0ed9849c7"
+        ],
+        "generation_method": "SPACY_NER"
+      },
+      {
+        "relationship_id": "67d2cca6-6134-462e-b685-fd7a3e2e11e5",
+        "source": "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+        "target": "ENT::ORGANIZATION::Caller",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.74,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '03_fake_support_call_record.csv' contains ORGANIZATION 'Caller' (normalized: 'Caller') at row 1.",
+        "supporting_evidence_ids": [
+          "4fde9161-7e28-4064-8f77-39f0ed9849c7"
+        ],
+        "generation_method": "SPACY_NER"
+      },
+      {
+        "relationship_id": "4e87986b-d202-489f-95f2-4373145627e0",
+        "source": "fc288dc5-51df-4774-b83f-a125709deac8",
+        "target": "ENT::UPI_REFERENCE::demo.escrow99@exampleupi",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.95,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '04_payment_receipt_demo.pdf' contains UPI_REFERENCE 'demo.escrow99@exampleupi' (normalized: 'demo.escrow99@exampleupi') at page 1.",
+        "supporting_evidence_ids": [
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "generation_method": "REGEX_UPI"
+      },
+      {
+        "relationship_id": "2d9025cc-5105-4ac7-8b07-da1018f4098f",
+        "source": "fc288dc5-51df-4774-b83f-a125709deac8",
+        "target": "ENT::TRANSACTION_ID::TXN-MB-20261118-88421",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.95,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '04_payment_receipt_demo.pdf' contains TRANSACTION_ID 'TXN-MB-20261118-88421' (normalized: 'TXN-MB-20261118-88421') at page 1.",
+        "supporting_evidence_ids": [
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "generation_method": "REGEX_TXN_ID"
+      },
+      {
+        "relationship_id": "5faf26f6-9a70-4ed3-9b1a-3ab4fea74b5b",
+        "source": "fc288dc5-51df-4774-b83f-a125709deac8",
+        "target": "ENT::TRANSACTION_ID::REFERENCE",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.95,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '04_payment_receipt_demo.pdf' contains TRANSACTION_ID 'Reference' (normalized: 'REFERENCE') at page 1.",
+        "supporting_evidence_ids": [
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "generation_method": "REGEX_TXN_ID"
+      },
+      {
+        "relationship_id": "e8f10172-31f9-4e95-85ed-431359033951",
+        "source": "fc288dc5-51df-4774-b83f-a125709deac8",
+        "target": "ENT::ACCOUNT_IDENTIFIER::9910004421",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.9,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '04_payment_receipt_demo.pdf' contains ACCOUNT_IDENTIFIER 'A/C 9910004421' (normalized: '9910004421') at page 1.",
+        "supporting_evidence_ids": [
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "generation_method": "REGEX_ACCOUNT"
+      },
+      {
+        "relationship_id": "e2f6f703-68e0-4bf0-bb42-1adf8d718ff5",
+        "source": "fc288dc5-51df-4774-b83f-a125709deac8",
+        "target": "ENT::AMOUNT::INR 48500.00",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.94,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '04_payment_receipt_demo.pdf' contains AMOUNT 'INR 48,500.00' (normalized: 'INR 48500.00') at page 1.",
+        "supporting_evidence_ids": [
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "generation_method": "REGEX_AMOUNT"
+      },
+      {
+        "relationship_id": "11402b2c-7392-4657-ae7f-1377acb44831",
+        "source": "fc288dc5-51df-4774-b83f-a125709deac8",
+        "target": "ENT::PERSON_NAME::DEMO Escrow Desk",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.82,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '04_payment_receipt_demo.pdf' contains PERSON_NAME 'DEMO Escrow Desk' (normalized: 'DEMO Escrow Desk') at page 1.",
+        "supporting_evidence_ids": [
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "generation_method": "LABEL_RULE"
+      },
+      {
+        "relationship_id": "0073a986-3386-4b05-9713-bc202b04709e",
+        "source": "fc288dc5-51df-4774-b83f-a125709deac8",
+        "target": "ENT::ORGANIZATION::Meridian Demo Bank Mobile Transfer",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.84,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '04_payment_receipt_demo.pdf' contains ORGANIZATION 'Meridian Demo Bank Mobile Transfer' (normalized: 'Meridian Demo Bank Mobile Transfer') at page 1.",
+        "supporting_evidence_ids": [
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "generation_method": "LABEL_RULE"
+      },
+      {
+        "relationship_id": "5a0e9fd7-e099-4915-afea-309f78dcb685",
+        "source": "fc288dc5-51df-4774-b83f-a125709deac8",
+        "target": "ENT::ORGANIZATION::Meridian Demo Bank",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.84,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '04_payment_receipt_demo.pdf' contains ORGANIZATION 'Meridian Demo Bank' (normalized: 'Meridian Demo Bank') at page 1.",
+        "supporting_evidence_ids": [
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "generation_method": "LABEL_RULE"
+      },
+      {
+        "relationship_id": "a07b4986-b8a8-4eac-9ef1-7cb00e59ae51",
+        "source": "fc288dc5-51df-4774-b83f-a125709deac8",
+        "target": "ENT::ORGANIZATION::Notice: Fictional",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.74,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '04_payment_receipt_demo.pdf' contains ORGANIZATION 'Notice: Fictional' (normalized: 'Notice: Fictional') at page 1.",
+        "supporting_evidence_ids": [
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "generation_method": "SPACY_NER"
+      },
+      {
+        "relationship_id": "9daec8e3-b266-43ad-b696-1717670cf2bc",
+        "source": "fc288dc5-51df-4774-b83f-a125709deac8",
+        "target": "ENT::ORGANIZATION::TXN",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.74,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '04_payment_receipt_demo.pdf' contains ORGANIZATION 'TXN' (normalized: 'TXN') at page 1.",
+        "supporting_evidence_ids": [
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "generation_method": "SPACY_NER"
+      },
+      {
+        "relationship_id": "c9527bea-c79d-496e-88a2-d2614ca90953",
+        "source": "fc288dc5-51df-4774-b83f-a125709deac8",
+        "target": "ENT::PERSON_NAME::Beneficiary Name",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.72,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '04_payment_receipt_demo.pdf' contains PERSON_NAME 'Beneficiary Name' (normalized: 'Beneficiary Name') at page 1.",
+        "supporting_evidence_ids": [
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "generation_method": "SPACY_NER"
+      },
+      {
+        "relationship_id": "5f44efd8-5901-41a9-a515-b4b214fefdcb",
+        "source": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+        "target": "ENT::EMAIL_ADDRESS::alerts@meridian-demo-bank.example",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.96,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '05_bank_alert_email.eml' contains EMAIL_ADDRESS 'alerts@meridian-demo-bank.example' (normalized: 'alerts@meridian-demo-bank.example') at header:from.",
+        "supporting_evidence_ids": [
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ],
+        "generation_method": "REGEX_EMAIL"
+      },
+      {
+        "relationship_id": "17ad0a88-b0aa-42c1-bbe5-af9a58bafb09",
+        "source": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+        "target": "ENT::EMAIL_ADDRESS::demo.victim@example.com",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.96,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '05_bank_alert_email.eml' contains EMAIL_ADDRESS 'demo.victim@example.com' (normalized: 'demo.victim@example.com') at header:to.",
+        "supporting_evidence_ids": [
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ],
+        "generation_method": "REGEX_EMAIL"
+      },
+      {
+        "relationship_id": "62610e2d-bd8b-4f23-9259-73b4de333d61",
+        "source": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+        "target": "ENT::TRANSACTION_ID::TXN-MB-20261118-88421",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.95,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '05_bank_alert_email.eml' contains TRANSACTION_ID 'TXN-MB-20261118-88421' (normalized: 'TXN-MB-20261118-88421') at header:subject.",
+        "supporting_evidence_ids": [
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ],
+        "generation_method": "REGEX_TXN_ID"
+      },
+      {
+        "relationship_id": "c5ce6c04-3063-4a53-b767-687e221c44a1",
+        "source": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+        "target": "ENT::ORGANIZATION::TXN",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.74,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '05_bank_alert_email.eml' contains ORGANIZATION 'TXN' (normalized: 'TXN') at header:subject.",
+        "supporting_evidence_ids": [
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ],
+        "generation_method": "SPACY_NER"
+      },
+      {
+        "relationship_id": "c0ff79c4-a753-4101-8346-f26d950e7d74",
+        "source": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+        "target": "ENT::AMOUNT::INR 48500.00",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.94,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '05_bank_alert_email.eml' contains AMOUNT 'INR 48,500.00' (normalized: 'INR 48500.00') at body:line 3.",
+        "supporting_evidence_ids": [
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ],
+        "generation_method": "REGEX_AMOUNT"
+      },
+      {
+        "relationship_id": "05ad7f47-28e8-4751-95d8-7e7d76d85f76",
+        "source": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+        "target": "ENT::UPI_REFERENCE::demo.escrow99@exampleupi",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.95,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '05_bank_alert_email.eml' contains UPI_REFERENCE 'demo.escrow99@exampleupi' (normalized: 'demo.escrow99@exampleupi') at body:line 4.",
+        "supporting_evidence_ids": [
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ],
+        "generation_method": "REGEX_UPI"
+      },
+      {
+        "relationship_id": "a142d50c-a927-484d-a5aa-693c4ceb7285",
+        "source": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+        "target": "ENT::PERSON_NAME::Beneficiary UPI",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.72,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '05_bank_alert_email.eml' contains PERSON_NAME 'Beneficiary UPI' (normalized: 'Beneficiary UPI') at body:line 4.",
+        "supporting_evidence_ids": [
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ],
+        "generation_method": "SPACY_NER"
+      },
+      {
+        "relationship_id": "868aa49c-711d-44de-8f70-a41ed94be57b",
+        "source": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+        "target": "ENT::ORGANIZATION::IST",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.74,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '05_bank_alert_email.eml' contains ORGANIZATION 'IST' (normalized: 'IST') at body:line 5.",
+        "supporting_evidence_ids": [
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ],
+        "generation_method": "SPACY_NER"
+      },
+      {
+        "relationship_id": "8348f8e4-0d36-405d-b70e-d6781164582f",
+        "source": "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+        "target": "ENT::PHONE_NUMBER::+919820144510",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.93,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '06_followup_sms_screenshot.png' contains PHONE_NUMBER '+91 98201 44510' (normalized: '+919820144510') at ocr:line 2.",
+        "supporting_evidence_ids": [
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+        ],
+        "generation_method": "REGEX_PHONE"
+      },
+      {
+        "relationship_id": "b96093a7-8c74-4022-b0c3-9ae60068a2f3",
+        "source": "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+        "target": "ENT::TRANSACTION_ID::REFERENCE",
+        "relationship_type": "CONTAINS_ENTITY",
+        "confidence": 0.95,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Evidence '06_followup_sms_screenshot.png' contains TRANSACTION_ID 'reference' (normalized: 'REFERENCE') at ocr:line 3.",
+        "supporting_evidence_ids": [
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+        ],
+        "generation_method": "REGEX_TXN_ID"
+      },
+      {
+        "relationship_id": "c7750745-5918-4998-98de-39e774a4b638",
+        "source": "9f45d8e2-b17b-4b8f-b0da-26b7ed1aafd3",
+        "target": "23915335-62fd-4927-8945-7f98fc30f53b",
+        "relationship_type": "REFERENCES",
+        "confidence": 0.93,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Timeline event 'Message artifact: 01_whatsapp_impersonation_screenshot.png' was reconstructed from '01_whatsapp_impersonation_screenshot.png'.",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b"
+        ],
+        "generation_method": "REGEX_TIMESTAMP"
+      },
+      {
+        "relationship_id": "c964845d-77ea-41ab-b3e7-2b04f7a13561",
+        "source": "436ed715-e1f4-4fb8-8231-3caec692e18c",
+        "target": "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+        "relationship_type": "REFERENCES",
+        "confidence": 0.96,
+        "review_status": "CONFLICTING",
+        "explanation": "Timeline event 'Message artifact: 02_suspicious_website_record.txt' was reconstructed from '02_suspicious_website_record.txt'.",
+        "supporting_evidence_ids": [
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c"
+        ],
+        "generation_method": "REGEX_TIMESTAMP"
+      },
+      {
+        "relationship_id": "87982885-24c6-4955-a471-ed5ade3dd572",
+        "source": "1d7512fa-187a-4286-93ee-754369092421",
+        "target": "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+        "relationship_type": "REFERENCES",
+        "confidence": 0.96,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Timeline event 'Call / log record: 03_fake_support_call_record.csv' was reconstructed from '03_fake_support_call_record.csv'.",
+        "supporting_evidence_ids": [
+          "4fde9161-7e28-4064-8f77-39f0ed9849c7"
+        ],
+        "generation_method": "REGEX_TIMESTAMP"
+      },
+      {
+        "relationship_id": "9c25ef8c-41b4-40e0-bae9-6e9781ec7b5e",
+        "source": "3bb2fcd2-7dab-45bf-b0ef-4539c70cab03",
+        "target": "fc288dc5-51df-4774-b83f-a125709deac8",
+        "relationship_type": "REFERENCES",
+        "confidence": 0.96,
+        "review_status": "CONFLICTING",
+        "explanation": "Timeline event 'Payment record: 04_payment_receipt_demo.pdf' was reconstructed from '04_payment_receipt_demo.pdf'.",
+        "supporting_evidence_ids": [
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "generation_method": "REGEX_TIMESTAMP"
+      },
+      {
+        "relationship_id": "2e57dc86-282b-48ab-9ffd-2939aff1d2ae",
+        "source": "eaf9f931-1910-4114-af4b-c2f9169f1cbf",
+        "target": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+        "relationship_type": "REFERENCES",
+        "confidence": 0.97,
+        "review_status": "CONFLICTING",
+        "explanation": "Timeline event 'Payment record: 05_bank_alert_email.eml' was reconstructed from '05_bank_alert_email.eml'.",
+        "supporting_evidence_ids": [
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ],
+        "generation_method": "EMAIL_HEADER_DATE"
+      },
+      {
+        "relationship_id": "492eb684-cf01-41a0-b974-3f05a9481629",
+        "source": "a593da15-b2f7-44b4-87df-0eef968f9b0b",
+        "target": "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+        "relationship_type": "REFERENCES",
+        "confidence": 0.75,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "Timeline event 'Message artifact: 06_followup_sms_screenshot.png' was reconstructed from '06_followup_sms_screenshot.png'.",
+        "supporting_evidence_ids": [
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+        ],
+        "generation_method": "NONE_FOUND"
+      },
+      {
+        "relationship_id": "c7896790-62bf-4787-bcdd-a2fca0848db3",
+        "source": "23915335-62fd-4927-8945-7f98fc30f53b",
+        "target": "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+        "relationship_type": "SAME_ENTITY",
+        "confidence": 0.91,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "'01_whatsapp_impersonation_screenshot.png' and '03_fake_support_call_record.csv' share the normalized phone number '+919820144510'.",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b",
+          "4fde9161-7e28-4064-8f77-39f0ed9849c7"
+        ],
+        "generation_method": "NORMALIZED_IDENTIFIER_MATCH"
+      },
+      {
+        "relationship_id": "4e5ad5cc-d7f9-4323-92f4-e1699ad4b07a",
+        "source": "23915335-62fd-4927-8945-7f98fc30f53b",
+        "target": "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+        "relationship_type": "SAME_ENTITY",
+        "confidence": 0.91,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "'01_whatsapp_impersonation_screenshot.png' and '06_followup_sms_screenshot.png' share the normalized phone number '+919820144510'.",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b",
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+        ],
+        "generation_method": "NORMALIZED_IDENTIFIER_MATCH"
+      },
+      {
+        "relationship_id": "3eea6d67-9bb2-48fc-b34e-58a9b2b7294f",
+        "source": "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+        "target": "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+        "relationship_type": "SAME_ENTITY",
+        "confidence": 0.91,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "'03_fake_support_call_record.csv' and '06_followup_sms_screenshot.png' share the normalized phone number '+919820144510'.",
+        "supporting_evidence_ids": [
+          "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+        ],
+        "generation_method": "NORMALIZED_IDENTIFIER_MATCH"
+      },
+      {
+        "relationship_id": "2207ceec-cdbf-483b-8d8c-ba85c5775276",
+        "source": "23915335-62fd-4927-8945-7f98fc30f53b",
+        "target": "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+        "relationship_type": "SAME_ENTITY",
+        "confidence": 0.96,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "'01_whatsapp_impersonation_screenshot.png' and '02_suspicious_website_record.txt' share the exact URL 'https://secure-meridianbank-verify.example.com/kyc'.",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b",
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c"
+        ],
+        "generation_method": "DETERMINISTIC_EXACT_MATCH"
+      },
+      {
+        "relationship_id": "1965f5cc-fda0-4303-b9a6-855fc1f55d33",
+        "source": "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+        "target": "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+        "relationship_type": "SAME_TRANSACTION",
+        "confidence": 0.91,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "'02_suspicious_website_record.txt' and '06_followup_sms_screenshot.png' share the normalized transaction identifier 'REFERENCE'.",
+        "supporting_evidence_ids": [
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+        ],
+        "generation_method": "NORMALIZED_IDENTIFIER_MATCH"
+      },
+      {
+        "relationship_id": "d7e5bb02-1764-44b7-ab8a-7e0115a8b0e7",
+        "source": "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+        "target": "fc288dc5-51df-4774-b83f-a125709deac8",
+        "relationship_type": "SAME_TRANSACTION",
+        "confidence": 0.96,
+        "review_status": "CONFLICTING",
+        "explanation": "'02_suspicious_website_record.txt' and '04_payment_receipt_demo.pdf' share the exact transaction identifier 'REFERENCE'. Note: A contradiction was detected between these two artifacts.",
+        "supporting_evidence_ids": [
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "generation_method": "DETERMINISTIC_EXACT_MATCH"
+      },
+      {
+        "relationship_id": "d47f25f0-12ba-4519-baa9-409853823922",
+        "source": "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+        "target": "fc288dc5-51df-4774-b83f-a125709deac8",
+        "relationship_type": "SAME_TRANSACTION",
+        "confidence": 0.91,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "'06_followup_sms_screenshot.png' and '04_payment_receipt_demo.pdf' share the normalized transaction identifier 'REFERENCE'.",
+        "supporting_evidence_ids": [
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "generation_method": "NORMALIZED_IDENTIFIER_MATCH"
+      },
+      {
+        "relationship_id": "62960049-69e3-48c0-9163-61cd3f931655",
+        "source": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+        "target": "fc288dc5-51df-4774-b83f-a125709deac8",
+        "relationship_type": "SAME_TRANSACTION",
+        "confidence": 0.96,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "'05_bank_alert_email.eml' and '04_payment_receipt_demo.pdf' share the exact UPI payment reference 'demo.escrow99@exampleupi'.",
+        "supporting_evidence_ids": [
+          "0569008d-80d0-4117-bb9e-ed3577ff6716",
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "generation_method": "DETERMINISTIC_EXACT_MATCH"
+      },
+      {
+        "relationship_id": "ec3e6038-9db9-47e5-88cc-ac2450fdc537",
+        "source": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+        "target": "fc288dc5-51df-4774-b83f-a125709deac8",
+        "relationship_type": "POSSIBLY_RELATED_TO",
+        "confidence": 0.72,
+        "review_status": "UNCERTAIN",
+        "explanation": "'05_bank_alert_email.eml' and '04_payment_receipt_demo.pdf' both reference monetary amount 'INR 48500.00' on the same calendar date. Amount and timing proximity are contextual indicators only and require user confirmation.",
+        "supporting_evidence_ids": [
+          "0569008d-80d0-4117-bb9e-ed3577ff6716",
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "generation_method": "CONTEXTUAL_AMOUNT_TIMING_MATCH"
+      },
+      {
+        "relationship_id": "aa03fde0-04bb-4a0a-838d-e3304a7a89ee",
+        "source": "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+        "target": "fc288dc5-51df-4774-b83f-a125709deac8",
+        "relationship_type": "POSSIBLY_RELATED_TO",
+        "confidence": 0.58,
+        "review_status": "UNCERTAIN",
+        "explanation": "'06_followup_sms_screenshot.png' contains partial numeric reference '88421', which may correspond to transaction 'TXN-MB-20261118-88421' in '04_payment_receipt_demo.pdf'.",
+        "supporting_evidence_ids": [
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "generation_method": "PARTIAL_IDENTIFIER_MATCH"
+      },
+      {
+        "relationship_id": "dc75b53f-7b44-4365-be09-07527650cbcd",
+        "source": "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+        "target": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+        "relationship_type": "POSSIBLY_RELATED_TO",
+        "confidence": 0.58,
+        "review_status": "UNCERTAIN",
+        "explanation": "'06_followup_sms_screenshot.png' contains partial numeric reference '88421', which may correspond to transaction 'TXN-MB-20261118-88421' in '05_bank_alert_email.eml'.",
+        "supporting_evidence_ids": [
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ],
+        "generation_method": "PARTIAL_IDENTIFIER_MATCH"
+      },
+      {
+        "relationship_id": "06704c1b-48c5-4feb-a55a-5af8f9bf5d01",
+        "source": "9f45d8e2-b17b-4b8f-b0da-26b7ed1aafd3",
+        "target": "1d7512fa-187a-4286-93ee-754369092421",
+        "relationship_type": "PRECEDES",
+        "confidence": 0.82,
+        "review_status": "AI_SUGGESTED",
+        "explanation": "'Message artifact: 01_whatsapp_impersonation_screenshot.png' (2026-11-18 14:12 IST) occurred prior to 'Call / log record: 03_fake_support_call_record.csv' (2026-11-18 14:25:00 IST).",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b",
+          "4fde9161-7e28-4064-8f77-39f0ed9849c7"
+        ],
+        "generation_method": "TIMELINE_CHRONOLOGY"
+      }
+    ]
+  },
+  "chronological_incident_timeline": [
+    {
+      "event_id": "4e42a65e-9631-45e7-826f-b3f26034d942",
+      "title": "User-reported incident date",
+      "description": "Date entered by user in incident record: 2026-11-18",
+      "evidence_id": null,
+      "evidence_filename": null,
+      "original_timestamp": "2026-11-18",
+      "normalized_timestamp": "2026-11-18T00:00:00",
+      "timezone": "UNSPECIFIED",
+      "timestamp_precision": "DATE_ONLY",
+      "timestamp_status": "VALID",
+      "conflict_group_id": null
+    },
+    {
+      "event_id": "9f45d8e2-b17b-4b8f-b0da-26b7ed1aafd3",
+      "title": "Message artifact: 01_whatsapp_impersonation_screenshot.png",
+      "description": "Source: 01_whatsapp_impersonation_screenshot.png. PHONE_NUMBER: +919820144510; URL: https://secure-meridianbank-verify.example.com/kyc",
+      "evidence_id": "23915335-62fd-4927-8945-7f98fc30f53b",
+      "evidence_filename": "01_whatsapp_impersonation_screenshot.png",
+      "original_timestamp": "2026-11-18 14:12 IST",
+      "normalized_timestamp": "2026-11-18T14:12:00",
+      "timezone": "IST",
+      "timestamp_precision": "EXACT",
+      "timestamp_status": "VALID",
+      "conflict_group_id": null
+    },
+    {
+      "event_id": "436ed715-e1f4-4fb8-8231-3caec692e18c",
+      "title": "Message artifact: 02_suspicious_website_record.txt",
+      "description": "Source: 02_suspicious_website_record.txt. TRANSACTION_ID: REFERENCE; URL: https://secure-meridianbank-verify.example.com/kyc",
+      "evidence_id": "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+      "evidence_filename": "02_suspicious_website_record.txt",
+      "original_timestamp": "2026-11-18 14:18:00 IST",
+      "normalized_timestamp": "2026-11-18T14:18:00",
+      "timezone": "IST",
+      "timestamp_precision": "CONFLICTING",
+      "timestamp_status": "CONFLICTING",
+      "conflict_group_id": "CONFLICT-REFERENCE"
+    },
+    {
+      "event_id": "1d7512fa-187a-4286-93ee-754369092421",
+      "title": "Call / log record: 03_fake_support_call_record.csv",
+      "description": "Source: 03_fake_support_call_record.csv. PHONE_NUMBER: +919820144510",
+      "evidence_id": "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+      "evidence_filename": "03_fake_support_call_record.csv",
+      "original_timestamp": "2026-11-18 14:25:00 IST",
+      "normalized_timestamp": "2026-11-18T14:25:00",
+      "timezone": "IST",
+      "timestamp_precision": "EXACT",
+      "timestamp_status": "VALID",
+      "conflict_group_id": null
+    },
+    {
+      "event_id": "3bb2fcd2-7dab-45bf-b0ef-4539c70cab03",
+      "title": "Payment record: 04_payment_receipt_demo.pdf",
+      "description": "Source: 04_payment_receipt_demo.pdf. TRANSACTION_ID: TXN-MB-20261118-88421, REFERENCE; AMOUNT: INR 48500.00; UPI_REFERENCE: demo.escrow99@exampleupi",
+      "evidence_id": "fc288dc5-51df-4774-b83f-a125709deac8",
+      "evidence_filename": "04_payment_receipt_demo.pdf",
+      "original_timestamp": "2026-11-18 14:32:00 IST",
+      "normalized_timestamp": "2026-11-18T14:32:00",
+      "timezone": "IST",
+      "timestamp_precision": "CONFLICTING",
+      "timestamp_status": "CONFLICTING",
+      "conflict_group_id": "CONFLICT-TXN-MB-20261118-88421"
+    },
+    {
+      "event_id": "eaf9f931-1910-4114-af4b-c2f9169f1cbf",
+      "title": "Payment record: 05_bank_alert_email.eml",
+      "description": "Source: 05_bank_alert_email.eml. TRANSACTION_ID: TXN-MB-20261118-88421; AMOUNT: INR 48500.00; UPI_REFERENCE: demo.escrow99@exampleupi",
+      "evidence_id": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+      "evidence_filename": "05_bank_alert_email.eml",
+      "original_timestamp": "Wed, 18 Nov 2026 15:18:00 +0530",
+      "normalized_timestamp": "2026-11-18T15:18:00",
+      "timezone": "UTC+05:30",
+      "timestamp_precision": "CONFLICTING",
+      "timestamp_status": "CONFLICTING",
+      "conflict_group_id": "CONFLICT-TXN-MB-20261118-88421"
+    },
+    {
+      "event_id": "a593da15-b2f7-44b4-87df-0eef968f9b0b",
+      "title": "Message artifact: 06_followup_sms_screenshot.png",
+      "description": "Source: 06_followup_sms_screenshot.png. TRANSACTION_ID: REFERENCE; PHONE_NUMBER: +919820144510 (No timestamp found inside evidence content or headers.)",
+      "evidence_id": "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+      "evidence_filename": "06_followup_sms_screenshot.png",
+      "original_timestamp": null,
+      "normalized_timestamp": null,
+      "timezone": null,
+      "timestamp_precision": "MISSING",
+      "timestamp_status": "MISSING",
+      "conflict_group_id": null
+    }
+  ],
+  "missing_information": {
+    "completeness_score": 80.0,
+    "completeness_formula": "(8 AVAILABLE) / (10 total requirements - 0 NOT_APPLICABLE) * 100 = 80.0%",
+    "items": [],
+    "all_gap_requirements": [
+      {
+        "requirement_key": "suspicious_phone_number",
+        "title": "Suspicious Phone Number",
+        "category": "Communication Identifiers",
+        "status": "AVAILABLE",
+        "rationale": "Normalized phone number(s) extracted from uploaded evidence.",
+        "recommendation": "Upload screenshots or call logs containing the caller/sender phone number if available.",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b",
+          "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+        ]
+      },
+      {
+        "requirement_key": "suspicious_url",
+        "title": "Suspicious Website URL / Domain",
+        "category": "Technical Indicators",
+        "status": "AVAILABLE",
+        "rationale": "Suspicious URL or domain identifier recorded without executing it.",
+        "recommendation": "Record the suspicious URL or domain from messages or browser history (do not visit or execute it).",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b",
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c"
+        ]
+      },
+      {
+        "requirement_key": "original_message",
+        "title": "Original Impersonation Message",
+        "category": "Communication Artifacts",
+        "status": "AVAILABLE",
+        "rationale": "Message artifact(s) containing impersonation content are preserved.",
+        "recommendation": "Include the original chat export or full screenshot showing message context.",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b",
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+          "fc288dc5-51df-4774-b83f-a125709deac8",
+          "0569008d-80d0-4117-bb9e-ed3577ff6716",
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+        ]
+      },
+      {
+        "requirement_key": "transaction_amount",
+        "title": "Transaction Amount",
+        "category": "Financial Records",
+        "status": "AVAILABLE",
+        "rationale": "Monetary amount extracted from financial evidence.",
+        "recommendation": "Provide a payment receipt, statement line, or alert mentioning the exact transaction amount.",
+        "supporting_evidence_ids": [
+          "fc288dc5-51df-4774-b83f-a125709deac8",
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ]
+      },
+      {
+        "requirement_key": "transaction_identifier",
+        "title": "Transaction Reference / UTR / UPI ID",
+        "category": "Financial Records",
+        "status": "AVAILABLE",
+        "rationale": "Transaction reference identifier extracted.",
+        "recommendation": "Add the complete transaction receipt or bank SMS showing the UTR or transaction ID if available.",
+        "supporting_evidence_ids": [
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+          "fc288dc5-51df-4774-b83f-a125709deac8",
+          "0569008d-80d0-4117-bb9e-ed3577ff6716",
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+        ]
+      },
+      {
+        "requirement_key": "transaction_timestamp",
+        "title": "Consistent Transaction Timestamp",
+        "category": "Chronology & Integrity",
+        "status": "CONFLICTED",
+        "rationale": "Transaction timestamps conflict across records (2026-11-18 14:18:00 IST; 2026-11-18 14:32:00 IST; Wed, 18 Nov 2026 15:18:00 +0530). Do not discard either record; review discrepancy.",
+        "recommendation": "Review any conflicting timestamps across payment receipts and bank emails, and include timezone context.",
+        "supporting_evidence_ids": [
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+          "fc288dc5-51df-4774-b83f-a125709deac8",
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ]
+      },
+      {
+        "requirement_key": "beneficiary_details",
+        "title": "Beneficiary Account / Recipient Details",
+        "category": "Financial Records",
+        "status": "AVAILABLE",
+        "rationale": "Beneficiary account or UPI reference extracted.",
+        "recommendation": "Include the beneficiary account or UPI handle shown on the payment confirmation if available.",
+        "supporting_evidence_ids": [
+          "fc288dc5-51df-4774-b83f-a125709deac8",
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ]
+      },
+      {
+        "requirement_key": "banking_notification",
+        "title": "Banking Notification / Email Header Record",
+        "category": "Communication Artifacts",
+        "status": "AVAILABLE",
+        "rationale": "Original .eml banking notification with email headers is preserved.",
+        "recommendation": "Export and upload the original .eml email file rather than only a screenshot so headers can be inspected.",
+        "supporting_evidence_ids": [
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ]
+      },
+      {
+        "requirement_key": "call_record",
+        "title": "Support Call Record / Log",
+        "category": "Communication Artifacts",
+        "status": "AVAILABLE",
+        "rationale": "Call log artifact recorded.",
+        "recommendation": "Export call log history (date, number, duration) if phone contact occurred.",
+        "supporting_evidence_ids": [
+          "4fde9161-7e28-4064-8f77-39f0ed9849c7"
+        ]
+      },
+      {
+        "requirement_key": "relationship_verification",
+        "title": "User-Reviewed Evidence Connections",
+        "category": "Graph Continuity",
+        "status": "UNVERIFIED",
+        "rationale": "10 suggested cross-evidence link(s) await user review (0 confirmed so far).",
+        "recommendation": "Review pending AI-suggested relationships in the Evidence Graph and approve or reject each link.",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b",
+          "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+          "fc288dc5-51df-4774-b83f-a125709deac8",
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ]
+      }
+    ]
+  },
+  "conflicting_timestamps": [
+    {
+      "event_id": "436ed715-e1f4-4fb8-8231-3caec692e18c",
+      "evidence_id": "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+      "evidence_filename": "02_suspicious_website_record.txt",
+      "original_timestamp": "2026-11-18 14:18:00 IST",
+      "conflict_group_id": "CONFLICT-REFERENCE"
+    },
+    {
+      "event_id": "3bb2fcd2-7dab-45bf-b0ef-4539c70cab03",
+      "evidence_id": "fc288dc5-51df-4774-b83f-a125709deac8",
+      "evidence_filename": "04_payment_receipt_demo.pdf",
+      "original_timestamp": "2026-11-18 14:32:00 IST",
+      "conflict_group_id": "CONFLICT-TXN-MB-20261118-88421"
+    },
+    {
+      "event_id": "eaf9f931-1910-4114-af4b-c2f9169f1cbf",
+      "evidence_id": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+      "evidence_filename": "05_bank_alert_email.eml",
+      "original_timestamp": "Wed, 18 Nov 2026 15:18:00 +0530",
+      "conflict_group_id": "CONFLICT-TXN-MB-20261118-88421"
+    }
+  ],
+  "unverified_relationships": [
+    {
+      "relationship_id": "41e1c2ff-f5d7-45cb-b837-7cbfd4556eae",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.93,
+      "explanation": "Evidence '01_whatsapp_impersonation_screenshot.png' contains PHONE_NUMBER '+91 98201-44510' (normalized: '+919820144510') at ocr:line 2.",
+      "supporting_evidence_ids": [
+        "23915335-62fd-4927-8945-7f98fc30f53b"
+      ]
+    },
+    {
+      "relationship_id": "c19b2ded-5e28-438a-93c5-ce99c10a65cb",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.74,
+      "explanation": "Evidence '01_whatsapp_impersonation_screenshot.png' contains ORGANIZATION 'KYC' (normalized: 'KYC') at ocr:line 3.",
+      "supporting_evidence_ids": [
+        "23915335-62fd-4927-8945-7f98fc30f53b"
+      ]
+    },
+    {
+      "relationship_id": "a5352ac9-94cf-481a-966a-a0439c3c442f",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.97,
+      "explanation": "Evidence '01_whatsapp_impersonation_screenshot.png' contains URL 'https://secure-meridianbank-verify.example.com/kyc' (normalized: 'https://secure-meridianbank-verify.example.com/kyc') at ocr:line 5.",
+      "supporting_evidence_ids": [
+        "23915335-62fd-4927-8945-7f98fc30f53b"
+      ]
+    },
+    {
+      "relationship_id": "73995103-3110-4010-b1b4-8a0d7bd8bb0d",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.96,
+      "explanation": "Evidence '01_whatsapp_impersonation_screenshot.png' contains DOMAIN 'secure-meridianbank-verify.example.com' (normalized: 'secure-meridianbank-verify.example.com') at ocr:line 5.",
+      "supporting_evidence_ids": [
+        "23915335-62fd-4927-8945-7f98fc30f53b"
+      ]
+    },
+    {
+      "relationship_id": "b3736452-1507-48f9-9f0d-718a20745f27",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.74,
+      "explanation": "Evidence '01_whatsapp_impersonation_screenshot.png' contains ORGANIZATION 'OTP' (normalized: 'OTP') at ocr:line 6.",
+      "supporting_evidence_ids": [
+        "23915335-62fd-4927-8945-7f98fc30f53b"
+      ]
+    },
+    {
+      "relationship_id": "013b9cb1-3208-4c42-940a-729926b78e77",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.74,
+      "explanation": "Evidence '01_whatsapp_impersonation_screenshot.png' contains ORGANIZATION 'IST' (normalized: 'IST') at ocr:line 7.",
+      "supporting_evidence_ids": [
+        "23915335-62fd-4927-8945-7f98fc30f53b"
+      ]
+    },
+    {
+      "relationship_id": "cd9fe5f0-75c2-4aee-9ffd-dfaa2104bbb2",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.74,
+      "explanation": "Evidence '01_whatsapp_impersonation_screenshot.png' contains ORGANIZATION 'ECHO' (normalized: 'ECHO') at ocr:line 9.",
+      "supporting_evidence_ids": [
+        "23915335-62fd-4927-8945-7f98fc30f53b"
+      ]
+    },
+    {
+      "relationship_id": "cf88cb68-6fe2-4846-aedf-710262f731c5",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.74,
+      "explanation": "Evidence '02_suspicious_website_record.txt' contains ORGANIZATION 'ECHO' (normalized: 'ECHO') at line 1.",
+      "supporting_evidence_ids": [
+        "5bdde4e6-b4a4-4a61-b973-8515f377b45c"
+      ]
+    },
+    {
+      "relationship_id": "fbcff792-f5b5-4d54-8e69-9c5018006c53",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.97,
+      "explanation": "Evidence '02_suspicious_website_record.txt' contains URL 'https://secure-meridianbank-verify.example.com/kyc' (normalized: 'https://secure-meridianbank-verify.example.com/kyc') at line 2.",
+      "supporting_evidence_ids": [
+        "5bdde4e6-b4a4-4a61-b973-8515f377b45c"
+      ]
+    },
+    {
+      "relationship_id": "cca2dc96-ffea-41fc-8566-3f1e63969a01",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.96,
+      "explanation": "Evidence '02_suspicious_website_record.txt' contains DOMAIN 'secure-meridianbank-verify.example.com' (normalized: 'secure-meridianbank-verify.example.com') at line 2.",
+      "supporting_evidence_ids": [
+        "5bdde4e6-b4a4-4a61-b973-8515f377b45c"
+      ]
+    },
+    {
+      "relationship_id": "2e366074-8595-4284-a07f-018b87cc470c",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.95,
+      "explanation": "Evidence '02_suspicious_website_record.txt' contains TRANSACTION_ID 'Reference' (normalized: 'REFERENCE') at line 4.",
+      "supporting_evidence_ids": [
+        "5bdde4e6-b4a4-4a61-b973-8515f377b45c"
+      ]
+    },
+    {
+      "relationship_id": "ed35ee2c-7926-479d-8c55-e2ceecef19ce",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.74,
+      "explanation": "Evidence '02_suspicious_website_record.txt' contains ORGANIZATION 'WhatsApp' (normalized: 'WhatsApp') at line 6.",
+      "supporting_evidence_ids": [
+        "5bdde4e6-b4a4-4a61-b973-8515f377b45c"
+      ]
+    },
+    {
+      "relationship_id": "b5bd85b6-2ea6-47b2-ae32-5867cfd16ea5",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.93,
+      "explanation": "Evidence '03_fake_support_call_record.csv' contains PHONE_NUMBER '+919820144510' (normalized: '+919820144510') at row 1.",
+      "supporting_evidence_ids": [
+        "4fde9161-7e28-4064-8f77-39f0ed9849c7"
+      ]
+    },
+    {
+      "relationship_id": "b2d52255-8e32-4bb1-a5bf-c1e58e334553",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.74,
+      "explanation": "Evidence '03_fake_support_call_record.csv' contains ORGANIZATION 'DEMO Meridian Support Desk' (normalized: 'DEMO Meridian Support Desk') at row 1.",
+      "supporting_evidence_ids": [
+        "4fde9161-7e28-4064-8f77-39f0ed9849c7"
+      ]
+    },
+    {
+      "relationship_id": "0e6d66d3-284c-4d5f-bd1c-f3d1cdf84df8",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.74,
+      "explanation": "Evidence '03_fake_support_call_record.csv' contains ORGANIZATION 'IST' (normalized: 'IST') at row 1.",
+      "supporting_evidence_ids": [
+        "4fde9161-7e28-4064-8f77-39f0ed9849c7"
+      ]
+    },
+    {
+      "relationship_id": "67d2cca6-6134-462e-b685-fd7a3e2e11e5",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.74,
+      "explanation": "Evidence '03_fake_support_call_record.csv' contains ORGANIZATION 'Caller' (normalized: 'Caller') at row 1.",
+      "supporting_evidence_ids": [
+        "4fde9161-7e28-4064-8f77-39f0ed9849c7"
+      ]
+    },
+    {
+      "relationship_id": "4e87986b-d202-489f-95f2-4373145627e0",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.95,
+      "explanation": "Evidence '04_payment_receipt_demo.pdf' contains UPI_REFERENCE 'demo.escrow99@exampleupi' (normalized: 'demo.escrow99@exampleupi') at page 1.",
+      "supporting_evidence_ids": [
+        "fc288dc5-51df-4774-b83f-a125709deac8"
+      ]
+    },
+    {
+      "relationship_id": "2d9025cc-5105-4ac7-8b07-da1018f4098f",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.95,
+      "explanation": "Evidence '04_payment_receipt_demo.pdf' contains TRANSACTION_ID 'TXN-MB-20261118-88421' (normalized: 'TXN-MB-20261118-88421') at page 1.",
+      "supporting_evidence_ids": [
+        "fc288dc5-51df-4774-b83f-a125709deac8"
+      ]
+    },
+    {
+      "relationship_id": "5faf26f6-9a70-4ed3-9b1a-3ab4fea74b5b",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.95,
+      "explanation": "Evidence '04_payment_receipt_demo.pdf' contains TRANSACTION_ID 'Reference' (normalized: 'REFERENCE') at page 1.",
+      "supporting_evidence_ids": [
+        "fc288dc5-51df-4774-b83f-a125709deac8"
+      ]
+    },
+    {
+      "relationship_id": "e8f10172-31f9-4e95-85ed-431359033951",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.9,
+      "explanation": "Evidence '04_payment_receipt_demo.pdf' contains ACCOUNT_IDENTIFIER 'A/C 9910004421' (normalized: '9910004421') at page 1.",
+      "supporting_evidence_ids": [
+        "fc288dc5-51df-4774-b83f-a125709deac8"
+      ]
+    },
+    {
+      "relationship_id": "e2f6f703-68e0-4bf0-bb42-1adf8d718ff5",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.94,
+      "explanation": "Evidence '04_payment_receipt_demo.pdf' contains AMOUNT 'INR 48,500.00' (normalized: 'INR 48500.00') at page 1.",
+      "supporting_evidence_ids": [
+        "fc288dc5-51df-4774-b83f-a125709deac8"
+      ]
+    },
+    {
+      "relationship_id": "11402b2c-7392-4657-ae7f-1377acb44831",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.82,
+      "explanation": "Evidence '04_payment_receipt_demo.pdf' contains PERSON_NAME 'DEMO Escrow Desk' (normalized: 'DEMO Escrow Desk') at page 1.",
+      "supporting_evidence_ids": [
+        "fc288dc5-51df-4774-b83f-a125709deac8"
+      ]
+    },
+    {
+      "relationship_id": "0073a986-3386-4b05-9713-bc202b04709e",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.84,
+      "explanation": "Evidence '04_payment_receipt_demo.pdf' contains ORGANIZATION 'Meridian Demo Bank Mobile Transfer' (normalized: 'Meridian Demo Bank Mobile Transfer') at page 1.",
+      "supporting_evidence_ids": [
+        "fc288dc5-51df-4774-b83f-a125709deac8"
+      ]
+    },
+    {
+      "relationship_id": "5a0e9fd7-e099-4915-afea-309f78dcb685",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.84,
+      "explanation": "Evidence '04_payment_receipt_demo.pdf' contains ORGANIZATION 'Meridian Demo Bank' (normalized: 'Meridian Demo Bank') at page 1.",
+      "supporting_evidence_ids": [
+        "fc288dc5-51df-4774-b83f-a125709deac8"
+      ]
+    },
+    {
+      "relationship_id": "a07b4986-b8a8-4eac-9ef1-7cb00e59ae51",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.74,
+      "explanation": "Evidence '04_payment_receipt_demo.pdf' contains ORGANIZATION 'Notice: Fictional' (normalized: 'Notice: Fictional') at page 1.",
+      "supporting_evidence_ids": [
+        "fc288dc5-51df-4774-b83f-a125709deac8"
+      ]
+    },
+    {
+      "relationship_id": "9daec8e3-b266-43ad-b696-1717670cf2bc",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.74,
+      "explanation": "Evidence '04_payment_receipt_demo.pdf' contains ORGANIZATION 'TXN' (normalized: 'TXN') at page 1.",
+      "supporting_evidence_ids": [
+        "fc288dc5-51df-4774-b83f-a125709deac8"
+      ]
+    },
+    {
+      "relationship_id": "c9527bea-c79d-496e-88a2-d2614ca90953",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.72,
+      "explanation": "Evidence '04_payment_receipt_demo.pdf' contains PERSON_NAME 'Beneficiary Name' (normalized: 'Beneficiary Name') at page 1.",
+      "supporting_evidence_ids": [
+        "fc288dc5-51df-4774-b83f-a125709deac8"
+      ]
+    },
+    {
+      "relationship_id": "5f44efd8-5901-41a9-a515-b4b214fefdcb",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.96,
+      "explanation": "Evidence '05_bank_alert_email.eml' contains EMAIL_ADDRESS 'alerts@meridian-demo-bank.example' (normalized: 'alerts@meridian-demo-bank.example') at header:from.",
+      "supporting_evidence_ids": [
+        "0569008d-80d0-4117-bb9e-ed3577ff6716"
+      ]
+    },
+    {
+      "relationship_id": "17ad0a88-b0aa-42c1-bbe5-af9a58bafb09",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.96,
+      "explanation": "Evidence '05_bank_alert_email.eml' contains EMAIL_ADDRESS 'demo.victim@example.com' (normalized: 'demo.victim@example.com') at header:to.",
+      "supporting_evidence_ids": [
+        "0569008d-80d0-4117-bb9e-ed3577ff6716"
+      ]
+    },
+    {
+      "relationship_id": "62610e2d-bd8b-4f23-9259-73b4de333d61",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.95,
+      "explanation": "Evidence '05_bank_alert_email.eml' contains TRANSACTION_ID 'TXN-MB-20261118-88421' (normalized: 'TXN-MB-20261118-88421') at header:subject.",
+      "supporting_evidence_ids": [
+        "0569008d-80d0-4117-bb9e-ed3577ff6716"
+      ]
+    },
+    {
+      "relationship_id": "c5ce6c04-3063-4a53-b767-687e221c44a1",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.74,
+      "explanation": "Evidence '05_bank_alert_email.eml' contains ORGANIZATION 'TXN' (normalized: 'TXN') at header:subject.",
+      "supporting_evidence_ids": [
+        "0569008d-80d0-4117-bb9e-ed3577ff6716"
+      ]
+    },
+    {
+      "relationship_id": "c0ff79c4-a753-4101-8346-f26d950e7d74",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.94,
+      "explanation": "Evidence '05_bank_alert_email.eml' contains AMOUNT 'INR 48,500.00' (normalized: 'INR 48500.00') at body:line 3.",
+      "supporting_evidence_ids": [
+        "0569008d-80d0-4117-bb9e-ed3577ff6716"
+      ]
+    },
+    {
+      "relationship_id": "05ad7f47-28e8-4751-95d8-7e7d76d85f76",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.95,
+      "explanation": "Evidence '05_bank_alert_email.eml' contains UPI_REFERENCE 'demo.escrow99@exampleupi' (normalized: 'demo.escrow99@exampleupi') at body:line 4.",
+      "supporting_evidence_ids": [
+        "0569008d-80d0-4117-bb9e-ed3577ff6716"
+      ]
+    },
+    {
+      "relationship_id": "a142d50c-a927-484d-a5aa-693c4ceb7285",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.72,
+      "explanation": "Evidence '05_bank_alert_email.eml' contains PERSON_NAME 'Beneficiary UPI' (normalized: 'Beneficiary UPI') at body:line 4.",
+      "supporting_evidence_ids": [
+        "0569008d-80d0-4117-bb9e-ed3577ff6716"
+      ]
+    },
+    {
+      "relationship_id": "868aa49c-711d-44de-8f70-a41ed94be57b",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.74,
+      "explanation": "Evidence '05_bank_alert_email.eml' contains ORGANIZATION 'IST' (normalized: 'IST') at body:line 5.",
+      "supporting_evidence_ids": [
+        "0569008d-80d0-4117-bb9e-ed3577ff6716"
+      ]
+    },
+    {
+      "relationship_id": "8348f8e4-0d36-405d-b70e-d6781164582f",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.93,
+      "explanation": "Evidence '06_followup_sms_screenshot.png' contains PHONE_NUMBER '+91 98201 44510' (normalized: '+919820144510') at ocr:line 2.",
+      "supporting_evidence_ids": [
+        "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+      ]
+    },
+    {
+      "relationship_id": "b96093a7-8c74-4022-b0c3-9ae60068a2f3",
+      "relationship_type": "CONTAINS_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.95,
+      "explanation": "Evidence '06_followup_sms_screenshot.png' contains TRANSACTION_ID 'reference' (normalized: 'REFERENCE') at ocr:line 3.",
+      "supporting_evidence_ids": [
+        "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+      ]
+    },
+    {
+      "relationship_id": "c7750745-5918-4998-98de-39e774a4b638",
+      "relationship_type": "REFERENCES",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.93,
+      "explanation": "Timeline event 'Message artifact: 01_whatsapp_impersonation_screenshot.png' was reconstructed from '01_whatsapp_impersonation_screenshot.png'.",
+      "supporting_evidence_ids": [
+        "23915335-62fd-4927-8945-7f98fc30f53b"
+      ]
+    },
+    {
+      "relationship_id": "87982885-24c6-4955-a471-ed5ade3dd572",
+      "relationship_type": "REFERENCES",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.96,
+      "explanation": "Timeline event 'Call / log record: 03_fake_support_call_record.csv' was reconstructed from '03_fake_support_call_record.csv'.",
+      "supporting_evidence_ids": [
+        "4fde9161-7e28-4064-8f77-39f0ed9849c7"
+      ]
+    },
+    {
+      "relationship_id": "492eb684-cf01-41a0-b974-3f05a9481629",
+      "relationship_type": "REFERENCES",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.75,
+      "explanation": "Timeline event 'Message artifact: 06_followup_sms_screenshot.png' was reconstructed from '06_followup_sms_screenshot.png'.",
+      "supporting_evidence_ids": [
+        "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+      ]
+    },
+    {
+      "relationship_id": "c7896790-62bf-4787-bcdd-a2fca0848db3",
+      "relationship_type": "SAME_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.91,
+      "explanation": "'01_whatsapp_impersonation_screenshot.png' and '03_fake_support_call_record.csv' share the normalized phone number '+919820144510'.",
+      "supporting_evidence_ids": [
+        "23915335-62fd-4927-8945-7f98fc30f53b",
+        "4fde9161-7e28-4064-8f77-39f0ed9849c7"
+      ]
+    },
+    {
+      "relationship_id": "4e5ad5cc-d7f9-4323-92f4-e1699ad4b07a",
+      "relationship_type": "SAME_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.91,
+      "explanation": "'01_whatsapp_impersonation_screenshot.png' and '06_followup_sms_screenshot.png' share the normalized phone number '+919820144510'.",
+      "supporting_evidence_ids": [
+        "23915335-62fd-4927-8945-7f98fc30f53b",
+        "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+      ]
+    },
+    {
+      "relationship_id": "3eea6d67-9bb2-48fc-b34e-58a9b2b7294f",
+      "relationship_type": "SAME_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.91,
+      "explanation": "'03_fake_support_call_record.csv' and '06_followup_sms_screenshot.png' share the normalized phone number '+919820144510'.",
+      "supporting_evidence_ids": [
+        "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+        "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+      ]
+    },
+    {
+      "relationship_id": "2207ceec-cdbf-483b-8d8c-ba85c5775276",
+      "relationship_type": "SAME_ENTITY",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.96,
+      "explanation": "'01_whatsapp_impersonation_screenshot.png' and '02_suspicious_website_record.txt' share the exact URL 'https://secure-meridianbank-verify.example.com/kyc'.",
+      "supporting_evidence_ids": [
+        "23915335-62fd-4927-8945-7f98fc30f53b",
+        "5bdde4e6-b4a4-4a61-b973-8515f377b45c"
+      ]
+    },
+    {
+      "relationship_id": "1965f5cc-fda0-4303-b9a6-855fc1f55d33",
+      "relationship_type": "SAME_TRANSACTION",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.91,
+      "explanation": "'02_suspicious_website_record.txt' and '06_followup_sms_screenshot.png' share the normalized transaction identifier 'REFERENCE'.",
+      "supporting_evidence_ids": [
+        "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+        "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+      ]
+    },
+    {
+      "relationship_id": "d47f25f0-12ba-4519-baa9-409853823922",
+      "relationship_type": "SAME_TRANSACTION",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.91,
+      "explanation": "'06_followup_sms_screenshot.png' and '04_payment_receipt_demo.pdf' share the normalized transaction identifier 'REFERENCE'.",
+      "supporting_evidence_ids": [
+        "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+        "fc288dc5-51df-4774-b83f-a125709deac8"
+      ]
+    },
+    {
+      "relationship_id": "62960049-69e3-48c0-9163-61cd3f931655",
+      "relationship_type": "SAME_TRANSACTION",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.96,
+      "explanation": "'05_bank_alert_email.eml' and '04_payment_receipt_demo.pdf' share the exact UPI payment reference 'demo.escrow99@exampleupi'.",
+      "supporting_evidence_ids": [
+        "0569008d-80d0-4117-bb9e-ed3577ff6716",
+        "fc288dc5-51df-4774-b83f-a125709deac8"
+      ]
+    },
+    {
+      "relationship_id": "ec3e6038-9db9-47e5-88cc-ac2450fdc537",
+      "relationship_type": "POSSIBLY_RELATED_TO",
+      "review_status": "UNCERTAIN",
+      "confidence": 0.72,
+      "explanation": "'05_bank_alert_email.eml' and '04_payment_receipt_demo.pdf' both reference monetary amount 'INR 48500.00' on the same calendar date. Amount and timing proximity are contextual indicators only and require user confirmation.",
+      "supporting_evidence_ids": [
+        "0569008d-80d0-4117-bb9e-ed3577ff6716",
+        "fc288dc5-51df-4774-b83f-a125709deac8"
+      ]
+    },
+    {
+      "relationship_id": "aa03fde0-04bb-4a0a-838d-e3304a7a89ee",
+      "relationship_type": "POSSIBLY_RELATED_TO",
+      "review_status": "UNCERTAIN",
+      "confidence": 0.58,
+      "explanation": "'06_followup_sms_screenshot.png' contains partial numeric reference '88421', which may correspond to transaction 'TXN-MB-20261118-88421' in '04_payment_receipt_demo.pdf'.",
+      "supporting_evidence_ids": [
+        "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+        "fc288dc5-51df-4774-b83f-a125709deac8"
+      ]
+    },
+    {
+      "relationship_id": "dc75b53f-7b44-4365-be09-07527650cbcd",
+      "relationship_type": "POSSIBLY_RELATED_TO",
+      "review_status": "UNCERTAIN",
+      "confidence": 0.58,
+      "explanation": "'06_followup_sms_screenshot.png' contains partial numeric reference '88421', which may correspond to transaction 'TXN-MB-20261118-88421' in '05_bank_alert_email.eml'.",
+      "supporting_evidence_ids": [
+        "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+        "0569008d-80d0-4117-bb9e-ed3577ff6716"
+      ]
+    },
+    {
+      "relationship_id": "06704c1b-48c5-4feb-a55a-5af8f9bf5d01",
+      "relationship_type": "PRECEDES",
+      "review_status": "AI_SUGGESTED",
+      "confidence": 0.82,
+      "explanation": "'Message artifact: 01_whatsapp_impersonation_screenshot.png' (2026-11-18 14:12 IST) occurred prior to 'Call / log record: 03_fake_support_call_record.csv' (2026-11-18 14:25:00 IST).",
+      "supporting_evidence_ids": [
+        "23915335-62fd-4927-8945-7f98fc30f53b",
+        "4fde9161-7e28-4064-8f77-39f0ed9849c7"
+      ]
+    }
+  ],
+  "user_confirmed_relationships": [],
+  "ai_generated_interpretations": {
+    "label": "Deterministic Rule-Based Summary (No External LLM Configured)",
+    "llm_used": false,
+    "extracted_information": [
+      {
+        "statement": "6 evidence file(s) preserved in encrypted vault with recorded SHA-256 fingerprints: 01_whatsapp_impersonation_screenshot.png, 02_suspicious_website_record.txt, 03_fake_support_call_record.csv, 04_payment_receipt_demo.pdf, 05_bank_alert_email.eml, 06_followup_sms_screenshot.png.",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b",
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+          "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+          "fc288dc5-51df-4774-b83f-a125709deac8",
+          "0569008d-80d0-4117-bb9e-ed3577ff6716",
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+        ],
+        "confidence": "EXTRACTED"
+      },
+      {
+        "statement": "Extracted Account Identifier: 9910004421.",
+        "supporting_evidence_ids": [
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "confidence": "EXTRACTED"
+      },
+      {
+        "statement": "Extracted Amount: INR 48500.00.",
+        "supporting_evidence_ids": [
+          "fc288dc5-51df-4774-b83f-a125709deac8",
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ],
+        "confidence": "EXTRACTED"
+      },
+      {
+        "statement": "Extracted Domain: secure-meridianbank-verify.example.com.",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b",
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c"
+        ],
+        "confidence": "EXTRACTED"
+      },
+      {
+        "statement": "Extracted Email Address: alerts@meridian-demo-bank.example, demo.victim@example.com.",
+        "supporting_evidence_ids": [
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ],
+        "confidence": "EXTRACTED"
+      },
+      {
+        "statement": "Extracted Organization: KYC, OTP, IST, ECHO, WhatsApp, DEMO Meridian Support Desk.",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b",
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+          "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+          "fc288dc5-51df-4774-b83f-a125709deac8",
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ],
+        "confidence": "EXTRACTED"
+      },
+      {
+        "statement": "Extracted Person Name: DEMO Escrow Desk, Beneficiary Name, Beneficiary UPI.",
+        "supporting_evidence_ids": [
+          "fc288dc5-51df-4774-b83f-a125709deac8",
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ],
+        "confidence": "EXTRACTED"
+      },
+      {
+        "statement": "Extracted Phone Number: +919820144510.",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b",
+          "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+        ],
+        "confidence": "EXTRACTED"
+      },
+      {
+        "statement": "Extracted Transaction Id: REFERENCE, TXN-MB-20261118-88421.",
+        "supporting_evidence_ids": [
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+          "fc288dc5-51df-4774-b83f-a125709deac8",
+          "0569008d-80d0-4117-bb9e-ed3577ff6716",
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+        ],
+        "confidence": "EXTRACTED"
+      },
+      {
+        "statement": "Extracted Upi Reference: demo.escrow99@exampleupi.",
+        "supporting_evidence_ids": [
+          "fc288dc5-51df-4774-b83f-a125709deac8",
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ],
+        "confidence": "EXTRACTED"
+      },
+      {
+        "statement": "Extracted Url: https://secure-meridianbank-verify.example.com/kyc.",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b",
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c"
+        ],
+        "confidence": "EXTRACTED"
+      }
+    ],
+    "user_provided_information": [
+      {
+        "statement": "Incident Title: 'Online Banking Impersonation Fraud' (Category: Online financial fraud).",
+        "supporting_evidence_ids": [],
+        "confidence": "USER_ENTERED"
+      },
+      {
+        "statement": "User Description: [DEMO ONLY] Victim received an urgent WhatsApp KYC message impersonating Meridian Demo Bank, followed a suspicious URL, spoke with a fake support caller on +91 98201-44510, transferred INR 48,500.00 via UPI, and later noticed a conflicting timestamp on the debit alert email.",
+        "supporting_evidence_ids": [],
+        "confidence": "USER_ENTERED"
+      },
+      {
+        "statement": "User-reported incident date: 2026-11-18.",
+        "supporting_evidence_ids": [],
+        "confidence": "USER_ENTERED"
+      },
+      {
+        "statement": "User notes: Synthetic demonstration scenario containing 6 multi-format artifacts, one timestamp conflict, and one missing timestamp.",
+        "supporting_evidence_ids": [],
+        "confidence": "USER_ENTERED"
+      }
+    ],
+    "system_generated_interpretation": [
+      {
+        "statement": "[AI_SUGGESTED | 91%] '01_whatsapp_impersonation_screenshot.png' and '03_fake_support_call_record.csv' share the normalized phone number '+919820144510'.",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b",
+          "4fde9161-7e28-4064-8f77-39f0ed9849c7"
+        ],
+        "confidence": "AI_SUGGESTED"
+      },
+      {
+        "statement": "[AI_SUGGESTED | 91%] '01_whatsapp_impersonation_screenshot.png' and '06_followup_sms_screenshot.png' share the normalized phone number '+919820144510'.",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b",
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+        ],
+        "confidence": "AI_SUGGESTED"
+      },
+      {
+        "statement": "[AI_SUGGESTED | 91%] '03_fake_support_call_record.csv' and '06_followup_sms_screenshot.png' share the normalized phone number '+919820144510'.",
+        "supporting_evidence_ids": [
+          "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+        ],
+        "confidence": "AI_SUGGESTED"
+      },
+      {
+        "statement": "[AI_SUGGESTED | 96%] '01_whatsapp_impersonation_screenshot.png' and '02_suspicious_website_record.txt' share the exact URL 'https://secure-meridianbank-verify.example.com/kyc'.",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b",
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c"
+        ],
+        "confidence": "AI_SUGGESTED"
+      },
+      {
+        "statement": "[AI_SUGGESTED | 91%] '02_suspicious_website_record.txt' and '06_followup_sms_screenshot.png' share the normalized transaction identifier 'REFERENCE'.",
+        "supporting_evidence_ids": [
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+        ],
+        "confidence": "AI_SUGGESTED"
+      },
+      {
+        "statement": "[CONFLICTING | 96%] '02_suspicious_website_record.txt' and '04_payment_receipt_demo.pdf' share the exact transaction identifier 'REFERENCE'. Note: A contradiction was detected between these two artifacts.",
+        "supporting_evidence_ids": [
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "confidence": "CONFLICTING"
+      },
+      {
+        "statement": "[AI_SUGGESTED | 91%] '06_followup_sms_screenshot.png' and '04_payment_receipt_demo.pdf' share the normalized transaction identifier 'REFERENCE'.",
+        "supporting_evidence_ids": [
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "confidence": "AI_SUGGESTED"
+      },
+      {
+        "statement": "[AI_SUGGESTED | 96%] '05_bank_alert_email.eml' and '04_payment_receipt_demo.pdf' share the exact UPI payment reference 'demo.escrow99@exampleupi'.",
+        "supporting_evidence_ids": [
+          "0569008d-80d0-4117-bb9e-ed3577ff6716",
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "confidence": "AI_SUGGESTED"
+      },
+      {
+        "statement": "[UNCERTAIN | 72%] '05_bank_alert_email.eml' and '04_payment_receipt_demo.pdf' both reference monetary amount 'INR 48500.00' on the same calendar date. Amount and timing proximity are contextual indicators only and require user confirmation.",
+        "supporting_evidence_ids": [
+          "0569008d-80d0-4117-bb9e-ed3577ff6716",
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "confidence": "UNCERTAIN"
+      },
+      {
+        "statement": "[UNCERTAIN | 57%] '06_followup_sms_screenshot.png' contains partial numeric reference '88421', which may correspond to transaction 'TXN-MB-20261118-88421' in '04_payment_receipt_demo.pdf'.",
+        "supporting_evidence_ids": [
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "confidence": "UNCERTAIN"
+      },
+      {
+        "statement": "[UNCERTAIN | 57%] '06_followup_sms_screenshot.png' contains partial numeric reference '88421', which may correspond to transaction 'TXN-MB-20261118-88421' in '05_bank_alert_email.eml'.",
+        "supporting_evidence_ids": [
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ],
+        "confidence": "UNCERTAIN"
+      }
+    ],
+    "unresolved_information": [
+      {
+        "statement": "Conflicting timestamp in '02_suspicious_website_record.txt': '2026-11-18 14:18:00 IST' (conflict group CONFLICT-REFERENCE).",
+        "supporting_evidence_ids": [
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c"
+        ],
+        "confidence": "CONFLICTING"
+      },
+      {
+        "statement": "Conflicting timestamp in '04_payment_receipt_demo.pdf': '2026-11-18 14:32:00 IST' (conflict group CONFLICT-TXN-MB-20261118-88421).",
+        "supporting_evidence_ids": [
+          "fc288dc5-51df-4774-b83f-a125709deac8"
+        ],
+        "confidence": "CONFLICTING"
+      },
+      {
+        "statement": "Conflicting timestamp in '05_bank_alert_email.eml': 'Wed, 18 Nov 2026 15:18:00 +0530' (conflict group CONFLICT-TXN-MB-20261118-88421).",
+        "supporting_evidence_ids": [
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ],
+        "confidence": "CONFLICTING"
+      },
+      {
+        "statement": "Missing timestamp: '06_followup_sms_screenshot.png' has no embedded event timestamp.",
+        "supporting_evidence_ids": [
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+        ],
+        "confidence": "MISSING"
+      },
+      {
+        "statement": "[CONFLICTED] Consistent Transaction Timestamp: Transaction timestamps conflict across records (2026-11-18 14:18:00 IST; 2026-11-18 14:32:00 IST; Wed, 18 Nov 2026 15:18:00 +0530). Do not discard either record; review discrepancy.",
+        "supporting_evidence_ids": [
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+          "fc288dc5-51df-4774-b83f-a125709deac8",
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ],
+        "confidence": "CONFLICTED"
+      },
+      {
+        "statement": "[UNVERIFIED] User-Reviewed Evidence Connections: 10 suggested cross-evidence link(s) await user review (0 confirmed so far).",
+        "supporting_evidence_ids": [
+          "23915335-62fd-4927-8945-7f98fc30f53b",
+          "4fde9161-7e28-4064-8f77-39f0ed9849c7",
+          "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+          "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+          "fc288dc5-51df-4774-b83f-a125709deac8",
+          "0569008d-80d0-4117-bb9e-ed3577ff6716"
+        ],
+        "confidence": "UNVERIFIED"
+      }
+    ]
+  },
+  "contradictions_report": [
+    {
+      "contradiction_id": "ad879242-8ea5-42ef-9b33-1488a1592d81",
+      "category": "TIMESTAMP_CONTRADICTION",
+      "severity": "HIGH",
+      "confidence": 0.94,
+      "resolution_status": "UNRESOLVED",
+      "affected_evidence_ids": [
+        "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+        "fc288dc5-51df-4774-b83f-a125709deac8"
+      ],
+      "conflicting_values": [
+        {
+          "evidence_id": "5bdde4e6-b4a4-4a61-b973-8515f377b45c",
+          "evidence_filename": "02_suspicious_website_record.txt",
+          "field": "timestamp",
+          "raw_value": "2026-11-18 14:18:00 IST",
+          "normalized_value": "2026-11-18T14:18:00",
+          "source_location": "REGEX_TIMESTAMP"
+        },
+        {
+          "evidence_id": "fc288dc5-51df-4774-b83f-a125709deac8",
+          "evidence_filename": "04_payment_receipt_demo.pdf",
+          "field": "timestamp",
+          "raw_value": "2026-11-18 14:32:00 IST",
+          "normalized_value": "2026-11-18T14:32:00",
+          "source_location": "REGEX_TIMESTAMP"
+        }
+      ],
+      "explanation": "Records '02_suspicious_website_record.txt' (2026-11-18 14:18:00 IST) and '04_payment_receipt_demo.pdf' (2026-11-18 14:32:00 IST) both reference transaction 'REFERENCE', but their timestamps disagree by 14.0 minutes.",
+      "resolutions": []
+    },
+    {
+      "contradiction_id": "59122249-e3bd-4fdd-8c5d-88374bc981c6",
+      "category": "TIMESTAMP_CONTRADICTION",
+      "severity": "HIGH",
+      "confidence": 0.94,
+      "resolution_status": "UNRESOLVED",
+      "affected_evidence_ids": [
+        "0569008d-80d0-4117-bb9e-ed3577ff6716",
+        "fc288dc5-51df-4774-b83f-a125709deac8"
+      ],
+      "conflicting_values": [
+        {
+          "evidence_id": "fc288dc5-51df-4774-b83f-a125709deac8",
+          "evidence_filename": "04_payment_receipt_demo.pdf",
+          "field": "timestamp",
+          "raw_value": "2026-11-18 14:32:00 IST",
+          "normalized_value": "2026-11-18T14:32:00",
+          "source_location": "REGEX_TIMESTAMP"
+        },
+        {
+          "evidence_id": "0569008d-80d0-4117-bb9e-ed3577ff6716",
+          "evidence_filename": "05_bank_alert_email.eml",
+          "field": "timestamp",
+          "raw_value": "Wed, 18 Nov 2026 15:18:00 +0530",
+          "normalized_value": "2026-11-18T15:18:00",
+          "source_location": "EMAIL_HEADER_DATE"
+        }
+      ],
+      "explanation": "Records '04_payment_receipt_demo.pdf' (2026-11-18 14:32:00 IST) and '05_bank_alert_email.eml' (Wed, 18 Nov 2026 15:18:00 +0530) both reference transaction 'TXN-MB-20261118-88421', but their timestamps disagree by 46.0 minutes.",
+      "resolutions": []
+    },
+    {
+      "contradiction_id": "1e7f8273-7b8c-48f7-96f9-03be1522101c",
+      "category": "DUPLICATE_EVIDENCE",
+      "severity": "LOW",
+      "confidence": 0.97,
+      "resolution_status": "UNRESOLVED",
+      "affected_evidence_ids": [
+        "23915335-62fd-4927-8945-7f98fc30f53b",
+        "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+      ],
+      "conflicting_values": [
+        {
+          "evidence_id": "23915335-62fd-4927-8945-7f98fc30f53b",
+          "evidence_filename": "01_whatsapp_impersonation_screenshot.png",
+          "field": "perceptual_hash",
+          "raw_value": "0xfffffffffffff100",
+          "normalized_value": "hamming_distance=2",
+          "source_location": "image_pixels"
+        },
+        {
+          "evidence_id": "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+          "evidence_filename": "06_followup_sms_screenshot.png",
+          "field": "perceptual_hash",
+          "raw_value": "0xfffffffffffff800",
+          "normalized_value": "hamming_distance=2",
+          "source_location": "image_pixels"
+        }
+      ],
+      "explanation": "Visually similar images detected: '01_whatsapp_impersonation_screenshot.png' and '06_followup_sms_screenshot.png' have different SHA-256 hashes but closely matching perceptual hashes (Hamming distance 2/64).",
+      "resolutions": []
+    },
+    {
+      "contradiction_id": "70e16667-cab5-42a1-84a2-4e274473dce1",
+      "category": "CHRONOLOGICAL_INCONSISTENCY",
+      "severity": "LOW",
+      "confidence": 0.95,
+      "resolution_status": "UNRESOLVED",
+      "affected_evidence_ids": [
+        "b8cfb1f7-ecf0-4b64-b379-bae353899537"
+      ],
+      "conflicting_values": [
+        {
+          "evidence_id": "b8cfb1f7-ecf0-4b64-b379-bae353899537",
+          "evidence_filename": "06_followup_sms_screenshot.png",
+          "field": "timestamp",
+          "raw_value": null,
+          "normalized_value": "MISSING",
+          "source_location": "document"
+        }
+      ],
+      "explanation": "Artifact '06_followup_sms_screenshot.png' has no embedded timestamp. ECHO kept its timestamp missing rather than substituting upload time.",
+      "resolutions": []
+    }
+  ],
+  "disclaimer": "TECHNICAL LIMITATIONS & DISCLAIMER: This report was generated by ECHO (Evidence Continuity & Holistic Online-Abuse Support) to help organize user-provided digital artifacts. SHA-256 fingerprints verify only whether a stored file matches its bytes recorded at upload; they do not prove that a screenshot, email, or document was authentic or unaltered prior to upload. AI-suggested or system-generated relationships are investigative aids, not established facts, unless explicitly confirmed by the user within ECHO. This report is NOT legally certified, does not constitute legal advice, and is NOT automatically admissible in court."
+}

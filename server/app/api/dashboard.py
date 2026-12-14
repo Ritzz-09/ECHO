@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.api.deps import get_current_user
 from app.api.incidents import serialize_incident
 from app.database.session import get_db
+from app.models.contradiction import Contradiction
 from app.models.evidence import EvidenceFile
 from app.models.gap import EvidenceGap
 from app.models.incident import Incident
@@ -51,6 +52,7 @@ def get_dashboard_summary(
     files = db.query(EvidenceFile).filter(EvidenceFile.incident_id.in_(inc_ids)).all()
     rels = db.query(EvidenceRelationship).filter(EvidenceRelationship.incident_id.in_(inc_ids)).all()
     gaps = db.query(EvidenceGap).filter(EvidenceGap.incident_id.in_(inc_ids)).all()
+    contradictions = db.query(Contradiction).filter(Contradiction.incident_id.in_(inc_ids)).all()
 
     processed_count = sum(
         1 for f in files if f.processing_status in {"PROCESSED", "PARTIALLY_PROCESSED"}
@@ -63,6 +65,12 @@ def get_dashboard_summary(
     )
     unresolved_gaps = sum(
         1 for g in gaps if g.status in {"MISSING", "CONFLICTED", "UNVERIFIED", "NEEDS_REVIEW"}
+    )
+    unresolved_contradictions = sum(
+        1 for c in contradictions if c.resolution_status == "UNRESOLVED"
+    )
+    high_severity_contradictions = sum(
+        1 for c in contradictions if c.resolution_status == "UNRESOLVED" and c.severity == "HIGH"
     )
 
     cat_counts = Counter(i.category for i in incidents)
@@ -90,6 +98,8 @@ def get_dashboard_summary(
         suggested_relationships_pending=pending_rels,
         integrity_warnings=integrity_warnings,
         unresolved_evidence_gaps=unresolved_gaps,
+        unresolved_contradictions=unresolved_contradictions,
+        high_severity_contradictions=high_severity_contradictions,
         category_distribution=[{"name": k, "value": v} for k, v in cat_counts.items()],
         processing_status_distribution=[{"name": k, "value": v} for k, v in proc_counts.items()],
         relationship_status_distribution=[{"name": k, "value": v} for k, v in rel_counts.items()],

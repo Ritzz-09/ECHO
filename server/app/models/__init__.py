@@ -1,4 +1,6 @@
+from app.models.assistant import InvestigationConversation, InvestigationMessage
 from app.models.audit import AuditLog
+from app.models.contradiction import Contradiction, ContradictionResolution
 from app.models.entity import ExtractedEntity
 from app.models.event import IncidentEvent
 from app.models.evidence import EvidenceFile
@@ -20,4 +22,8 @@ __all__ = [
     "IntegrityCheck",
     "AuditLog",
     "ReportExport",
+    "Contradiction",
+    "ContradictionResolution",
+    "InvestigationConversation",
+    "InvestigationMessage",
 ]

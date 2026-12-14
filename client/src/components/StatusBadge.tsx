@@ -3,13 +3,13 @@ import React from 'react';
 export const StatusBadge: React.FC<{ status: string }> = ({ status }) => {
   const s = status.toUpperCase();
   let cls = 'bg-slate-800 text-slate-300 border-slate-600/40';
-  if (['PROCESSED', 'VERIFIED', 'MATCH', 'AVAILABLE', 'VALID', 'EXACT'].includes(s)) {
+  if (['PROCESSED', 'VERIFIED', 'MATCH', 'AVAILABLE', 'VALID', 'EXACT', 'RESOLVED', 'LOW'].includes(s)) {
     cls = 'bg-emerald-950/70 text-emerald-300 border-emerald-500/40';
-  } else if (['USER_LINKED', 'RECORDED', 'COMPLETED'].includes(s)) {
+  } else if (['USER_LINKED', 'RECORDED', 'COMPLETED', 'EXPLAINED'].includes(s)) {
     cls = 'bg-cyan-950/70 text-cyan-300 border-cyan-500/40';
-  } else if (['AI_SUGGESTED', 'PARTIALLY_PROCESSED', 'PARTIAL', 'DATE_ONLY', 'APPROXIMATE', 'UNVERIFIED', 'NEEDS_REVIEW'].includes(s)) {
+  } else if (['AI_SUGGESTED', 'PARTIALLY_PROCESSED', 'PARTIAL', 'DATE_ONLY', 'APPROXIMATE', 'UNVERIFIED', 'NEEDS_REVIEW', 'MEDIUM', 'FALSE_POSITIVE'].includes(s)) {
     cls = 'bg-amber-950/70 text-amber-300 border-amber-500/40';
-  } else if (['MISMATCH', 'CONFLICTING', 'CONFLICTED', 'FAILED', 'REJECTED', 'UNAVAILABLE'].includes(s)) {
+  } else if (['MISMATCH', 'CONFLICTING', 'CONFLICTED', 'FAILED', 'REJECTED', 'UNAVAILABLE', 'HIGH', 'UNRESOLVED'].includes(s)) {
     cls = 'bg-rose-950/70 text-rose-300 border-rose-500/40';
   } else if (['MISSING', 'UNCERTAIN'].includes(s)) {
     cls = 'bg-orange-950/70 text-orange-300 border-orange-500/40';

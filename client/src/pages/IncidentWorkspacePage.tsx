@@ -1,23 +1,28 @@
 import React, { useEffect, useState } from 'react';
 import {
+  Bot,
   Clock,
   FileSearch,
   FileText,
   History,
   LayoutList,
   Network,
+  RefreshCw,
+  Scale,
   Shield,
 } from 'lucide-react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { StatusBadge } from '../components/StatusBadge';
+import { AssistantTab } from '../components/workspace/AssistantTab';
 import { AuditTab } from '../components/workspace/AuditTab';
+import { ContradictionsTab } from '../components/workspace/ContradictionsTab';
 import { EvidenceTab } from '../components/workspace/EvidenceTab';
 import { GapsTab } from '../components/workspace/GapsTab';
 import { GraphTab } from '../components/workspace/GraphTab';
 import { OverviewTab } from '../components/workspace/OverviewTab';
 import { ReportsTab } from '../components/workspace/ReportsTab';
 import { TimelineTab } from '../components/workspace/TimelineTab';
-import { incidentsApi } from '../services/api';
+import { incidentsApi, intelligenceApi } from '../services/api';
 import type { Incident } from '../types/echo';
 
 const TABS = [
@@ -25,6 +30,8 @@ const TABS = [
   { key: 'evidence', label: 'Evidence', icon: Shield },
   { key: 'graph', label: 'Relationship Graph', icon: Network },
   { key: 'timeline', label: 'Timeline', icon: Clock },
+  { key: 'contradictions', label: 'Contradiction Centre', icon: Scale },
+  { key: 'assistant', label: 'Investigation Assistant', icon: Bot },
   { key: 'gaps', label: 'Gap Analysis', icon: FileSearch },
   { key: 'reports', label: 'Reports', icon: FileText },
   { key: 'audit', label: 'Audit History', icon: History },
@@ -39,8 +46,11 @@ export const IncidentWorkspacePage: React.FC = () => {
 
   const [incident, setIncident] = useState<Incident | null>(null);
   const [loading, setLoading] = useState(true);
+  const [analyzing, setAnalyzing] = useState(false);
+  const [analysisNotice, setAnalysisNotice] = useState('');
   const [error, setError] = useState('');
   const [highlightEvidenceId, setHighlightEvidenceId] = useState<string | null>(null);
+  const [selectedEvidenceId, setSelectedEvidenceId] = useState<string | null>(null);
 
   const rawTab = searchParams.get('tab') || 'overview';
   const activeTab: TabKey = TABS.some((t) => t.key === rawTab)
@@ -67,6 +77,28 @@ export const IncidentWorkspacePage: React.FC = () => {
 
   const switchTab = (tab: TabKey) => {
     setSearchParams({ tab });
+  };
+
+  const openEvidenceInVault = (evId: string) => {
+    setSelectedEvidenceId(evId);
+    switchTab('evidence');
+  };
+
+  const handleRunIntelligence = async () => {
+    if (!incident) return;
+    setAnalyzing(true);
+    setAnalysisNotice('');
+    try {
+      const res = await intelligenceApi.analyze(incident.id);
+      setAnalysisNotice(
+        `Intelligence sync complete: ${res.relationships_count} relationships, ${res.contradictions_count} contradictions, ${res.completeness_score}% completeness.`
+      );
+      await loadIncident();
+    } catch {
+      setError('Failed to execute unified intelligence analysis.');
+    } finally {
+      setAnalyzing(false);
+    }
   };
 
   if (loading) {
@@ -113,9 +145,24 @@ export const IncidentWorkspacePage: React.FC = () => {
             <span>{incident.evidence_count} evidence files</span>
           </div>
         </div>
+
+        <button
+          onClick={handleRunIntelligence}
+          disabled={analyzing}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-400/40 text-xs font-semibold shrink-0 disabled:opacity-50"
+        >
+          <RefreshCw className={`w-3.5 h-3.5 ${analyzing ? 'animate-spin' : ''}`} />
+          {analyzing ? 'Analyzing Engines...' : 'Run Full Intelligence Analysis'}
+        </button>
       </div>
 
-      {/* 7 Workspace Tabs */}
+      {analysisNotice && (
+        <div className="p-3 rounded-lg bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 text-xs">
+          {analysisNotice}
+        </div>
+      )}
+
+      {/* Workspace Tabs */}
       <div className="flex flex-wrap gap-1.5 border-b border-cyan-500/20 pb-2">
         {TABS.map((t) => {
           const Icon = t.icon;
@@ -124,7 +171,7 @@ export const IncidentWorkspacePage: React.FC = () => {
             <button
               key={t.key}
               onClick={() => switchTab(t.key)}
-              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors ${
+              className={`inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
                 active
                   ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/40'
                   : 'text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent'
@@ -142,12 +189,17 @@ export const IncidentWorkspacePage: React.FC = () => {
         <OverviewTab incident={incident} onUpdated={(u) => setIncident(u)} />
       )}
       {activeTab === 'evidence' && (
-        <EvidenceTab incidentId={incident.id} onChanged={loadIncident} />
+        <EvidenceTab
+          incidentId={incident.id}
+          initialSelectedEvidenceId={selectedEvidenceId}
+          onChanged={loadIncident}
+        />
       )}
       {activeTab === 'graph' && (
         <GraphTab
           incidentId={incident.id}
           highlightEvidenceId={highlightEvidenceId}
+          onOpenEvidence={openEvidenceInVault}
           onChanged={loadIncident}
         />
       )}
@@ -158,7 +210,18 @@ export const IncidentWorkspacePage: React.FC = () => {
             setHighlightEvidenceId(evId);
             switchTab('graph');
           }}
+          onOpenContradictions={() => switchTab('contradictions')}
         />
+      )}
+      {activeTab === 'contradictions' && (
+        <ContradictionsTab
+          incidentId={incident.id}
+          onOpenEvidence={openEvidenceInVault}
+          onChanged={loadIncident}
+        />
+      )}
+      {activeTab === 'assistant' && (
+        <AssistantTab incidentId={incident.id} onOpenEvidence={openEvidenceInVault} />
       )}
       {activeTab === 'gaps' && (
         <GapsTab incidentId={incident.id} onChanged={loadIncident} />

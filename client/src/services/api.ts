@@ -1,7 +1,11 @@
 import axios from 'axios';
 import type {
+  AssistantConversation,
+  AssistantMessage,
   AuditLog,
   AuthResponse,
+  Contradiction,
+  ContradictionSummary,
   DashboardSummary,
   EvidenceFile,
   EvidenceGap,
@@ -14,6 +18,7 @@ import type {
   IncidentEvent,
   IncidentSummary,
   IntegrityCheck,
+  IntelligenceAnalyzeResult,
   ReportExport,
   TamperSimulation,
   User,
@@ -113,11 +118,64 @@ export const graphApi = {
     apiClient
       .post<EvidenceRelationship>(`/incidents/${incidentId}/relationships`, payload)
       .then((r) => r.data),
-  review: (relationshipId: string, decision: 'APPROVE' | 'REJECT' | 'UNCERTAIN') =>
+  review: (
+    relationshipId: string,
+    decision: 'APPROVE' | 'REJECT' | 'UNCERTAIN' | 'CONFLICTING' | 'UNDO',
+    incidentId?: string
+  ) =>
+    (incidentId
+      ? apiClient.post<EvidenceRelationship>(
+          `/incidents/${incidentId}/relationships/${relationshipId}/review`,
+          { decision }
+        )
+      : apiClient.patch<EvidenceRelationship>(`/relationships/${relationshipId}/review`, {
+          decision,
+        })
+    ).then((r) => r.data),
+  list: (incidentId: string, params?: { status?: string; cross_evidence_only?: boolean }) =>
     apiClient
-      .patch<EvidenceRelationship>(`/relationships/${relationshipId}/review`, { decision })
+      .get<EvidenceRelationship[]>(`/incidents/${incidentId}/relationships`, { params })
       .then((r) => r.data),
   remove: (relationshipId: string) => apiClient.delete(`/relationships/${relationshipId}`),
+};
+
+export const contradictionsApi = {
+  list: (
+    incidentId: string,
+    params?: { category?: string; severity?: string; resolution_status?: string; refresh?: boolean }
+  ) =>
+    apiClient
+      .get<ContradictionSummary>(`/incidents/${incidentId}/contradictions`, { params })
+      .then((r) => r.data),
+  resolve: (
+    incidentId: string,
+    contradictionId: string,
+    payload: { resolution_type: 'RESOLVED' | 'EXPLAINED' | 'FALSE_POSITIVE' | 'REOPENED'; explanation: string }
+  ) =>
+    apiClient
+      .post<Contradiction>(`/incidents/${incidentId}/contradictions/${contradictionId}/resolve`, payload)
+      .then((r) => r.data),
+};
+
+export const assistantApi = {
+  history: (incidentId: string) =>
+    apiClient
+      .get<AssistantConversation>(`/incidents/${incidentId}/assistant/history`)
+      .then((r) => r.data),
+  chat: (incidentId: string, question: string, use_llm = false) =>
+    apiClient
+      .post<AssistantMessage>(`/incidents/${incidentId}/assistant/chat`, { question, use_llm })
+      .then((r) => r.data),
+  clear: (incidentId: string) => apiClient.delete(`/incidents/${incidentId}/assistant/history`),
+};
+
+export const intelligenceApi = {
+  analyze: (incidentId: string) =>
+    apiClient
+      .post<IntelligenceAnalyzeResult>(`/incidents/${incidentId}/intelligence/analyze`)
+      .then((r) => r.data),
+  summary: (incidentId: string) =>
+    apiClient.get<IncidentSummary>(`/incidents/${incidentId}/intelligence/summary`).then((r) => r.data),
 };
 
 export const timelineApi = {

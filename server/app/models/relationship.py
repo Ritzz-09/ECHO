@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 
 from sqlalchemy import DateTime, Float, ForeignKey, JSON, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -26,8 +26,12 @@ class EvidenceRelationship(Base):
     supporting_evidence_ids: Mapped[List[str]] = mapped_column(JSON, default=list, nullable=False)
     review_status: Mapped[str] = mapped_column(
         String(32), default="AI_SUGGESTED", nullable=False, index=True
-    )  # VERIFIED, USER_LINKED, AI_SUGGESTED, UNCERTAIN, REJECTED
+    )  # VERIFIED, USER_LINKED, AI_SUGGESTED, UNCERTAIN, REJECTED, CONFLICTING
+    previous_review_status: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
     generation_method: Mapped[str] = mapped_column(String(64), nullable=False)
+    matching_method: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    related_entity: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    supporting_entities: Mapped[List[Dict[str, Any]]] = mapped_column(JSON, default=list, nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, nullable=False
     )

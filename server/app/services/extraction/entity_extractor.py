@@ -7,6 +7,7 @@ from typing import List, Optional, Tuple
 from urllib.parse import urlparse
 
 from app.services.evidence.processors import ProcessorOutput, TextSegment
+from app.services.extraction.timestamp_utils import parse_timestamp_string
 
 
 @dataclass
@@ -74,6 +75,13 @@ LABEL_PERSON_RE = re.compile(
 )
 LABEL_ORG_RE = re.compile(
     r"\b(?:Bank|Organization|Organisation|Company|Merchant|Platform)\s*[:=-]\s*([A-Za-z0-9 .&'-]{3,60})",
+    re.IGNORECASE,
+)
+IP_RE = re.compile(
+    r"\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b"
+)
+SOCIAL_HANDLE_RE = re.compile(
+    r"(?:(?<!\w)@[A-Za-z][A-Za-z0-9_]{2,30}\b|\b(?:t\.me|telegram\.me|instagram\.com|x\.com|twitter\.com)/([A-Za-z0-9_.]{3,32}))",
     re.IGNORECASE,
 )
 
@@ -282,19 +290,59 @@ def _extract_from_segment(seg: TextSegment, nlp) -> List[ExtractedEntityCandidat
             continue
         raw = m.group(0)
         date_spans.append((m.start(), m.end()))
+        parsed_date = parse_timestamp_string(raw.strip())
+        norm_date = (
+            parsed_date.normalized.strftime("%Y-%m-%d")
+            if parsed_date.normalized is not None
+            else raw.strip()
+        )
         results.append(
             ExtractedEntityCandidate(
                 entity_type="DATE",
                 raw_value=raw,
-                normalized_value=raw.strip(),
+                normalized_value=norm_date,
                 confidence=0.88,
                 extraction_method="REGEX_DATE",
                 source_location=loc,
             )
         )
 
-    # 9. Phone numbers (avoid matching inside timestamps, dates, txn IDs, or accounts)
-    excluded_spans = ts_spans + date_spans + txn_spans + acct_spans
+    # 8b. IPv4 addresses
+    ip_spans = []
+    for m in IP_RE.finditer(text):
+        raw_ip = m.group(0)
+        ip_spans.append((m.start(), m.end()))
+        results.append(
+            ExtractedEntityCandidate(
+                entity_type="IP_ADDRESS",
+                raw_value=raw_ip,
+                normalized_value=raw_ip,
+                confidence=0.92,
+                extraction_method="REGEX_IP",
+                source_location=loc,
+            )
+        )
+
+    # 8c. Social media handles (avoid emails & UPI refs)
+    all_at_spans = upi_spans + [(m.start(), m.end()) for m in EMAIL_RE.finditer(text)]
+    for m in SOCIAL_HANDLE_RE.finditer(text):
+        if any(s <= m.start() < e for s, e in all_at_spans):
+            continue
+        raw_handle = m.group(0)
+        handle_norm = f"@{m.group(1).lower()}" if m.group(1) else raw_handle.lower()
+        results.append(
+            ExtractedEntityCandidate(
+                entity_type="SOCIAL_HANDLE",
+                raw_value=raw_handle,
+                normalized_value=handle_norm,
+                confidence=0.85,
+                extraction_method="REGEX_SOCIAL_HANDLE",
+                source_location=loc,
+            )
+        )
+
+    # 9. Phone numbers (avoid matching inside timestamps, dates, txn IDs, IPs, or accounts)
+    excluded_spans = ts_spans + date_spans + txn_spans + acct_spans + ip_spans
     for m in PHONE_RE.finditer(text):
         if any(s <= m.start() < e or s < m.end() <= e for s, e in excluded_spans):
             continue

@@ -10,6 +10,8 @@ import { GapsTab } from '../components/workspace/GapsTab';
 import { GraphTab } from '../components/workspace/GraphTab';
 import { ReportsTab } from '../components/workspace/ReportsTab';
 import { TimelineTab } from '../components/workspace/TimelineTab';
+import { ContradictionsTab } from '../components/workspace/ContradictionsTab';
+import { AssistantTab } from '../components/workspace/AssistantTab';
 import * as apiModule from '../services/api';
 
 const mockLogin = vi.fn();
@@ -235,7 +237,7 @@ describe('ECHO Frontend Suite', () => {
     expect(screen.getByText('Both share TXN-MB-20261118-88421.')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Approve' }));
-    await waitFor(() => expect(reviewSpy).toHaveBeenCalledWith('rel-1', 'APPROVE'));
+    await waitFor(() => expect(reviewSpy).toHaveBeenCalledWith('rel-1', 'APPROVE', 'inc-1'));
   });
 
   it('filters timeline and displays conflict warning', async () => {
@@ -320,5 +322,139 @@ describe('ECHO Frontend Suite', () => {
       expect(genSpy).toHaveBeenCalledWith('inc-1', 'PDF');
       expect(dlSpy).toHaveBeenCalledWith('rep-1');
     });
+  });
+
+  it('renders Contradiction Centre and records resolution without deleting values', async () => {
+    vi.spyOn(apiModule.contradictionsApi, 'list').mockResolvedValue({
+      incident_id: 'inc-1',
+      total: 1,
+      unresolved: 1,
+      resolved: 0,
+      by_severity: { HIGH: 1, MEDIUM: 0, LOW: 0 },
+      by_category: { TRANSACTION_INCONSISTENCY: 1 },
+      contradictions: [
+        {
+          id: 'con-1',
+          incident_id: 'inc-1',
+          category: 'TRANSACTION_INCONSISTENCY',
+          severity: 'HIGH',
+          confidence: 0.96,
+          affected_evidence_ids: ['ev-1', 'ev-2'],
+          conflicting_values: [
+            {
+              evidence_id: 'ev-1',
+              evidence_filename: 'receipt.pdf',
+              field: 'amount',
+              raw_value: 'INR 5,000',
+              normalized_value: 'INR 5000.00',
+              source_location: 'page 1',
+            },
+            {
+              evidence_id: 'ev-2',
+              evidence_filename: 'alert.eml',
+              field: 'amount',
+              raw_value: 'INR 8,000',
+              normalized_value: 'INR 8000.00',
+              source_location: 'body:line 2',
+            },
+          ],
+          source_locations: ['page 1', 'body:line 2'],
+          explanation: 'Amount mismatch between receipt and email.',
+          resolution_status: 'UNRESOLVED',
+          created_at: '2026-11-18T15:00:00Z',
+          updated_at: '2026-11-18T15:00:00Z',
+          resolutions: [],
+        },
+      ],
+    });
+    const resSpy = vi.spyOn(apiModule.contradictionsApi, 'resolve').mockResolvedValue({
+      id: 'con-1',
+      incident_id: 'inc-1',
+      category: 'TRANSACTION_INCONSISTENCY',
+      severity: 'HIGH',
+      confidence: 0.96,
+      affected_evidence_ids: ['ev-1', 'ev-2'],
+      conflicting_values: [],
+      source_locations: [],
+      explanation: 'Amount mismatch between receipt and email.',
+      resolution_status: 'EXPLAINED',
+      created_at: '2026-11-18T15:00:00Z',
+      updated_at: '2026-11-18T15:10:00Z',
+      resolutions: [],
+    });
+
+    render(
+      <ContradictionsTab incidentId="inc-1" onOpenEvidence={vi.fn()} onChanged={vi.fn()} />
+    );
+    await waitFor(() =>
+      expect(screen.getByText('Amount mismatch between receipt and email.')).toBeInTheDocument()
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Resolve \/ Explain/i }));
+    fireEvent.change(
+      screen.getByPlaceholderText(/Document why this discrepancy occurred/i),
+      { target: { value: 'Bank alert combined two transactions.' } }
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Save Resolution/i }));
+
+    await waitFor(() =>
+      expect(resSpy).toHaveBeenCalledWith('inc-1', 'con-1', {
+        resolution_type: 'EXPLAINED',
+        explanation: 'Bank alert combined two transactions.',
+      })
+    );
+  });
+
+  it('renders Investigation Assistant and returns clickable source references', async () => {
+    vi.spyOn(apiModule.assistantApi, 'history').mockResolvedValue({
+      conversation_id: 'conv-1',
+      incident_id: 'inc-1',
+      messages: [
+        {
+          id: 'm-1',
+          conversation_id: 'conv-1',
+          role: 'assistant',
+          content: 'The number +919820144510 appears in [E001].',
+          source_references: [
+            {
+              evidence_id: 'ev-1',
+              evidence_code: 'E001',
+              filename: 'whatsapp.png',
+              excerpt: 'Call +91 98201-44510 immediately',
+              source_location: 'ocr:line 2',
+            },
+          ],
+          tool_calls_used: ['search_entities'],
+          fact_separation: {
+            extracted_facts: ['[E001] whatsapp.png: PHONE_NUMBER=+919820144510'],
+          },
+          created_at: '2026-11-18T15:00:00Z',
+        },
+      ],
+    });
+    const chatSpy = vi.spyOn(apiModule.assistantApi, 'chat').mockResolvedValue({
+      id: 'm-2',
+      conversation_id: 'conv-1',
+      role: 'assistant',
+      content: 'Timeline conflicts identified.',
+      source_references: [],
+      tool_calls_used: ['get_contradictions'],
+      fact_separation: {},
+      created_at: '2026-11-18T15:01:00Z',
+    });
+
+    const openEvSpy = vi.fn();
+    render(<AssistantTab incidentId="inc-1" onOpenEvidence={openEvSpy} />);
+    await waitFor(() =>
+      expect(screen.getByText(/^\[E001\] whatsapp\.png$/)).toBeInTheDocument()
+    );
+
+    fireEvent.click(screen.getByText(/^\[E001\] whatsapp\.png$/));
+    expect(openEvSpy).toHaveBeenCalledWith('ev-1');
+
+    fireEvent.click(screen.getByRole('button', { name: /Identify unresolved timeline conflicts/i }));
+    await waitFor(() =>
+      expect(chatSpy).toHaveBeenCalledWith('inc-1', 'Identify unresolved timeline conflicts.', false)
+    );
   });
 });
