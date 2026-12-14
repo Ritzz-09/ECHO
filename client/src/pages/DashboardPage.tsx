@@ -33,6 +33,7 @@ export const DashboardPage: React.FC = () => {
   const [data, setData] = useState<DashboardSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [actionError, setActionError] = useState('');
   const [seeding, setSeeding] = useState(false);
 
   const loadDashboard = async () => {
@@ -54,13 +55,14 @@ export const DashboardPage: React.FC = () => {
 
   const handleLoadDemo = async () => {
     setSeeding(true);
-    setError('');
+    setActionError('');
     try {
       const inc = await demoApi.load();
       sessionStorage.setItem('echo_active_incident', inc.id);
       navigate(`/incidents/${inc.id}?tab=overview`);
-    } catch {
-      setError('Failed to load synthetic demonstration incident.');
+    } catch (err: unknown) {
+      const detail = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail;
+      setActionError(detail || 'Failed to load synthetic demonstration incident.');
     } finally {
       setSeeding(false);
     }
@@ -125,6 +127,19 @@ export const DashboardPage: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {actionError && (
+        <div className="p-4 rounded-xl bg-rose-950/70 border border-rose-500/40 text-rose-200 text-sm flex items-center justify-between gap-4">
+          <span>{actionError}</span>
+          <button
+            type="button"
+            onClick={() => setActionError('')}
+            className="text-xs px-2.5 py-1 rounded bg-rose-500/20 hover:bg-rose-500/30 text-rose-100"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
 
       {/* 6 Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">

@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export const AuthPage: React.FC = () => {
-  const { login, register } = useAuth();
+  const { login, register, authNotice, clearAuthNotice } = useAuth();
   const navigate = useNavigate();
 
   const [mode, setMode] = useState<'login' | 'register'>('login');
@@ -17,6 +17,7 @@ export const AuthPage: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    clearAuthNotice?.();
     setSubmitting(true);
     try {
       if (mode === 'login') {
@@ -171,9 +172,9 @@ export const AuthPage: React.FC = () => {
               )}
             </div>
 
-            {error && (
+            {(error || authNotice) && (
               <div className="p-3 rounded-lg bg-rose-950/70 border border-rose-500/40 text-rose-200 text-xs">
-                {error}
+                {error || authNotice}
               </div>
             )}
 

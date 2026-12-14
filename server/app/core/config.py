@@ -63,6 +63,21 @@ class Settings(BaseSettings):
     llm_model: str = Field(default="gpt-4o-mini", alias="ECHO_LLM_MODEL")
 
     @property
+    def effective_database_url(self) -> str:
+        url = self.database_url
+        if url.startswith("sqlite") and (self.env == "production" or os.getenv("VERCEL")):
+            for env_name in ("POSTGRES_URL", "NEON_DATABASE_URL", "STORAGE_POSTGRES_URL"):
+                candidate = os.getenv(env_name, "").strip()
+                if candidate:
+                    url = candidate
+                    break
+        if url.startswith("postgres://"):
+            url = url.replace("postgres://", "postgresql+psycopg://", 1)
+        elif url.startswith("postgresql://") and "+psycopg" not in url:
+            url = url.replace("postgresql://", "postgresql+psycopg://", 1)
+        return url
+
+    @property
     def cors_origins(self) -> List[str]:
         return [o.strip() for o in self.cors_origins_raw.split(",") if o.strip()]
 

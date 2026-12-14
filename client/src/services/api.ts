@@ -28,7 +28,7 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
 
 export const apiClient = axios.create({
   baseURL: API_BASE,
-  timeout: 30000,
+  timeout: 120000,
 });
 
 apiClient.interceptors.request.use((config) => {
@@ -38,6 +38,23 @@ apiClient.interceptors.request.use((config) => {
   }
   return config;
 });
+
+apiClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = error?.response?.status;
+    const reqUrl: string = error?.config?.url || '';
+    const isAuthEndpoint = reqUrl.includes('/auth/login') || reqUrl.includes('/auth/register');
+    if (status === 401 && !isAuthEndpoint && typeof window !== 'undefined') {
+      sessionStorage.removeItem('echo_token');
+      const detail =
+        error?.response?.data?.detail ||
+        'Your session expired or the temporary database reset. Please sign in again.';
+      window.dispatchEvent(new CustomEvent('echo:unauthorized', { detail }));
+    }
+    return Promise.reject(error);
+  }
+);
 
 export const authApi = {
   register: (payload: { email: string; password: string; full_name?: string }) =>
