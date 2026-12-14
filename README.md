@@ -200,6 +200,7 @@ npm test
 ## Documentation & Legal Disclaimer
 
 - [Architecture Overview](docs/ARCHITECTURE.md)
+- [Synthetic Demo Report](docs/SYNTHETIC_DEMO_REPORT.md)
 - [API Reference](docs/API.md)
 - [Security & Privacy Model](docs/SECURITY.md)
 - [Demonstration Walkthrough](docs/DEMO_GUIDE.md)
